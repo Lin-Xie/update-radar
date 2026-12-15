@@ -1,0 +1,111 @@
+{
+  "digest": {
+    "timezone": "Asia/Shanghai",
+    "hour": 9,
+    "window_minutes": 90
+  },
+  "baseline_snapshot_limit": 5,
+  "major_hard_sources": [
+    "antigravity-changelog",
+    "antigravity-blog"
+  ],
+  "semver_sources": [
+    "antigravity-cli-releases"
+  ],
+  "model_product_patterns": [
+    "\\bantigravity\\b",
+    "\\bgemini(?:\\s+[0-9]+(?:\\.[0-9]+)?)?\\b",
+    "\\bclaude(?:\\s+[0-9]+(?:\\.[0-9]+)?)?\\b",
+    "\\bsonnet\\b",
+    "\\bopus\\b",
+    "\\bhaiku\\b",
+    "\\bgpt[-\\s]?[0-9a-z.]+\\b",
+    "\\bo[1-9][a-z0-9-]*\\b",
+    "\\bcodex\\b",
+    "\\bveo\\b",
+    "\\bimagen\\b",
+    "\\bchatgpt\\b"
+  ],
+  "strong_launch_patterns": [
+    "\\bintroducing\\b",
+    "\\bannouncing\\b",
+    "\\blaunching\\b",
+    "\\blaunch(?:ed|es)?\\b",
+    "\\bnew model\\b",
+    "\\bga\\b",
+    "\\bgeneral availability\\b",
+    "\\bgenerally available\\b",
+    "\\bpreview\\b",
+    "\\brelease(?:d|s)?\\b",
+    "\\bnow available\\b",
+    "\\brolling out\\b",
+    "\\bupgrade\\b"
+  ],
+  "high_impact_patterns": [
+    "\\bpricing\\b",
+    "\\bquota\\b",
+    "\\brate limit(?:s|ing)?\\b",
+    "\\bcontext window\\b",
+    "\\bdeprecat(?:ed|ing|ion)?\\b",
+    "\\bbreaking change(?:s)?\\b",
+    "\\bshutdown\\b",
+    "\\bsunset(?:ting)?\\b",
+    "\\bmcp\\b",
+    "\\bthinking\\b",
+    "\\breasoning\\b",
+    "\\bagent(?:ic|s)?\\b",
+    "\\btool use\\b",
+    "\\bfunction calling\\b",
+    "\\bmultimodal\\b"
+  ],
+  "low_impact_patterns": [
+    "\\btypo(?:s)?\\b",
+    "\\bminor fix(?:es)?\\b",
+    "\\bpatch\\b",
+    "\\bdoc(?:umentation)? clarification\\b",
+    "\\bsdk patch\\b",
+    "\\bminor bug(?:\\s+fix)?\\b",
+    "\\bcosmetic\\b"
+  ],
+  "x_noise": {
+    "drop_prefixes": [
+      "RT @",
+      "R to @",
+      "Re @",
+      "@"
+    ],
+    "drop_keywords": [
+      "we're hiring",
+      "we are hiring",
+      "join our team",
+      "apply now",
+      "open role",
+      "open roles",
+      "careers",
+      "job opening",
+      "meetup",
+      "webinar",
+      "register now",
+      "visit our booth",
+      "come see us at",
+      "livestream reminder",
+      "tune in live"
+    ]
+  },
+  "tag_rules": [
+    { "tag": "新版本", "patterns": ["\\bv?\\d+\\.\\d+(?:\\.\\d+)?\\b", "\\brelease\\b", "\\blaunch"] },
+    { "tag": "新模型", "patterns": ["\\bnew model\\b", "\\bgemini\\b", "\\bclaude\\b", "\\bgpt[-\\s]?[0-9]", "\\bo[1-9]\\b"] },
+    { "tag": "MCP", "patterns": ["\\bmcp\\b", "model context protocol"] },
+    { "tag": "推理/Thinking", "patterns": ["\\bthinking\\b", "\\breasoning\\b"] },
+    { "tag": "Agent", "patterns": ["\\bagent(?:ic|s)?\\b", "\\btool use\\b", "\\bworkflow\\b"] },
+    { "tag": "价格/配额", "patterns": ["\\bpricing\\b", "\\bquota\\b", "\\brate limit", "\\bbilling\\b"] },
+    { "tag": "弃用/破坏性", "patterns": ["\\bdeprecat", "\\bbreaking change", "\\bshutdown\\b", "\\bsunset"] },
+    { "tag": "上下文", "patterns": ["\\bcontext window\\b", "\\b1m\\b", "\\b2m\\b", "\\btokens?\\b"] },
+    { "tag": "CLI/SDK", "patterns": ["\\bcli\\b", "\\bsdk\\b", "\\bapi\\b"] }
+  ],
+  "ai_enhancement": {
+    "enabled_env_var": "GEMINI_API_KEY",
+    "model": "gemini-2.5-flash",
+    "timeout_seconds": 15
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "initialized": true,
+  "last_run_at": "2026-12-16T02:25:52+08:00",
+  "last_digest_date": "",
+  "sources": {
+    "antigravity-changelog": {
+      "etag": "\"6b217c0c-b3f37\"",
+      "last_modified": "Tue, 15 Dec 2026 17:42:36 GMT",
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": [
+        "1fb833bd16284ef8",
+        "dd0b4fa2532145ba",
+        "2bf42521ccfb13f3",
+        "28446124abf2b205",
+        "2e75c63becacaae8",
+        "1d8e7714dd9d4ac0",
+        "521af9d6a1f6388a",
+        "d2d73704fc2dc15d",
+        "3aa9b7f892e4817e",
+        "5d98b0457a024dd3",
+        "899b4b27cff2c5a5",
+        "ae5cc24f4ee69800",
+        "f9adcf052e7ab4a1",
+        "2c787a58c2a55243",
+        "c27ed3c3ecc277ef"
+      ]
+    },
+    "antigravity-blog": {
+      "etag": "\"6b217c09-33175\"",
+      "last_modified": "Tue, 15 Dec 2026 17:42:33 GMT",
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": [
+        "670d71bcb414d7ce",
+        "30af852fcea7d131",
+        "a25bd2dab59d528b",
+        "01bfa126c29e07a0",
+        "a72630617f5b9720",
+        "c02c333330d3994f",
+        "d3e951a18733f0ea",
+        "5283860c12e10e1b",
+        "86166ae0d573f603",
+        "2ac24f5f4cb9aa7d",
+        "6e75fe836f585e77",
+        "5f06c2d9effcaa97"
+      ]
+    },
+    "antigravity-cli-releases": {
+      "etag": "W/\"80ab24faf96699565e263ffcdc72b3ae\"",
+      "last_modified": null,
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": [
+        "bb08e4eb483c3585",
+        "e5b6d71895eae601",
+        "3134f2030a364113",
+        "ed00b305fd089529",
+        "3082fbd8ab695386",
+        "0e6df4bfe789d680",
+        "9f9d603595a40351",
+        "3f96ca2119b2c351",
+        "bf6c7d08a0106c7e",
+        "1069e7c9e0125fc7"
+      ]
+    },
+    "gemini-api-changelog": {
+      "etag": null,
+      "last_modified": null,
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": [
+        "0283db22f6070eef",
+        "398c286891088532",
+        "c93ba4d6877d18a7",
+        "2d92c8355bfc4bc7",
+        "cb479fa497044305",
+        "56de7db35c3b7374",
+        "616c6db40c0a0d0c",
+        "92e1eb38a8b3ac26",
+        "54a8dd046d79cafd",
+        "14dca325a1a0083f",
+        "ecab241bd27a02b2",
+        "7c8ae1462336c0bb",
+        "7ef897ee2a34f587",
+        "22fee9637fa9ea3d",
+        "216ba478814cb6e2"
+      ]
+    },
+    "anthropic-api-release-notes": {
+      "etag": null,
+      "last_modified": null,
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": [
+        "13686d62fc7f5d83",
+        "3e1f5237cc93d64d",
+        "c29ccccde3241b21",
+        "920d9a198d162137",
+        "83548a11495f2607",
+        "ef5cc4dd107b3a0e",
+        "d4e01b7fbae2d14d",
+        "e11332d2888ba892",
+        "1610b936d90fd872",
+        "2e628e08995f21ef",
+        "784134ce237ca025",
+        "2b4e4c0560802c9e",
+        "eacacd7c548b5994",
+        "94c2ae0e074a12da",
+        "e49232d9ca6e904c"
+      ]
+    },
+    "openai-platform-changelog": {
+      "etag": "\"46105667dede0c5cddfa69ac2deeece5\"",
+      "last_modified": "Tue, 15 Dec 2026 18:05:22 GMT",
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": [
+        "cd066ba2ce590283",
+        "8ec466bb24ae02c2",
+        "624fe50f14c8765d",
+        "e2d1954978758785",
+        "62a2a80d6bb46f87",
+        "c69e00f951805492",
+        "001a899480602c71",
+        "e1613b55122213e6",
+        "611fb901de5b7f49",
+        "0297ffe106631d9a",
+        "8464158b3d5c984b",
+        "d2c7ade0ef252066",
+        "11ea6687e3836867",
+        "28e2cb921862a71a",
+        "7f113f807036c548"
+      ]
+    },
+    "x-antigravity": {
+      "etag": null,
+      "last_modified": null,
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": []
+    },
+    "x-google-deepmind": {
+      "etag": null,
+      "last_modified": null,
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": []
+    },
+    "x-anthropic-ai": {
+      "etag": null,
+      "last_modified": null,
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": []
+    },
+    "x-openai": {
+      "etag": null,
+      "last_modified": null,
+      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "seen_ids": []
+    }
+  },
+  "pending_digest_ids": []
+}

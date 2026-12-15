@@ -1,0 +1,436 @@
+"""Unit tests for AI Update Radar rules, parsers, mail scheduling, and renderers."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from datetime import datetime
+from pathlib import Path
+from unittest import mock
+
+from monitor.classifier import classify_entry
+from monitor.fetcher import (
+    FetchResult,
+    RawEntry,
+    parse_antigravity_changelog,
+    parse_feed_xml,
+    parse_html_changelog,
+    parse_markdown_changelog,
+    parse_openai_changelog,
+)
+from monitor.mailer import send_html_email
+from monitor.renderer import render_email_html, render_item_markdown
+from monitor.run import run_monitor
+from monitor.translator import translate_item_inplace
+from monitor.utils import SHANGHAI_TZ, normalize_url, read_json, sanitize_http_url
+
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+RULES = read_json(ROOT_DIR / "config" / "rules.json")
+SOURCES_CFG = read_json(ROOT_DIR / "config" / "sources.json")
+
+
+class TestClassifierRules(unittest.TestCase):
+    def _entry(self, **kwargs) -> RawEntry:
+        base = dict(
+            id="abc1234567890def",
+            source_id="gemini-api-changelog",
+            source_name="Gemini API Changelog",
+            product="Gemini",
+            title="Default title",
+            summary="Default summary",
+            bullets=[],
+            url="https://example.com/update",
+            published_at="2026-12-15T10:00:00+08:00",
+            version="",
+            raw_text="",
+        )
+        base.update(kwargs)
+        if not base["raw_text"]:
+            base["raw_text"] = f"{base['title']}\n{base['summary']}"
+        return RawEntry(**base)
+
+    def test_tier1_antigravity_hard_major(self) -> None:
+        e = self._entry(
+            source_id="antigravity-changelog",
+            product="Antigravity",
+            title="Minor UI polish in workspace switcher",
+        )
+        res = classify_entry(e, RULES)
+        self.assertIsNotNone(res)
+        self.assertEqual(res["severity"], "major")
+
+    def test_tier1_cli_semver_minor_vs_patch(self) -> None:
+        e_minor_bump = self._entry(
+            source_id="antigravity-cli-releases",
+            product="Antigravity",
+            title="Release v2.41.0",
+            version="v2.41.0",
+        )
+        res_major = classify_entry(e_minor_bump, RULES, previous_version="v2.40.0")
+        self.assertEqual(res_major["severity"], "major")
+
+        e_patch_bump = self._entry(
+            source_id="antigravity-cli-releases",
+            product="Antigravity",
+            title="Release v2.40.1",
+            version="v2.40.1",
+        )
+        res_minor = classify_entry(e_patch_bump, RULES, previous_version="v2.40.0")
+        self.assertEqual(res_minor["severity"], "minor")
+
+    def test_tier2_model_launch_and_high_impact_major(self) -> None:
+        e1 = self._entry(
+            product="Gemini",
+            title="Introducing Gemini 3.0 Pro Preview",
+            summary="A new model with improved reasoning.",
+        )
+        self.assertEqual(classify_entry(e1, RULES)["severity"], "major")
+
+        e2 = self._entry(
+            product="Claude",
+            source_id="anthropic-api-release-notes",
+            title="API pricing and rate limit update",
+            summary="Adjusted token pricing and context window.",
+        )
+        self.assertEqual(classify_entry(e2, RULES)["severity"], "major")
+
+        e3 = self._entry(
+            product="OpenAI",
+            source_id="openai-platform-changelog",
+            title="Doc clarification and typo fix",
+            summary="Fixed a small typo in REST API docs.",
+        )
+        self.assertEqual(classify_entry(e3, RULES)["severity"], "minor")
+
+    def test_tier3_x_noise_filter_and_major_promotion(self) -> None:
+        rt = self._entry(
+            source_id="x-openai",
+            product="X 动态",
+            title="RT @someone: Introducing GPT-5",
+        )
+        self.assertIsNone(classify_entry(rt, RULES))
+
+        reply = self._entry(
+            source_id="x-openai",
+            product="X 动态",
+            title="@dev_user Thanks for the feedback!",
+        )
+        self.assertIsNone(classify_entry(reply, RULES))
+
+        hiring = self._entry(
+            source_id="x-anthropic-ai",
+            product="X 动态",
+            title="We're hiring systems engineers — apply now!",
+        )
+        self.assertIsNone(classify_entry(hiring, RULES))
+
+        orig_minor = self._entry(
+            source_id="x-google-deepmind",
+            product="X 动态",
+            title="Great discussion on research methodology today.",
+        )
+        self.assertEqual(classify_entry(orig_minor, RULES)["severity"], "minor")
+
+        orig_major = self._entry(
+            source_id="x-google-deepmind",
+            product="X 动态",
+            title="Introducing Gemini 3 Flash, now available in preview!",
+        )
+        self.assertEqual(classify_entry(orig_major, RULES)["severity"], "major")
+
+
+class TestParsersAndEndToEndFlow(unittest.TestCase):
+    def test_atom_and_html_parsers(self) -> None:
+        now_dt = datetime(2026, 12, 16, 1, 0, tzinfo=SHANGHAI_TZ)
+        atom_xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <entry>
+            <id>tag:github.com,2008:Repository/1/v2.41.0</id>
+            <title>v2.41.0</title>
+            <link rel="alternate" href="/google-antigravity/antigravity-cli/releases/tag/v2.41.0"/>
+            <updated>2026-12-15T08:00:00Z</updated>
+            <content type="html">&lt;ul&gt;&lt;li&gt;Added MCP app support&lt;/li&gt;&lt;/ul&gt;</content>
+          </entry>
+        </feed>"""
+        src = {"id": "antigravity-cli-releases", "name": "CLI", "product": "Antigravity", "max_items": 5}
+        entries = parse_feed_xml(atom_xml, src, "https://github.com/google-antigravity/antigravity-cli/releases.atom", now_dt)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0].version, "v2.41.0")
+        self.assertIn("Added MCP app support", entries[0].bullets[0])
+
+        html_doc = """<html><body><main>
+          <h2 id="dec-15">December 15, 2026</h2>
+          <p>Introducing Gemini 3.0 with 2M context window.</p>
+          <ul><li>Expanded thinking budget controls</li><li>New MCP tool integration</li></ul>
+        </main></body></html>"""
+        html_src = {"id": "gemini-api-changelog", "name": "Gemini", "product": "Gemini", "type": "html_changelog"}
+        h_entries = parse_html_changelog(html_doc, html_src, "https://ai.google.dev/gemini-api/docs/changelog", now_dt)
+        self.assertEqual(len(h_entries), 1)
+        self.assertIn("December 15, 2026", h_entries[0].title)
+        self.assertEqual(len(h_entries[0].bullets), 2)
+
+        md_doc = """# Release notes
+
+## December 11, 2026 {#12-11-2026}
+
+*   **Gemini 4 prompt caching pricing update**: Cache writes cost 1.25x.
+*   **Gemini Transcribe 1**: Released new audio model.
+"""
+        md_src = {
+            "id": "gemini-api-changelog",
+            "name": "Gemini API Changelog",
+            "product": "Gemini",
+            "type": "markdown_changelog",
+            "public_url": "https://ai.google.dev/gemini-api/docs/changelog",
+        }
+        md_entries = parse_markdown_changelog(md_doc, md_src, "https://ai.google.dev/gemini-api/docs/changelog.md.txt", now_dt)
+        self.assertEqual(len(md_entries), 1)
+        self.assertEqual(md_entries[0].url, "https://ai.google.dev/gemini-api/docs/changelog#12-11-2026")
+        self.assertEqual(len(md_entries[0].bullets), 2)
+
+        # Antigravity changelog dedicated parser with detail JSON map
+        ag_html = '''<article class="rn-row release-entry" id="rel-hub-2.41.0">
+          <h3 class="rn-version-heading"><a href="/releases?tab=hub&amp;version=2.41.0" class="rn-version-tag">v2.41.0</a></h3>
+          <time class="rn-date-text">December 15, 2026</time>
+          <div class="rn-card">
+            <h3 class="rn-headline">Manual plan refresh</h3>
+            <div class="rn-summary"><p>Adds manual quota refresh and browser launcher.</p></div>
+            <details class="rn-accordion" data-product="hub" data-version="2.41.0"></details>
+          </div>
+        </article>'''
+        ag_src = {"id": "antigravity-changelog", "name": "Antigravity", "product": "Antigravity", "max_items": 5}
+        with mock.patch(
+            "monitor.fetcher._fetch_antigravity_detail_map",
+            return_value={"hub": {"2.41.0": {"Improvements": ["Imp A", "Imp B"], "Fixes": ["Fix 1"]}}},
+        ):
+            ag_entries = parse_antigravity_changelog(ag_html, ag_src, "https://antigravity.google/docs/changelog/", now_dt)
+        self.assertEqual(len(ag_entries), 1)
+        self.assertEqual(ag_entries[0].version, "v2.41.0")
+        self.assertEqual(len(ag_entries[0].bullets), 3)
+        self.assertIn("[Improvements] Imp A", ag_entries[0].bullets[0])
+
+        # OpenAI changelog per-event split parser
+        oai_html = '''<div class="mb-12"><h3 class="_ChangelogSectionTitle_1">December, 2026</h3>
+          <div class="mt-5"><div class="grid"><div><div data-variant="outline">Dec 11</div></div>
+          <div><div><div data-variant="soft">Feature</div><div data-variant="soft">gpt-6.3</div></div>
+          <div class="_ChangelogMarkdown_1"><p>GPT-6.3 launched with audio support.</p><p>Migration guide available.</p></div>
+          </div></div></div></div>'''
+        oai_src = {"id": "openai-platform-changelog", "name": "OpenAI", "product": "OpenAI", "max_items": 5}
+        oai_entries = parse_openai_changelog(oai_html, oai_src, "https://developers.openai.com/api/docs/changelog", now_dt)
+        self.assertEqual(len(oai_entries), 1)
+        self.assertTrue(oai_entries[0].published_at.startswith("2026-12-11"))
+        self.assertIn("Migration guide available.", oai_entries[0].content)
+
+        # Translator batch test (mocked HTTP)
+        item = {
+            "title": "Introducing Gemini 4",
+            "summary": "New reasoning model released.",
+            "bullets": ["Faster responses", "Lower pricing"],
+            "content": "New reasoning model released.\n\n- Faster responses\n\n- Lower pricing",
+        }
+        with mock.patch(
+            "monitor.translator.translate_texts_batch",
+            return_value=["推出 Gemini 4", "发布了新的推理模型。", "更快的响应", "更低的价格", "- 更快的响应", "- 更低的价格"],
+        ):
+            ok = translate_item_inplace(item)
+        self.assertTrue(ok)
+        self.assertEqual(item["title_zh"], "推出 Gemini 4")
+        self.assertEqual(len(item["bullets_zh"]), 2)
+
+    def test_baseline_then_incremental_major_and_digest(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "config" / "rules.json").write_text(json.dumps(RULES), encoding="utf-8")
+            mini_sources = {
+                "site_title": "AI Update Radar",
+                "defaults": {"timeout_seconds": 5, "max_items_per_source": 5, "max_total_items": 50},
+                "x_rss_mirrors": [],
+                "sources": [
+                    {
+                        "id": "gemini-api-changelog",
+                        "product": "Gemini",
+                        "name": "Gemini API Changelog",
+                        "type": "html_changelog",
+                        "url": "https://ai.google.dev/gemini-api/docs/changelog",
+                        "interval_minutes": 30,
+                        "enabled": True,
+                    }
+                ],
+            }
+            (root / "config" / "sources.json").write_text(json.dumps(mini_sources), encoding="utf-8")
+            preview_dir = root / "previews"
+
+            baseline_raw = [
+                RawEntry(
+                    id="1111111111111111",
+                    source_id="gemini-api-changelog",
+                    source_name="Gemini API Changelog",
+                    product="Gemini",
+                    title="Baseline Gemini Update",
+                    summary="Initial snapshot entry.",
+                    bullets=["Point A"],
+                    url="https://ai.google.dev/gemini-api/docs/changelog#1",
+                    published_at="2026-12-15T12:00:00+08:00",
+                    raw_text="Baseline Gemini Update",
+                )
+            ]
+
+            with mock.patch(
+                "monitor.run.fetch_source",
+                return_value=FetchResult(source_id="gemini-api-changelog", status="ok", entries=baseline_raw),
+            ), mock.patch("monitor.run.translate_items_batch", return_value=0):
+                res1 = run_monitor(
+                    root_dir=root,
+                    dry_run=True,
+                    preview_mail_dir=preview_dir,
+                    now_override=datetime(2026, 12, 16, 1, 0, tzinfo=SHANGHAI_TZ),
+                )
+            self.assertTrue(res1["is_initial"])
+            self.assertTrue((preview_dir / "baseline_mail.html").exists())
+            self.assertTrue((root / "data" / "docs" / "1111111111111111.md").exists())
+
+            # Incremental run at 08:00 with 1 major + 1 minor
+            inc_raw = [
+                RawEntry(
+                    id="2222222222222222",
+                    source_id="gemini-api-changelog",
+                    source_name="Gemini API Changelog",
+                    product="Gemini",
+                    title="Introducing Gemini 3.5 Pro GA",
+                    summary="General availability of Gemini 3.5 Pro.",
+                    bullets=["Faster thinking mode"],
+                    url="https://ai.google.dev/gemini-api/docs/changelog#2",
+                    published_at="2026-12-16T07:50:00+08:00",
+                    raw_text="Introducing Gemini 3.5 Pro GA",
+                ),
+                RawEntry(
+                    id="3333333333333333",
+                    source_id="gemini-api-changelog",
+                    source_name="Gemini API Changelog",
+                    product="Gemini",
+                    title="Minor doc typo fix",
+                    summary="Clarified parameter description.",
+                    bullets=["Fixed typo"],
+                    url="https://ai.google.dev/gemini-api/docs/changelog#3",
+                    published_at="2026-12-16T07:55:00+08:00",
+                    raw_text="Minor doc typo fix",
+                ),
+            ]
+            with mock.patch(
+                "monitor.run.fetch_source",
+                return_value=FetchResult(source_id="gemini-api-changelog", status="ok", entries=inc_raw),
+            ), mock.patch("monitor.run.translate_items_batch", return_value=0):
+                res2 = run_monitor(
+                    root_dir=root,
+                    dry_run=True,
+                    force=True,
+                    preview_mail_dir=preview_dir,
+                    now_override=datetime(2026, 12, 16, 8, 0, tzinfo=SHANGHAI_TZ),
+                )
+            self.assertFalse(res2["is_initial"])
+            self.assertEqual(res2["new_major"], 1)
+            self.assertEqual(res2["new_minor"], 1)
+            self.assertTrue((preview_dir / "major_mail.html").exists())
+            self.assertFalse((preview_dir / "digest_mail.html").exists())
+
+            # 09:05 Asia/Shanghai triggers daily digest for pending minor item
+            with mock.patch(
+                "monitor.run.fetch_source",
+                return_value=FetchResult(source_id="gemini-api-changelog", status="not_modified"),
+            ):
+                res3 = run_monitor(
+                    root_dir=root,
+                    dry_run=True,
+                    force=True,
+                    preview_mail_dir=preview_dir,
+                    now_override=datetime(2026, 12, 16, 9, 5, tzinfo=SHANGHAI_TZ),
+                )
+            self.assertTrue((preview_dir / "digest_mail.html").exists())
+            state = read_json(root / "data" / "state.json")
+            self.assertEqual(state["pending_digest_ids"], [])
+            self.assertEqual(state["last_digest_date"], "2026-12-16")
+
+    def test_markdown_and_email_rendering(self) -> None:
+        item = {
+            "id": "deadbeef12345678",
+            "product": "Antigravity",
+            "source_id": "antigravity-changelog",
+            "source_name": "Antigravity Official Changelog",
+            "version": "v2.41.0",
+            "severity": "major",
+            "title": "MCP Apps Support",
+            "summary": "Side pane and global MCP apps now supported.",
+            "bullets": ["Added aux_pane entrypoint", "Added global sidebar entrypoint"],
+            "tags": ["新版本", "MCP"],
+            "published_at": "2026-12-15T13:20:00+08:00",
+            "url": "https://antigravity.google/changelog",
+        }
+        md = render_item_markdown(item)
+        self.assertIn("# MCP Apps Support `v2.41.0`", md)
+        self.assertIn("Added aux_pane entrypoint", md)
+        mail = render_email_html(
+            kind="major",
+            items=[item],
+            site_title="AI Update Radar",
+            generated_at="2026-12-16T01:00:00+08:00",
+            public_site_url="https://example.github.io/update-radar/",
+        )
+        self.assertIn("重大更新", mail["subject"])
+        self.assertIn("打开独立公告时间线", mail["html"])
+
+    def test_security_url_sanitization_and_smtp_error_masking(self) -> None:
+        self.assertEqual(sanitize_http_url("javascript:alert(1)", fallback="#"), "#")
+        self.assertEqual(sanitize_http_url("data:text/html,<script>alert(1)</script>", fallback="#"), "#")
+        self.assertEqual(
+            normalize_url("https://example.com/news", "javascript:void(0)"),
+            "https://example.com/news",
+        )
+        self.assertEqual(
+            normalize_url("https://example.com/news", "/post/1"),
+            "https://example.com/post/1",
+        )
+
+        malicious_item = {
+            "id": "xss1234567890abc",
+            "product": "X 动态",
+            "source_id": "x-openai",
+            "source_name": "X Mirror",
+            "severity": "minor",
+            "title": "Test <script>alert(1)</script>",
+            "summary": "Safe summary",
+            "bullets": [],
+            "published_at": "2026-12-16T01:00:00+08:00",
+            "url": "javascript:alert(document.cookie)",
+        }
+        mail = render_email_html(
+            kind="digest",
+            items=[malicious_item],
+            site_title="AI Update Radar",
+            generated_at="2026-12-16T01:00:00+08:00",
+            public_site_url="javascript:alert(2)",
+        )
+        self.assertNotIn("javascript:", mail["html"])
+        self.assertNotIn("<script>", mail["html"])
+
+        with mock.patch(
+            "monitor.mailer.load_smtp_config",
+            return_value={
+                "host": "smtp.invalid.local",
+                "port": "465",
+                "user": "secret-user@example.com",
+                "password": "super-secret-password",
+                "mail_to": "target@example.com",
+                "public_site_url": "",
+            },
+        ), mock.patch("monitor.mailer.smtplib.SMTP_SSL", side_effect=OSError("connection refused")):
+            ok, status = send_html_email("subj", "<p>hi</p>", "hi", dry_run=False)
+        self.assertFalse(ok)
+        self.assertTrue(status.startswith("smtp_error:"))
+        self.assertNotIn("super-secret-password", status)
+        self.assertNotIn("secret-user@example.com", status)
+
+
+if __name__ == "__main__":
+    unittest.main()

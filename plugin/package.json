@@ -1,0 +1,21 @@
+{
+  "name": "update-radar-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Antigravity native MCP Server & MCP App timeline for AI Update Radar",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/smoke-test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2"
+  }
+}

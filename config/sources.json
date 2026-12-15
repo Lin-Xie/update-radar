@@ -1,0 +1,132 @@
+{
+  "site_title": "AI Update Radar",
+  "defaults": {
+    "timeout_seconds": 20,
+    "max_items_per_source": 15,
+    "max_total_items": 300,
+    "user_agent": "AI-Update-Radar/1.0 (+https://github.com/; public read-only monitor)"
+  },
+  "x_rss_mirrors": [
+    "https://xcancel.com/{handle}/rss",
+    "https://nitter.privacyredirect.com/{handle}/rss",
+    "https://nitter.poast.org/{handle}/rss",
+    "https://nitter.tiekoetter.com/{handle}/rss"
+  ],
+  "sources": [
+    {
+      "id": "antigravity-changelog",
+      "product": "Antigravity",
+      "name": "Antigravity Official Changelog",
+      "type": "html_changelog",
+      "url": "https://antigravity.google/changelog",
+      "interval_minutes": 30,
+      "enabled": true,
+      "max_items": 15
+    },
+    {
+      "id": "antigravity-blog",
+      "product": "Antigravity",
+      "name": "Antigravity Official Blog",
+      "type": "html_blog",
+      "url": "https://antigravity.google/blog",
+      "interval_minutes": 30,
+      "enabled": true,
+      "max_items": 12
+    },
+    {
+      "id": "antigravity-cli-releases",
+      "product": "Antigravity",
+      "name": "Antigravity CLI Releases",
+      "type": "atom",
+      "url": "https://github.com/google-antigravity/antigravity-cli/releases.atom",
+      "interval_minutes": 30,
+      "enabled": true,
+      "max_items": 15
+    },
+    {
+      "id": "gemini-api-changelog",
+      "product": "Gemini",
+      "name": "Gemini API Changelog",
+      "type": "markdown_changelog",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog.md.txt",
+      "public_url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "interval_minutes": 30,
+      "enabled": true,
+      "max_items": 15
+    },
+    {
+      "id": "anthropic-api-release-notes",
+      "product": "Claude",
+      "name": "Claude API Release Notes",
+      "type": "html_changelog",
+      "url": "https://docs.anthropic.com/en/release-notes/api",
+      "fallback_urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ],
+      "interval_minutes": 30,
+      "enabled": true,
+      "max_items": 15
+    },
+    {
+      "id": "openai-platform-changelog",
+      "product": "OpenAI",
+      "name": "OpenAI Platform Changelog",
+      "type": "html_changelog",
+      "url": "https://platform.openai.com/docs/changelog",
+      "fallback_urls": [
+        "https://openai.com/news/rss.xml"
+      ],
+      "interval_minutes": 30,
+      "enabled": true,
+      "max_items": 15
+    },
+    {
+      "id": "x-antigravity",
+      "product": "X 动态",
+      "name": "X @antigravity",
+      "type": "x_rss",
+      "handle": "antigravity",
+      "url": "https://x.com/antigravity",
+      "interval_minutes": 60,
+      "enabled": true,
+      "silent_on_failure": true,
+      "max_items": 10
+    },
+    {
+      "id": "x-google-deepmind",
+      "product": "X 动态",
+      "name": "X @GoogleDeepMind",
+      "type": "x_rss",
+      "handle": "GoogleDeepMind",
+      "url": "https://x.com/GoogleDeepMind",
+      "interval_minutes": 60,
+      "enabled": true,
+      "silent_on_failure": true,
+      "max_items": 10
+    },
+    {
+      "id": "x-anthropic-ai",
+      "product": "X 动态",
+      "name": "X @AnthropicAI",
+      "type": "x_rss",
+      "handle": "AnthropicAI",
+      "url": "https://x.com/AnthropicAI",
+      "interval_minutes": 60,
+      "enabled": true,
+      "silent_on_failure": true,
+      "max_items": 10
+    },
+    {
+      "id": "x-openai",
+      "product": "X 动态",
+      "name": "X @OpenAI",
+      "type": "x_rss",
+      "handle": "OpenAI",
+      "url": "https://x.com/OpenAI",
+      "interval_minutes": 60,
+      "enabled": true,
+      "silent_on_failure": true,
+      "max_items": 10
+    }
+  ]
+}

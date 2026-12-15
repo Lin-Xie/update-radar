@@ -1,0 +1,28 @@
+# Local-only design & internal docs (never push to public repo)
+docs/DESIGN.md
+docs/local/
+DESIGN.md
+
+# Local secrets & environment variables
+.env
+.env.*
+!.env.example
+*.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node.js / Plugin build artifacts & local UI cache
+node_modules/
+plugin/node_modules/
+plugin/.data/
+tmp-mail-preview/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

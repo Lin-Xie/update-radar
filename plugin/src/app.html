@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Update Radar</title>
+  <style>
+/*__APP_CSS__*/
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="radar-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title" id="site-title">AI Update Radar</h1>
+          <div class="brand-sub" id="last-sync">上次云端巡检：加载中…</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="lang-toggle" title="全局切换中文 / 英文原文">🌐 中文</button>
+        <button type="button" class="icon-btn" id="settings-btn" title="配置翻译模型与 API Key">⚙ 设置</button>
+        <button type="button" class="icon-btn" id="refresh-btn" title="拉取最新更新">↻ 刷新</button>
+        <button type="button" class="icon-btn" id="mark-all-read-btn" title="当前列表全部标为已读">全部已读</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="pills" id="product-pills" role="tablist" aria-label="产品筛选"></div>
+      <div class="control-row">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="搜索标题、版本、标签或要点…"
+            autocomplete="off"
+          />
+          <button type="button" class="clear-btn" id="search-clear" hidden aria-label="清空">×</button>
+        </div>
+        <div class="toggles">
+          <label class="switch-label">
+            <input type="checkbox" id="major-only-toggle" />
+            <span class="switch-track"></span>
+            <span>仅重大</span>
+          </label>
+          <button type="button" class="chip-toggle" id="unread-filter-btn" aria-pressed="false">未读</button>
+          <button type="button" class="chip-toggle" id="starred-filter-btn" aria-pressed="false">★ 收藏</button>
+        </div>
+      </div>
+      <div class="summary-line" id="result-count">正在载入动态…</div>
+    </section>
+
+    <main class="timeline-root" id="timeline-root">
+      <div class="empty-state">正在连接 AI Update Radar…</div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head">
+        <h2 class="modal-title" id="settings-title">⚙ 翻译引擎与 API Key 设置</h2>
+        <button type="button" class="modal-close" id="settings-close-btn" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-status" id="settings-status">正在读取当前配置…</div>
+        <label class="field">
+          <span class="field-label">接口协议</span>
+          <select id="cfg-protocol" class="field-input">
+            <option value="auto">自动识别 (auto)</option>
+            <option value="anthropic">Anthropic Messages (anthropic)</option>
+            <option value="openai">OpenAI 兼容 (openai)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">API Base URL</span>
+          <input type="url" id="cfg-base" class="field-input" placeholder="如 https://api.anthropic.com 或中转站地址" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span class="field-label">翻译模型</span>
+          <input type="text" id="cfg-model" class="field-input" placeholder="如 claude-sonnet-5-5 / gpt-4o-mini" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span class="field-label">API Key（仅保存在本机，永不回显明文）</span>
+          <input type="password" id="cfg-key" class="field-input" placeholder="留空表示保留当前 Key；输入新 Key 则覆盖" autocomplete="new-password" />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="cfg-sync-env" checked />
+          <span>同时同步写入本机 <code>.env</code>（让本地脚本 <code>monitor/run.py</code> 同步生效）</span>
+        </label>
+        <div class="settings-test-result" id="settings-test-result" hidden></div>
+        <p class="settings-hint">
+          安全说明：配置仅写入本机 <code>plugin/.data/</code> 与 <code>.env</code>（均已加入 <code>.gitignore</code>，绝不上传公共仓库）。如需更改云端 30 分钟巡检用的 Key，请同步更新 GitHub Actions Secrets。
+        </p>
+      </div>
+      <div class="modal-foot">
+        <div class="modal-foot-left">
+          <button type="button" class="btn" id="settings-test-btn">测试连通性</button>
+          <button type="button" class="btn" id="settings-clear-btn">清空 Key</button>
+        </div>
+        <button type="button" class="btn btn-deep" id="settings-save-btn">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+/*__APP_JS__*/
+  </script>
+</body>
+</html>
