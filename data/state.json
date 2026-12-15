@@ -1,12 +1,12 @@
 {
   "initialized": true,
-  "last_run_at": "2026-12-16T02:25:52+08:00",
+  "last_run_at": "2026-12-16T03:05:04+08:00",
   "last_digest_date": "",
   "sources": {
     "antigravity-changelog": {
       "etag": "\"6b217c0c-b3f37\"",
       "last_modified": "Tue, 15 Dec 2026 17:42:36 GMT",
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": [
         "1fb833bd16284ef8",
         "dd0b4fa2532145ba",
@@ -28,7 +28,7 @@
     "antigravity-blog": {
       "etag": "\"6b217c09-33175\"",
       "last_modified": "Tue, 15 Dec 2026 17:42:33 GMT",
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": [
         "670d71bcb414d7ce",
         "30af852fcea7d131",
@@ -47,7 +47,7 @@
     "antigravity-cli-releases": {
       "etag": "W/\"80ab24faf96699565e263ffcdc72b3ae\"",
       "last_modified": null,
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": [
         "bb08e4eb483c3585",
         "e5b6d71895eae601",
@@ -64,7 +64,7 @@
     "gemini-api-changelog": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": [
         "0283db22f6070eef",
         "398c286891088532",
@@ -86,7 +86,7 @@
     "anthropic-api-release-notes": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": [
         "13686d62fc7f5d83",
         "3e1f5237cc93d64d",
@@ -106,9 +106,9 @@
       ]
     },
     "openai-platform-changelog": {
-      "etag": "\"46105667dede0c5cddfa69ac2deeece5\"",
-      "last_modified": "Tue, 15 Dec 2026 18:05:22 GMT",
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "etag": "\"aa351e0da105beb919c1759f85ee1c07\"",
+      "last_modified": "Tue, 15 Dec 2026 18:52:02 GMT",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": [
         "cd066ba2ce590283",
         "8ec466bb24ae02c2",
@@ -130,25 +130,25 @@
     "x-antigravity": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": []
     },
     "x-google-deepmind": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": []
     },
     "x-anthropic-ai": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": []
     },
     "x-openai": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T02:06:10+08:00",
+      "last_checked_at": "2026-12-16T03:05:04+08:00",
       "seen_ids": []
     }
   },
