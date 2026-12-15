@@ -24,7 +24,7 @@
 
 - **官方一手追踪**：持续监控 Antigravity、Gemini、Claude、OpenAI 官方更新日志与核心 X 动态，自动去重并补全完整更新内容。
 - **中英双语对照**：英文公告入库时自动译为中文并与原文并存，阅读时随时一键切换语言，不重复调用翻译接口。
-- **分级邮件提醒**：重大版本发布即时推送邮件，常规更新合并为每日早报，重要变化不错过、日常不打扰。
+- **分级邮件提醒**：重大版本发布即时推送、常规更新合并为每日早报，由配置的大模型提炼精简梗概，点击卡片直达对应完整明细。
 - **零服务器免费托管**：基于 GitHub Actions 定时运行、GitHub Pages 自动发布，Fork 后即可拥有自己的在线时间线。
 - **网页与插件双入口**：支持独立静态网页浏览、筛选与导出，也提供 Antigravity 原生侧边栏插件，可在插件内可视化更换模型 Key 或一键让 AI 深度解读。
 
@@ -46,7 +46,7 @@
 
 | 分类 | Secret 名称 | 说明 |
 | :--- | :--- | :--- |
-| **翻译模型** *(可选)* | `AI_API_PROTOCOL` | `anthropic` 或 `openai`（留空自动识别） |
+| **翻译与摘要模型** *(可选)* | `AI_API_PROTOCOL` | `anthropic` 或 `openai`（留空自动识别） |
 | | `AI_API_BASE` | 官方或兼容网关地址（如 `https://api.anthropic.com`） |
 | | `AI_API_KEY` | 你的 API Key（留空自动降级免费翻译） |
 | | `AI_MODEL` | 模型名（如 `claude-sonnet-5-5`、`gpt-4o-mini`） |
@@ -55,12 +55,12 @@
 | | `SMTP_USER` | 发件邮箱地址 |
 | | `SMTP_PASS` | 邮箱 SMTP 授权码 / 应用专用密码 |
 | | `MAIL_TO` | 收件邮箱（多个用逗号分隔） |
-| | `PUBLIC_SITE_URL` | 你的 GitHub Pages 网址（用于邮件内直达按钮） |
+| | `PUBLIC_SITE_URL` | 你的 GitHub Pages 网址（邮件卡片点击直达对应详情） |
 
 4. 前往 **Actions → AI Update Radar Monitor → Run workflow** 手动触发一次，即可抓取数据并自动发布网页。
 
 ## 切换翻译模型与 Key
 
-- **云端定时巡检**：在仓库 **Settings → Secrets** 中更新 `AI_API_*` 即可（仅翻译新增条目，无更新时不调用接口）。
+- **云端定时巡检**：在仓库 **Settings → Secrets** 中更新 `AI_API_*` 即可（仅在新增更新与发信总结时调用，无新动态时不消耗额度）。
 - **Antigravity 原生插件**：点击面板右上角 `⚙ 设置`，可视化修改协议、地址、模型与 Key 并测试连通性。
 - **本地脚本运行**：复制 `.env.example` 为 `.env` 并填入对应配置即可。

@@ -6,7 +6,7 @@
 - **重要度**：重大更新 (major)
 - **发布时间**：2026-11-18T09:00:00+08:00
 - **标签**：官方更新, MODELS, 新版本, 新模型
-- **官方链接**：https://antigravity.google:443/docs/changelog/
+- **官方链接**：https://antigravity.google/docs/changelog/
 
 ## 中文摘要
 

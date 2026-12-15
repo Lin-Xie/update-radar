@@ -3,49 +3,6 @@
   "site_title": "AI Update Radar",
   "items": [
     {
-      "id": "670d71bcb414d7ce",
-      "product": "Antigravity",
-      "source_id": "antigravity-blog",
-      "source_name": "Antigravity Official Blog",
-      "version": "",
-      "severity": "major",
-      "title": "New Gemini 4 Neon and Orchestrator now in Google Antigravity",
-      "summary": "Today, we're rolling out Gemini 4 Neon inside Google Antigravity.",
-      "bullets": [
-        "Today, we’re rolling out Gemini 4 Neon inside Google Antigravity. Bringing frontier-level intelligence with fast end-to-end task completion, Neon hits the sweet spot between Gemini 4 Carbon for your deepest long-horizon projects and Gemini 4 Hydrogen for rapid everyday execution.",
-        "Most coding and knowledge work sits right in the middle: complex enough to need frontier-level reasoning, yet frequent enough to demand speed and efficiency on every turn. Gemini 4 Neon is engineered for real-world AI coding and agent harnesses, handling repo-level edits, debugging, refactoring, secure code generation, grounded enterprise analysis, and STEM reasoning with reliable multi-step instruction following and our lowest fabrication rate yet in internal Google Antigravity testing.",
-        "Using Gemini 4 Neon with /swarm, Antigravity scaffolds a multi-level 2-player game that runs in the built-in browser while the agent plays as the second player.",
-        "Even with this model sweet spot, not every step in a multi-step task needs the same level of reasoning intelligence. Alongside Neon, Orchestrator in Google Antigravity now supports pairing Gemini 4 Neon as the planner with Gemini 4 Hydrogen as the executor in a single session.",
-        "Instead of manually switching models mid-task, Orchestrator uses Neon for upfront planning, architecture, and complex reasoning while handing off routine code edits, package updates, and test runs to Hydrogen. If Hydrogen hits friction, it hands back to Neon to inspect state, repair the plan, and resume execution. You get Neon’s judgment where it matters and Hydrogen’s speed and token efficiency everywhere else, stretching your quota further on every run.",
-        "Gemini 4 Neon brings frontier-level intelligence and speed to demanding daily coding and agentic workflows. When you want Neon’s planning paired with Hydrogen’s speed without managing model switches, Orchestrator puts both models behind one prompt. Starting today, Gemini 4 Neon is rolling out across paid Google AI Pro and Google AI Ultra subscribers in the Antigravity desktop app, Antigravity CLI, and Antigravity IDE extensions , alongside Orchestrator support pairing Neon and Hydrogen. Enterprises can access Gemini 4 Neon in Google Antigravity through Gemini for business ."
-      ],
-      "content": "Today, we're rolling out Gemini 4 Neon inside Google Antigravity.\n\nToday, we’re rolling out Gemini 4 Neon inside Google Antigravity. Bringing frontier-level intelligence with fast end-to-end task completion, Neon hits the sweet spot between Gemini 4 Carbon for your deepest long-horizon projects and Gemini 4 Hydrogen for rapid everyday execution.\n\nMost coding and knowledge work sits right in the middle: complex enough to need frontier-level reasoning, yet frequent enough to demand speed and efficiency on every turn. Gemini 4 Neon is engineered for real-world AI coding and agent harnesses, handling repo-level edits, debugging, refactoring, secure code generation, grounded enterprise analysis, and STEM reasoning with reliable multi-step instruction following and our lowest fabrication rate yet in internal Google Antigravity testing.\n\nUsing Gemini 4 Neon with /swarm, Antigravity scaffolds a multi-level 2-player game that runs in the built-in browser while the agent plays as the second player.\n\nEven with this model sweet spot, not every step in a multi-step task needs the same level of reasoning intelligence. Alongside Neon, Orchestrator in Google Antigravity now supports pairing Gemini 4 Neon as the planner with Gemini 4 Hydrogen as the executor in a single session.\n\nInstead of manually switching models mid-task, Orchestrator uses Neon for upfront planning, architecture, and complex reasoning while handing off routine code edits, package updates, and test runs to Hydrogen. If Hydrogen hits friction, it hands back to Neon to inspect state, repair the plan, and resume execution. You get Neon’s judgment where it matters and Hydrogen’s speed and token efficiency everywhere else, stretching your quota further on every run.\n\nGemini 4 Neon brings frontier-level intelligence and speed to demanding daily coding and agentic workflows. When you want Neon’s planning paired with Hydrogen’s speed without managing model switches, Orchestrator puts both models behind one prompt. Starting today, Gemini 4 Neon is rolling out across paid Google AI Pro and Google AI Ultra subscribers in the Antigravity desktop app, Antigravity CLI, and Antigravity IDE extensions , alongside Orchestrator support pairing Neon and Hydrogen. Enterprises can access Gemini 4 Neon in Google Antigravity through Gemini for business .",
-      "tags": [
-        "官方更新",
-        "新模型",
-        "推理/Thinking",
-        "Agent"
-      ],
-      "published_at": "2026-12-16T02:06:10+08:00",
-      "url": "https://antigravity.google:443/blog/gemini-4-neon-in-google-antigravity",
-      "doc_path": "data/docs/670d71bcb414d7ce.md",
-      "fetched_at": "2026-12-16T02:06:10+08:00",
-      "mail_status": "baseline",
-      "title_zh": "全新 Gemini 4 Neon 和 Orchestrator 现已登陆 Google Antigravity",
-      "summary_zh": "今天，我们开始在 Google Antigravity 中推出 Gemini 4 Neon。",
-      "bullets_zh": [
-        "今天，我们开始在 Google Antigravity 中推出 Gemini 4 Neon。Neon 兼具前沿级智能和快速的端到端任务完成能力，定位介于适合复杂长期项目的 Gemini 4 Carbon 和适合日常快速执行的 Gemini 4 Hydrogen 之间。",
-        "大多数编码和知识工作恰好处于中间地带：既足够复杂，需要前沿级推理能力；又足够频繁，要求每一轮交互都快速高效。Gemini 4 Neon 专为真实场景中的 AI 编码和智能体运行框架而设计，能够可靠地遵循多步骤指令，处理代码仓库级编辑、调试、重构、安全代码生成、基于事实的企业分析和 STEM 推理。在 Google Antigravity 内部测试中，其虚构信息的发生率也是迄今最低的。",
-        "使用 Gemini 4 Neon 和 /swarm，Antigravity 可以搭建一款多关卡双人游戏，并在内置浏览器中运行，由智能体扮演第二名玩家。",
-        "即使有了定位如此均衡的模型，多步骤任务中的每一步也未必都需要相同水平的推理能力。随着 Neon 推出，Google Antigravity 中的 Orchestrator 现已支持在同一个会话中搭配使用 Gemini 4 Neon 作为规划者、Gemini 4 Hydrogen 作为执行者。",
-        "无需在任务中途手动切换模型，Orchestrator 会使用 Neon 进行前期规划、架构设计和复杂推理，同时将常规代码编辑、软件包更新和测试运行交给 Hydrogen。如果 Hydrogen 遇到困难，就会将任务交回 Neon，由其检查状态、修正计划并恢复执行。这样，您既能在关键环节发挥 Neon 的判断力，又能在其他环节利用 Hydrogen 的速度和 token 效率，让每次运行都更充分地利用配额。",
-        "Gemini 4 Neon 为高要求的日常编码和智能体工作流带来前沿级智能与速度。如果您想同时拥有 Neon 的规划能力和 Hydrogen 的速度，又不想自行管理模型切换，Orchestrator 可通过一个提示词调度这两个模型。从今天起，Gemini 4 Neon 开始面向 Google AI Pro 和 Google AI Ultra 付费订阅用户，在 Antigravity 桌面应用、Antigravity CLI 和 Antigravity IDE 扩展中逐步推出；Orchestrator 对 Neon 和 Hydrogen 搭配使用的支持也将同步推出。企业可通过 Gemini for business 在 Google Antigravity 中使用 Gemini 4 Neon。"
-      ],
-      "content_zh": "今天，我们开始在 Google Antigravity 中推出 Gemini 4 Neon。\n\n今天，我们开始在 Google Antigravity 中推出 Gemini 4 Neon。Neon 兼具前沿级智能和快速的端到端任务完成能力，定位介于适合复杂长期项目的 Gemini 4 Carbon 和适合日常快速执行的 Gemini 4 Hydrogen 之间。\n\n大多数编码和知识工作恰好处于中间地带：既足够复杂，需要前沿级推理能力；又足够频繁，要求每一轮交互都快速高效。Gemini 4 Neon 专为真实场景中的 AI 编码和智能体运行框架而设计，能够可靠地遵循多步骤指令，处理代码仓库级编辑、调试、重构、安全代码生成、基于事实的企业分析和 STEM 推理。在 Google Antigravity 内部测试中，其虚构信息的发生率也是迄今最低的。\n\n使用 Gemini 4 Neon 和 /swarm，Antigravity 可以搭建一款多关卡双人游戏，并在内置浏览器中运行，由智能体扮演第二名玩家。\n\n即使有了定位如此均衡的模型，多步骤任务中的每一步也未必都需要相同水平的推理能力。随着 Neon 推出，Google Antigravity 中的 Orchestrator 现已支持在同一个会话中搭配使用 Gemini 4 Neon 作为规划者、Gemini 4 Hydrogen 作为执行者。\n\n无需在任务中途手动切换模型，Orchestrator 会使用 Neon 进行前期规划、架构设计和复杂推理，同时将常规代码编辑、软件包更新和测试运行交给 Hydrogen。如果 Hydrogen 遇到困难，就会将任务交回 Neon，由其检查状态、修正计划并恢复执行。这样，您既能在关键环节发挥 Neon 的判断力，又能在其他环节利用 Hydrogen 的速度和 token 效率，让每次运行都更充分地利用配额。\n\nGemini 4 Neon 为高要求的日常编码和智能体工作流带来前沿级智能与速度。如果您想同时拥有 Neon 的规划能力和 Hydrogen 的速度，又不想自行管理模型切换，Orchestrator 可通过一个提示词调度这两个模型。从今天起，Gemini 4 Neon 开始面向 Google AI Pro 和 Google AI Ultra 付费订阅用户，在 Antigravity 桌面应用、Antigravity CLI 和 Antigravity IDE 扩展中逐步推出；Orchestrator 对 Neon 和 Hydrogen 搭配使用的支持也将同步推出。企业可通过 Gemini for business 在 Google Antigravity 中使用 Gemini 4 Neon。",
-      "translated": true,
-      "translator": "claude-sonnet-5-5"
-    },
-    {
       "id": "bb08e4eb483c3585",
       "product": "Antigravity",
       "source_id": "antigravity-cli-releases",
@@ -169,7 +126,7 @@
         "新版本"
       ],
       "published_at": "2026-12-15T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.41.1",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.41.1",
       "doc_path": "data/docs/1fb833bd16284ef8.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -239,7 +196,7 @@
         "推理/Thinking"
       ],
       "published_at": "2026-12-15T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.41.0",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.41.0",
       "doc_path": "data/docs/dd0b4fa2532145ba.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -289,7 +246,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "a25bd2dab59d528b",
+      "id": "6759322a439fbc51",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -313,8 +270,8 @@
         "新版本"
       ],
       "published_at": "2026-12-15T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/accelerating-simulation-engines-with-gemini/",
-      "doc_path": "data/docs/a25bd2dab59d528b.md",
+      "url": "https://antigravity.google/blog/accelerating-simulation-engines-with-gemini/",
+      "doc_path": "data/docs/6759322a439fbc51.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "用 Gemini 4 加速科学仿真引擎",
@@ -332,7 +289,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "01bfa126c29e07a0",
+      "id": "12f27ccb0f1ab486",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -356,8 +313,8 @@
         "推理/Thinking"
       ],
       "published_at": "2026-12-15T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/exploring-enzyme-sequence-structure-space-with-gemini/",
-      "doc_path": "data/docs/01bfa126c29e07a0.md",
+      "url": "https://antigravity.google/blog/exploring-enzyme-sequence-structure-space-with-gemini/",
+      "doc_path": "data/docs/12f27ccb0f1ab486.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "使用 Gemini 4 探索酶的序列-结构空间",
@@ -375,7 +332,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "a72630617f5b9720",
+      "id": "c4a708e60ebf3bee",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -399,8 +356,8 @@
         "新模型"
       ],
       "published_at": "2026-12-15T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/gemini-extends-protein-structure-prediction/",
-      "doc_path": "data/docs/a72630617f5b9720.md",
+      "url": "https://antigravity.google/blog/gemini-extends-protein-structure-prediction/",
+      "doc_path": "data/docs/c4a708e60ebf3bee.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "Gemini 拓展蛋白质结构预测的边界",
@@ -422,7 +379,7 @@
       "product": "Gemini",
       "source_id": "gemini-api-changelog",
       "source_name": "Gemini API Changelog",
-      "version": "v0.10",
+      "version": "",
       "severity": "major",
       "title": "December 15, 2026 — Lyria 4 (lyria-4) generally available (GA): Released Lyria 4 (lyria-4) on the paid tier (no free…",
       "summary": "Lyria 4 (lyria-4) generally available (GA): Released Lyria 4 (lyria-4) on the paid tier (no free tier) at $0.10 per request, including each edit turn. Lyria 4 generates 48 kHz stereo full-length songs (roughly 45 seconds to 5 minutes) with default MP3 output and opt-in uncompressed 48 kHz WAV output, and adds:",
@@ -477,7 +434,7 @@
         "新版本"
       ],
       "published_at": "2026-12-14T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.40.1",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.40.1",
       "doc_path": "data/docs/2bf42521ccfb13f3.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -791,7 +748,7 @@
         "MCP"
       ],
       "published_at": "2026-12-11T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.40.0",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.40.0",
       "doc_path": "data/docs/28446124abf2b205.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -1538,7 +1495,7 @@
         "MCP"
       ],
       "published_at": "2026-12-08T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.39.0",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.39.0",
       "doc_path": "data/docs/2e75c63becacaae8.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -1595,7 +1552,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "c02c333330d3994f",
+      "id": "26f964e7aa9f1a05",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -1618,8 +1575,8 @@
         "Agent"
       ],
       "published_at": "2026-12-08T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/nano-banana-3/",
-      "doc_path": "data/docs/c02c333330d3994f.md",
+      "url": "https://antigravity.google/blog/nano-banana-3/",
+      "doc_path": "data/docs/26f964e7aa9f1a05.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "Google Antigravity 中的 Nano Banana 3",
@@ -2171,7 +2128,7 @@
         "MCP"
       ],
       "published_at": "2026-12-03T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.38.0",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.38.0",
       "doc_path": "data/docs/1d8e7714dd9d4ac0.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -2218,7 +2175,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "30af852fcea7d131",
+      "id": "dc79560a7cc47fc1",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -2242,8 +2199,8 @@
         "新版本"
       ],
       "published_at": "2026-12-03T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/autonomous-codebase-optimization-with-teamwork/",
-      "doc_path": "data/docs/30af852fcea7d131.md",
+      "url": "https://antigravity.google/blog/autonomous-codebase-optimization-with-teamwork/",
+      "doc_path": "data/docs/dc79560a7cc47fc1.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "使用 Antigravity 和 Gemini 自主优化代码库",
@@ -2609,7 +2566,7 @@
         "Agent"
       ],
       "published_at": "2026-11-30T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.37.0",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.37.0",
       "doc_path": "data/docs/521af9d6a1f6388a.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -2733,7 +2690,7 @@
         "MCP"
       ],
       "published_at": "2026-11-27T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.36.0",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.36.0",
       "doc_path": "data/docs/d2d73704fc2dc15d.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -2802,7 +2759,7 @@
         "新版本"
       ],
       "published_at": "2026-11-25T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.35.2",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.35.2",
       "doc_path": "data/docs/3aa9b7f892e4817e.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -2836,7 +2793,7 @@
         "Agent"
       ],
       "published_at": "2026-11-24T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.35.1",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.35.1",
       "doc_path": "data/docs/5d98b0457a024dd3.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -2852,7 +2809,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "d3e951a18733f0ea",
+      "id": "5df6881ab896eb28",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -2874,8 +2831,8 @@
         "Stories"
       ],
       "published_at": "2026-11-24T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/leveling-up-game-development-for-a-good-cause/",
-      "doc_path": "data/docs/d3e951a18733f0ea.md",
+      "url": "https://antigravity.google/blog/leveling-up-game-development-for-a-good-cause/",
+      "doc_path": "data/docs/5df6881ab896eb28.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "为公益事业升级游戏开发",
@@ -2893,7 +2850,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "5283860c12e10e1b",
+      "id": "d0b4099e16e0ba83",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -2917,8 +2874,8 @@
         "Agent"
       ],
       "published_at": "2026-11-24T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/mcp-apps-in-antigravity/",
-      "doc_path": "data/docs/5283860c12e10e1b.md",
+      "url": "https://antigravity.google/blog/mcp-apps-in-antigravity/",
+      "doc_path": "data/docs/d0b4099e16e0ba83.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "将 MCP Apps 引入 Antigravity",
@@ -3059,7 +3016,7 @@
         "推理/Thinking"
       ],
       "published_at": "2026-11-23T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.35.0",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.35.0",
       "doc_path": "data/docs/899b4b27cff2c5a5.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -3111,7 +3068,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "86166ae0d573f603",
+      "id": "cc7173a954f6001c",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -3134,8 +3091,8 @@
         "新版本"
       ],
       "published_at": "2026-11-23T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/plugin-ecosystem-momentum/",
-      "doc_path": "data/docs/86166ae0d573f603.md",
+      "url": "https://antigravity.google/blog/plugin-ecosystem-momentum/",
+      "doc_path": "data/docs/cc7173a954f6001c.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "拓展 Antigravity 插件生态系统",
@@ -3293,7 +3250,7 @@
         "MCP"
       ],
       "published_at": "2026-11-20T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.34.0",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.34.0",
       "doc_path": "data/docs/ae5cc24f4ee69800.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -3502,7 +3459,7 @@
         "新模型"
       ],
       "published_at": "2026-11-18T09:00:00+08:00",
-      "url": "https://antigravity.google:443/docs/changelog/",
+      "url": "https://antigravity.google/docs/changelog/",
       "doc_path": "data/docs/f9adcf052e7ab4a1.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -3519,7 +3476,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "2ac24f5f4cb9aa7d",
+      "id": "84cf84bf6cae8682",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -3543,8 +3500,8 @@
         "推理/Thinking"
       ],
       "published_at": "2026-11-18T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/gemini-4-neon-in-google-antigravity/",
-      "doc_path": "data/docs/2ac24f5f4cb9aa7d.md",
+      "url": "https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/",
+      "doc_path": "data/docs/84cf84bf6cae8682.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "Google Antigravity 中的 Gemini 4 Neon",
@@ -3566,7 +3523,7 @@
       "product": "Gemini",
       "source_id": "gemini-api-changelog",
       "source_name": "Gemini API Changelog",
-      "version": "v3.00",
+      "version": "",
       "severity": "major",
       "title": "November 18, 2026 — Gemini 4 Neon (gemini-4-neon) generally available (GA): Released Gemini 4 Neon (gemini-4-neon)…",
       "summary": "Gemini 4 Neon (gemini-4-neon) generally available (GA): Released Gemini 4 Neon (gemini-4-neon), bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows. Available on the paid tier at pricing of $3.00 per 1M input tokens and $15.00 per 1M output tokens…",
@@ -3652,7 +3609,7 @@
         "MCP"
       ],
       "published_at": "2026-11-17T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.33.0",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.33.0",
       "doc_path": "data/docs/2c787a58c2a55243.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -3855,7 +3812,7 @@
         "Agent"
       ],
       "published_at": "2026-11-16T09:00:00+08:00",
-      "url": "https://antigravity.google:443/releases?tab=hub&amp;version=2.32.2",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.32.2",
       "doc_path": "data/docs/c27ed3c3ecc277ef.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
@@ -3933,7 +3890,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "6e75fe836f585e77",
+      "id": "b8eb13aa7b11ae7a",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -3957,8 +3914,8 @@
         "新模型"
       ],
       "published_at": "2026-11-12T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/gemini-4-hydrogen-in-google-antigravity/",
-      "doc_path": "data/docs/6e75fe836f585e77.md",
+      "url": "https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity/",
+      "doc_path": "data/docs/b8eb13aa7b11ae7a.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "Gemini 4 Hydrogen 和 Orchestrator",
@@ -3980,7 +3937,7 @@
       "product": "Gemini",
       "source_id": "gemini-api-changelog",
       "source_name": "Gemini API Changelog",
-      "version": "v1.50",
+      "version": "",
       "severity": "major",
       "title": "November 12, 2026 — Gemini 4 Hydrogen (gemini-4-hydrogen) generally available (GA): Released Gemini 4 Hydrogen…",
       "summary": "Gemini 4 Hydrogen (gemini-4-hydrogen) generally available (GA): Released Gemini 4 Hydrogen (gemini-4-hydrogen), bringing cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows. Available on the free tier and at paid-tier pricing of $1.50 per 1M input tokens and $7.50 per 1M output tokens…",
@@ -4074,7 +4031,7 @@
       "translator": "claude-sonnet-5-5"
     },
     {
-      "id": "5f06c2d9effcaa97",
+      "id": "1007ba15be6cb615",
       "product": "Antigravity",
       "source_id": "antigravity-blog",
       "source_name": "Antigravity Official Blog",
@@ -4098,8 +4055,8 @@
         "Agent"
       ],
       "published_at": "2026-11-10T09:00:00+08:00",
-      "url": "https://antigravity.google:443/blog/gemini-4-carbon-in-google-antigravity/",
-      "doc_path": "data/docs/5f06c2d9effcaa97.md",
+      "url": "https://antigravity.google/blog/gemini-4-carbon-in-google-antigravity/",
+      "doc_path": "data/docs/1007ba15be6cb615.md",
       "fetched_at": "2026-12-16T02:06:10+08:00",
       "mail_status": "baseline",
       "title_zh": "Gemini 4 Carbon 与 /swarm",
@@ -4121,7 +4078,7 @@
       "product": "Gemini",
       "source_id": "gemini-api-changelog",
       "source_name": "Gemini API Changelog",
-      "version": "v2.00",
+      "version": "",
       "severity": "major",
       "title": "November 10, 2026 — Gemini 4 Carbon (gemini-4-carbon) generally available (GA): Released Gemini 4 Carbon…",
       "summary": "Gemini 4 Carbon (gemini-4-carbon) generally available (GA): Released Gemini 4 Carbon (gemini-4-carbon), our most capable reasoning model built for sustained agentic coding, multimodal knowledge work, scientific reasoning, and cybersecurity defense, available at introductory pricing of $2.00 per 1M input tokens and $10.00 per 1M output tokens through…",

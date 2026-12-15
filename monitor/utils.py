@@ -15,7 +15,7 @@ from urllib.parse import urljoin, urlparse
 
 SHANGHAI_TZ = timezone(timedelta(hours=8), name="Asia/Shanghai")
 
-SEMVER_RE = re.compile(r"\bv?(\d+)\.(\d+)(?:\.(\d+))?(?:[-+][0-9A-Za-z.-]+)?\b")
+SEMVER_RE = re.compile(r"(?<![\$€£¥\d])\bv?(\d+)\.(\d+)(?:\.(\d+))?(?:[-+][0-9A-Za-z.-]+)?\b(?![xX%])")
 
 MONTH_MAP = {
     "jan": 1, "january": 1,
@@ -172,14 +172,22 @@ def parse_semver(version: str) -> Optional[Tuple[int, int, int]]:
 
 
 def sanitize_http_url(url: str, fallback: str = "") -> str:
-    """Allow only http:// and https:// URLs to prevent javascript:/data: injection."""
+    """Allow only http:// and https:// URLs and strip redundant default ports (:443/:80)."""
     if not url or not isinstance(url, str):
         return fallback
-    cleaned = url.strip()
+    cleaned = html.unescape(url.strip())
     if not cleaned:
         return fallback
     parsed = urlparse(cleaned)
-    if parsed.scheme.lower() in ("http", "https") and parsed.netloc:
+    scheme = parsed.scheme.lower()
+    if scheme in ("http", "https") and parsed.netloc:
+        netloc = parsed.netloc
+        if scheme == "https" and netloc.endswith(":443"):
+            parsed = parsed._replace(netloc=netloc[:-4])
+            return parsed.geturl()
+        if scheme == "http" and netloc.endswith(":80"):
+            parsed = parsed._replace(netloc=netloc[:-3])
+            return parsed.geturl()
         return cleaned
     return fallback
 
@@ -188,7 +196,7 @@ def normalize_url(base_url: str, href: str) -> str:
     safe_base = sanitize_http_url(base_url, fallback="")
     if not href:
         return safe_base
-    href = href.strip()
+    href = html.unescape(href.strip())
     if href.startswith("#"):
         if not safe_base:
             return ""

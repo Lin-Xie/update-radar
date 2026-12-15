@@ -24,7 +24,7 @@ Stay on top of official updates from major AI products without checking changelo
 
 - **First-Party Tracking**: Continuously monitors official changelogs, blogs, releases, and key X accounts for Antigravity, Gemini, Claude, and OpenAI, with automatic deduplication and full detail extraction.
 - **Side-by-Side Bilingual Reading**: New English announcements are translated to Simplified Chinese upon ingestion and stored alongside the original text—switch languages anytime with zero extra API calls.
-- **Tiered Email Alerts**: Major launches trigger instant email alerts, while minor updates are bundled into a single daily digest so you stay informed without inbox noise.
+- **Tiered Email Alerts**: Major launches trigger instant alerts while minor updates bundle into a daily digest—each item is distilled into a concise brief by your configured LLM and links straight to the full timeline entry.
 - **Serverless & Free to Host**: Runs on GitHub Actions and publishes automatically to GitHub Pages—fork once to launch your own live timeline.
 - **Web Dashboard & Native Plugin**: Browse, filter, search, and export Markdown in the standalone web app, or use the native Antigravity side-pane plugin to switch model keys visually and run one-click AI deep dives.
 
@@ -46,7 +46,7 @@ Stay on top of official updates from major AI products without checking changelo
 
 | Group | Secret | Description |
 | :--- | :--- | :--- |
-| **Translation LLM** *(optional)* | `AI_API_PROTOCOL` | `anthropic` or `openai` (auto-detected if omitted) |
+| **LLM (Translation & Briefs)** *(optional)* | `AI_API_PROTOCOL` | `anthropic` or `openai` (auto-detected if omitted) |
 | | `AI_API_BASE` | Official or compatible gateway URL (e.g. `https://api.anthropic.com`) |
 | | `AI_API_KEY` | Your API key (falls back to free keyless translation when unset) |
 | | `AI_MODEL` | Model name (e.g. `claude-sonnet-5-5`, `gpt-4o-mini`) |
@@ -55,12 +55,12 @@ Stay on top of official updates from major AI products without checking changelo
 | | `SMTP_USER` | Sender email address |
 | | `SMTP_PASS` | SMTP authorization code / App Password |
 | | `MAIL_TO` | Recipient email(s), comma-separated |
-| | `PUBLIC_SITE_URL` | Your GitHub Pages URL (adds a direct link button in emails) |
+| | `PUBLIC_SITE_URL` | Your GitHub Pages URL (email cards deep-link straight to the matching entry) |
 
 4. Open **Actions → AI Update Radar Monitor → Run workflow** once to populate updates and publish Pages.
 
 ## Switching Your Translation Model & Key
 
-- **Cloud Monitor**: Update `AI_API_*` in **Settings → Secrets** (only new items are translated; idle runs make zero API calls).
+- **Cloud Monitor**: Update `AI_API_*` in **Settings → Secrets** (invoked only for new updates and email summaries; idle runs make zero API calls).
 - **Antigravity Plugin**: Click `⚙ 设置` in the panel header to configure protocol, endpoint, model, and API key with live connectivity testing.
 - **Local CLI**: Copy `.env.example` to `.env` and fill in your credentials.

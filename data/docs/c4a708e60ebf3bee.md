@@ -6,7 +6,7 @@
 - **重要度**：重大更新 (major)
 - **发布时间**：2026-12-15T09:00:00+08:00
 - **标签**：官方更新, Science, 新版本, 新模型
-- **官方链接**：https://antigravity.google:443/blog/gemini-extends-protein-structure-prediction/
+- **官方链接**：https://antigravity.google/blog/gemini-extends-protein-structure-prediction/
 
 ## 中文摘要
 

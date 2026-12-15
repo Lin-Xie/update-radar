@@ -726,12 +726,33 @@ def parse_openai_changelog(
     return entries
 
 
-def _fetch_article_meta_summary(url: str, user_agent: str, timeout: int) -> Tuple[str, str]:
-    """Fetch meta description & opening paragraphs for a blog article."""
+def _extract_article_pub_date(html_text: str) -> Optional[datetime]:
+    """Extract real publication date from an article detail page."""
+    for art in _extract_json_ld_articles(html_text):
+        dt = parse_iso_datetime(art.get("date"))
+        if dt is not None:
+            return dt
+    for pat in (
+        r'<meta[^>]+property=["\']article:published_time["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']article:published_time["\']',
+        r'<time[^>]+datetime=["\']([^"\']+)["\']',
+        r'<time[^>]*>([^<]{6,40})</time>',
+        r'<span[^>]*class=["\'][^"\']*caption[^"\']*["\'][^>]*>([^<]*20\d{2}[^<]*)</span>',
+    ):
+        m = re.search(pat, html_text, flags=re.IGNORECASE)
+        if m:
+            dt = parse_iso_datetime(clean_text(m.group(1))) or extract_date_from_text(clean_text(m.group(1)))
+            if dt is not None:
+                return dt
+    return None
+
+
+def _fetch_article_meta_summary(url: str, user_agent: str, timeout: int) -> Tuple[str, str, Optional[datetime]]:
+    """Fetch meta description, opening paragraphs, and publication date for a blog article."""
     try:
         _, body, _, _ = _http_get(url=url, user_agent=user_agent, timeout=min(timeout, 10))
     except Exception:  # noqa: BLE001
-        return "", ""
+        return "", "", None
     desc = ""
     for pat in (
         r'<meta[^>]+name="description"[^>]+content="([^"]+)"',
@@ -744,6 +765,7 @@ def _fetch_article_meta_summary(url: str, user_agent: str, timeout: int) -> Tupl
             desc = clean_text(m.group(1))
             if desc:
                 break
+    pub_dt = _extract_article_pub_date(body)
     parser = _SemanticHTMLCollector()
     parser.feed(body)
     parser._flush()
@@ -756,7 +778,7 @@ def _fetch_article_meta_summary(url: str, user_agent: str, timeout: int) -> Tupl
         paras = [b["text"] for b in parser.blocks if b["tag"] == "p" and len(b["text"]) >= 40][:5]
     summary = desc or (paras[0] if paras else "")
     content = _build_full_content(([desc] if desc else []) + paras, [])
-    return truncate_text(summary, 360), content
+    return truncate_text(summary, 360), content, pub_dt
 
 
 def parse_antigravity_blog(
@@ -770,7 +792,7 @@ def parse_antigravity_blog(
     existing_seen: Optional[set] = None,
     fetch_article_bodies: bool = True,
 ) -> List[RawEntry]:
-    """Dedicated parser for antigravity.google/blog/ filtering out category nav chips."""
+    """Dedicated parser for antigravity.google/blog/ filtering out category nav chips and banner duplicates."""
     if "/blog/" not in html_text or "antigravity.google" not in base_url:
         return []
 
@@ -784,12 +806,13 @@ def parse_antigravity_blog(
         r'<a[^>]+href="(/blog/[a-z0-9-]+/?)"[^>]*>(.*?)</a>',
         flags=re.IGNORECASE | re.DOTALL,
     )
-    candidates: List[Dict[str, Any]] = []
-    seen_urls = set()
+    candidates_by_key: Dict[str, Dict[str, Any]] = {}
+    ordered_keys: List[str] = []
 
     for m in link_re.finditer(html_text):
         href = normalize_url(base_url, m.group(1))
-        if href in seen_urls or href.rstrip("/") == base_url.rstrip("/"):
+        dedup_key = href.rstrip("/")
+        if dedup_key == base_url.rstrip("/"):
             continue
         inner = m.group(2)
         h_m = re.search(r"<h[2-4][^>]*>(.*?)</h[2-4]>", inner, re.S)
@@ -797,37 +820,52 @@ def parse_antigravity_blog(
         title = re.sub(r"\s+(?:Read post|Read blog|Read more)\s*$", "", title, flags=re.IGNORECASE).strip()
         if not title or len(title) < 8 or title.lower() in ("read blog", "read more", "view all"):
             continue
-        seen_urls.add(href)
 
         # Inspect nearby HTML slice after the link for publication date & reading time
         window = html_text[m.end() : m.end() + 900]
         date_m = re.search(r"<span[^>]*class=\"[^\"]*caption[^\"]*\"[^>]*>([^<]*\d{4}[^<]*)</span>", window)
-        pub_dt = (
+        parsed_dt = (
             extract_date_from_text(clean_text(date_m.group(1))) if date_m else extract_date_from_text(window[:300])
-        ) or now_dt
+        )
         tags = [
             clean_text(t)
             for t in re.findall(r'data-tag-chip="([^"]+)"', window[:600])
             if clean_text(t)
         ]
 
-        candidates.append(
-            {
-                "title": title,
-                "url": href,
-                "pub_dt": pub_dt,
-                "tags": tags[:3],
-            }
-        )
-        if len(candidates) >= max_items:
-            break
+        # Canonical blog article URL ends with '/' (matches main post cards)
+        canonical_url = dedup_key + "/"
+        entry_cand = {
+            "title": title,
+            "url": canonical_url,
+            "pub_dt": parsed_dt,
+            "tags": tags[:3],
+        }
+
+        if dedup_key in candidates_by_key:
+            prev = candidates_by_key[dedup_key]
+            # Prefer the dated list card over an undated hero banner duplicate
+            if prev["pub_dt"] is None and parsed_dt is not None:
+                candidates_by_key[dedup_key] = entry_cand
+            elif not prev["tags"] and tags:
+                prev["tags"] = tags[:3]
+            continue
+
+        candidates_by_key[dedup_key] = entry_cand
+        ordered_keys.append(dedup_key)
+
+    candidates = [candidates_by_key[k] for k in ordered_keys][:max_items]
 
     entries: List[RawEntry] = []
-    meta_results: Dict[str, Tuple[str, str]] = {}
+    meta_results: Dict[str, Tuple[str, str, Optional[datetime]]] = {}
     if fetch_article_bodies:
         import concurrent.futures
 
-        to_fetch = [c for c in candidates if make_item_id(source_id, c["url"]) not in existing_seen]
+        to_fetch = [
+            c
+            for c in candidates
+            if make_item_id(source_id, c["url"]) not in existing_seen or c["pub_dt"] is None
+        ]
         if to_fetch:
             with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(to_fetch))) as pool:
                 futs = {
@@ -839,18 +877,22 @@ def parse_antigravity_blog(
                     try:
                         meta_results[u] = fut.result()
                     except Exception:  # noqa: BLE001
-                        meta_results[u] = ("", "")
+                        meta_results[u] = ("", "", None)
 
     for cand in candidates:
         item_id = make_item_id(source_id, cand["url"])
         summary = cand["title"]
         content = ""
+        pub_dt = cand["pub_dt"]
         if cand["url"] in meta_results:
-            meta_sum, full_body = meta_results[cand["url"]]
+            meta_sum, full_body, detail_dt = meta_results[cand["url"]]
             if meta_sum:
                 summary = meta_sum
             if full_body:
                 content = full_body
+            if pub_dt is None and detail_dt is not None:
+                pub_dt = detail_dt
+        pub_dt = pub_dt or now_dt
 
         bullets = [p for p in content.split("\n\n") if p and p != summary][:6] if content else []
         entries.append(
@@ -863,7 +905,7 @@ def parse_antigravity_blog(
                 summary=summary,
                 bullets=bullets,
                 url=cand["url"],
-                published_at=format_iso(cand["pub_dt"]),
+                published_at=format_iso(pub_dt),
                 version=extract_version(cand["title"]),
                 raw_text=f"{cand['title']}\n{summary}\n{content[:2000]}",
                 content=content or summary,

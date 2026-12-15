@@ -13,6 +13,7 @@ from monitor.classifier import classify_entry
 from monitor.fetcher import (
     FetchResult,
     RawEntry,
+    parse_antigravity_blog,
     parse_antigravity_changelog,
     parse_feed_xml,
     parse_html_changelog,
@@ -23,7 +24,7 @@ from monitor.mailer import send_html_email
 from monitor.renderer import render_email_html, render_item_markdown
 from monitor.run import run_monitor
 from monitor.translator import summarize_items_for_email, translate_item_inplace
-from monitor.utils import SHANGHAI_TZ, normalize_url, read_json, sanitize_http_url
+from monitor.utils import SHANGHAI_TZ, extract_version, normalize_url, read_json, sanitize_http_url
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 RULES = read_json(ROOT_DIR / "config" / "rules.json")
@@ -209,6 +210,39 @@ class TestParsersAndEndToEndFlow(unittest.TestCase):
         self.assertEqual(ag_entries[0].version, "v2.41.0")
         self.assertEqual(len(ag_entries[0].bullets), 3)
         self.assertIn("[Improvements] Imp A", ag_entries[0].bullets[0])
+
+        # Antigravity blog parser: undated hero banner (no trailing slash) must merge with dated list card
+        blog_html = '''<main>
+          <div class="hero">
+            <a href="/blog/gemini-4-neon-in-google-antigravity">New Gemini 4 Neon and Orchestrator now in Google Antigravity</a>
+          </div>
+          <section class="list">
+            <article>
+              <a href="/blog/gemini-4-neon-in-google-antigravity/"><h3>Gemini 4 Neon in Google Antigravity</h3></a>
+              <span class="caption">November 18, 2026</span>
+            </article>
+          </section>
+        </main>'''
+        blog_src = {"id": "antigravity-blog", "name": "Antigravity Blog", "product": "Antigravity", "max_items": 10}
+        blog_entries = parse_antigravity_blog(
+            blog_html,
+            blog_src,
+            "https://antigravity.google:443/blog/",
+            now_dt,
+            fetch_article_bodies=False,
+        )
+        self.assertEqual(len(blog_entries), 1)
+        self.assertTrue(blog_entries[0].published_at.startswith("2026-11-18"))
+        self.assertEqual(blog_entries[0].url, "https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/")
+
+        # URL entity unescape, default port stripping, and currency-price version exclusion
+        self.assertEqual(
+            normalize_url("https://antigravity.google:443/docs/changelog/", "/releases?tab=hub&amp;version=2.41.1"),
+            "https://antigravity.google/releases?tab=hub&version=2.41.1",
+        )
+        self.assertEqual(extract_version("Available at pricing of $3.00 per 1M input tokens"), "")
+        self.assertEqual(extract_version("Paid tier at $0.10 per request and 1.25x cache write"), "")
+        self.assertEqual(extract_version("Release v2.41.1 — Claude Opus 4.6"), "v2.41.1")
 
         # OpenAI changelog per-event split parser
         oai_html = '''<div class="mb-12"><h3 class="_ChangelogSectionTitle_1">December, 2026</h3>
