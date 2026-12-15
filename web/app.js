@@ -444,6 +444,44 @@
 
     renderPills();
     renderTimeline();
+    focusItemFromUrl();
+  }
+
+  function focusItemFromUrl() {
+    let targetId = "";
+    try {
+      targetId = new URLSearchParams(window.location.search).get("item") || "";
+    } catch {
+      return;
+    }
+    if (!targetId) return;
+    const exists = state.items.some((it) => it.id === targetId);
+    if (!exists) return;
+
+    state.product = "全部";
+    state.majorOnly = false;
+    state.unreadOnly = false;
+    state.starredOnly = false;
+    state.query = "";
+    state.expandedIds.add(targetId);
+    if (!state.readIds.has(targetId)) {
+      state.readIds.add(targetId);
+      saveSet(STORAGE_KEYS.read, state.readIds);
+    }
+    renderPills();
+    renderTimeline();
+
+    window.requestAnimationFrame(() => {
+      const cards = els.timelineRoot.querySelectorAll("article.card");
+      for (const card of cards) {
+        if (card.dataset.id === targetId) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.add("card-focus");
+          window.setTimeout(() => card.classList.remove("card-focus"), 2400);
+          break;
+        }
+      }
+    });
   }
 
   function bindEvents() {

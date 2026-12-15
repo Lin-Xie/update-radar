@@ -22,7 +22,7 @@ from monitor.fetcher import (
 from monitor.mailer import send_html_email
 from monitor.renderer import render_email_html, render_item_markdown
 from monitor.run import run_monitor
-from monitor.translator import translate_item_inplace
+from monitor.translator import summarize_items_for_email, translate_item_inplace
 from monitor.utils import SHANGHAI_TZ, normalize_url, read_json, sanitize_http_url
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
@@ -280,7 +280,9 @@ class TestParsersAndEndToEndFlow(unittest.TestCase):
             with mock.patch(
                 "monitor.run.fetch_source",
                 return_value=FetchResult(source_id="gemini-api-changelog", status="ok", entries=baseline_raw),
-            ), mock.patch("monitor.run.translate_items_batch", return_value=0):
+            ), mock.patch("monitor.run.translate_items_batch", return_value=0), mock.patch(
+                "monitor.run.summarize_items_for_email", return_value={}
+            ):
                 res1 = run_monitor(
                     root_dir=root,
                     dry_run=True,
@@ -321,7 +323,9 @@ class TestParsersAndEndToEndFlow(unittest.TestCase):
             with mock.patch(
                 "monitor.run.fetch_source",
                 return_value=FetchResult(source_id="gemini-api-changelog", status="ok", entries=inc_raw),
-            ), mock.patch("monitor.run.translate_items_batch", return_value=0):
+            ), mock.patch("monitor.run.translate_items_batch", return_value=0), mock.patch(
+                "monitor.run.summarize_items_for_email", return_value={}
+            ):
                 res2 = run_monitor(
                     root_dir=root,
                     dry_run=True,
@@ -339,7 +343,7 @@ class TestParsersAndEndToEndFlow(unittest.TestCase):
             with mock.patch(
                 "monitor.run.fetch_source",
                 return_value=FetchResult(source_id="gemini-api-changelog", status="not_modified"),
-            ):
+            ), mock.patch("monitor.run.summarize_items_for_email", return_value={}):
                 res3 = run_monitor(
                     root_dir=root,
                     dry_run=True,
@@ -376,9 +380,47 @@ class TestParsersAndEndToEndFlow(unittest.TestCase):
             site_title="AI Update Radar",
             generated_at="2026-12-16T01:00:00+08:00",
             public_site_url="https://example.github.io/update-radar/",
+            briefs={"deadbeef12345678": "新增侧边栏与全局侧栏 MCP Apps 入口。"},
         )
         self.assertIn("重大更新", mail["subject"])
-        self.assertIn("打开独立公告时间线", mail["html"])
+        self.assertIn("打开完整时间线", mail["html"])
+        self.assertIn("https://example.github.io/update-radar/?item=deadbeef12345678", mail["html"])
+        self.assertIn("新增侧边栏与全局侧栏 MCP Apps 入口。", mail["html"])
+        self.assertIn("官方原文", mail["html"])
+        self.assertNotIn("<ul", mail["html"])
+        self.assertNotIn("background:#0f172a", mail["html"])
+
+        # Fallback to official URL when public_site_url is unset
+        mail_no_site = render_email_html(
+            kind="major",
+            items=[item],
+            site_title="AI Update Radar",
+            generated_at="2026-12-16T01:00:00+08:00",
+            public_site_url="",
+        )
+        self.assertIn("https://antigravity.google/changelog", mail_no_site["html"])
+        self.assertIn("查看官方原文", mail_no_site["html"])
+
+        # LLM brief summarizer: model token masking + keyless fallback
+        llm_item = {
+            "id": "gpt6item",
+            "product": "OpenAI",
+            "title_zh": "GPT-6.3 发布",
+            "summary_zh": "新增音频支持与长上下文。",
+            "bullets_zh": ["新增 GPT-6.3 音频输入", "修复若干小问题"],
+        }
+        with mock.patch(
+            "monitor.translator.get_llm_config",
+            return_value={"api_key": "k", "base": "https://api.anthropic.com", "model": "claude-sonnet-5-5", "protocol": "anthropic"},
+        ), mock.patch(
+            "monitor.translator._call_anthropic_messages",
+            return_value='["推出 __AURM0__ 并新增音频输入支持。"]',
+        ):
+            briefs = summarize_items_for_email([llm_item])
+        self.assertEqual(briefs, {"gpt6item": "推出 GPT-6.3 并新增音频输入支持。"})
+
+        with mock.patch("monitor.translator.get_llm_config", return_value=None):
+            self.assertEqual(summarize_items_for_email([llm_item]), {})
 
     def test_security_url_sanitization_and_smtp_error_masking(self) -> None:
         self.assertEqual(sanitize_http_url("javascript:alert(1)", fallback="#"), "#")

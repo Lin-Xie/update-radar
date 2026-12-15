@@ -15,7 +15,7 @@ from monitor.classifier import classify_entry
 from monitor.fetcher import fetch_source
 from monitor.mailer import is_smtp_configured, load_smtp_config, send_html_email
 from monitor.renderer import render_email_html, render_item_markdown
-from monitor.translator import translate_items_batch
+from monitor.translator import summarize_items_for_email, translate_items_batch
 from monitor.utils import (
     format_iso,
     load_dotenv,
@@ -112,12 +112,14 @@ def run_monitor(
                     "url": "https://antigravity.google/changelog",
                 }
             ]
+        briefs = summarize_items_for_email(sample_items)
         mail = render_email_html(
             kind="baseline",
             items=sample_items,
             site_title=site_title,
             generated_at=now_iso,
             public_site_url=load_smtp_config().get("public_site_url", ""),
+            briefs=briefs,
         )
         preview_file = (preview_mail_dir / "test_mail.html") if preview_mail_dir else None
         ok, status = send_html_email(
@@ -231,12 +233,14 @@ def run_monitor(
         snapshot_limit = int(rules_cfg.get("baseline_snapshot_limit", 5))
         snapshot_items = all_items[:snapshot_limit]
         if snapshot_items:
+            briefs = summarize_items_for_email(snapshot_items)
             mail = render_email_html(
                 kind="baseline",
                 items=snapshot_items,
                 site_title=site_title,
                 generated_at=now_iso,
                 public_site_url=public_site_url,
+                briefs=briefs,
             )
             preview_file = (preview_mail_dir / "baseline_mail.html") if preview_mail_dir else None
             ok, status = send_html_email(
@@ -252,12 +256,14 @@ def run_monitor(
 
         if new_majors:
             new_majors.sort(key=lambda it: it.get("published_at", ""), reverse=True)
+            briefs = summarize_items_for_email(new_majors)
             mail = render_email_html(
                 kind="major",
                 items=new_majors,
                 site_title=site_title,
                 generated_at=now_iso,
                 public_site_url=public_site_url,
+                briefs=briefs,
             )
             preview_file = (preview_mail_dir / "major_mail.html") if preview_mail_dir else None
             ok, status = send_html_email(
@@ -279,12 +285,14 @@ def run_monitor(
             digest_items = [items_by_id[iid] for iid in pending_ids if iid in items_by_id]
             digest_items.sort(key=lambda it: it.get("published_at", ""), reverse=True)
             if digest_items:
+                briefs = summarize_items_for_email(digest_items)
                 mail = render_email_html(
                     kind="digest",
                     items=digest_items,
                     site_title=site_title,
                     generated_at=now_iso,
                     public_site_url=public_site_url,
+                    briefs=briefs,
                 )
                 preview_file = (preview_mail_dir / "digest_mail.html") if preview_mail_dir else None
                 ok, status = send_html_email(

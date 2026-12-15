@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import html
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from .utils import sanitize_http_url
 
@@ -63,68 +64,79 @@ def render_item_markdown(item: Dict[str, Any]) -> str:
     return "\n".join(lines).strip() + "\n"
 
 
-def _render_item_card_html(item: Dict[str, Any]) -> str:
+def _build_item_target_url(item: Dict[str, Any], public_site_url: str) -> str:
+    """Build deep-link URL to the public timeline item when configured, else official URL."""
+    safe_site = sanitize_http_url(public_site_url, fallback="")
+    item_id = str(item.get("id") or "").strip()
+    if safe_site and item_id:
+        parts = urlsplit(safe_site)
+        query_items = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k != "item"]
+        query_items.append(("item", item_id))
+        return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query_items), ""))
+    return sanitize_http_url(item.get("url", ""), fallback="#")
+
+
+def _render_item_card_html(
+    item: Dict[str, Any],
+    *,
+    public_site_url: str = "",
+    brief: str = "",
+) -> str:
     product = html.escape(item.get("product", ""))
     color = PRODUCT_COLORS.get(item.get("product", ""), "#334155")
     severity = item.get("severity", "minor")
     sev_badge = (
-        '<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;'
-        'font-weight:600;background:#fee2e2;color:#b91c1c;margin-left:6px;">重大更新</span>'
+        '<span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;'
+        'font-weight:600;background:#fef2f2;color:#b91c1c;margin-left:6px;">重大更新</span>'
         if severity == "major"
-        else '<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;'
-        'font-weight:500;background:#f1f5f9;color:#475569;margin-left:6px;">常规动态</span>'
+        else ""
     )
     ver = item.get("version", "")
     ver_badge = (
-        f'<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;'
-        f'font-family:ui-monospace,Consolas,monospace;background:#e2e8f0;color:#0f172a;margin-left:6px;">'
+        f'<span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;'
+        f'font-family:ui-monospace,Consolas,monospace;background:#f1f5f9;color:#334155;margin-left:6px;">'
         f"{html.escape(ver)}</span>"
         if ver
         else ""
     )
     title_display = html.escape(item.get("title_zh") or item.get("title", ""))
-    orig_title = item.get("title", "")
-    orig_sub = (
-        f'<div style="font-size:12px;color:#64748b;margin-bottom:6px;">{html.escape(orig_title)}</div>'
-        if item.get("title_zh") and item.get("title_zh") != orig_title
-        else ""
+    brief_text = html.escape(
+        brief.strip() or item.get("summary_zh") or item.get("summary") or item.get("title_zh") or item.get("title", "")
     )
-    summary = html.escape(item.get("summary_zh") or item.get("summary", ""))
-    url = html.escape(sanitize_http_url(item.get("url", ""), fallback="#"))
+    safe_site = sanitize_http_url(public_site_url, fallback="")
+    target_url = html.escape(_build_item_target_url(item, safe_site))
+    orig_url_raw = sanitize_http_url(item.get("url", ""), fallback="")
     pub = html.escape(item.get("published_at", "")[:16].replace("T", " "))
-    src = html.escape(item.get("source_name", ""))
 
-    bullets_html = ""
-    bullets = item.get("bullets_zh") or item.get("bullets") or []
-    if bullets:
-        li_items = "".join(
-            f'<li style="margin:4px 0;color:#334155;font-size:13px;line-height:1.55;">{html.escape(b)}</li>'
-            for b in bullets[:10]
-        )
-        more_note = (
-            f'<div style="font-size:12px;color:#64748b;margin-top:4px;">… 另有 {len(bullets) - 10} 条更新，点击下方查看完整公告</div>'
-            if len(bullets) > 10
+    if safe_site:
+        orig_link = (
+            f' &nbsp;·&nbsp; <a href="{html.escape(orig_url_raw)}" style="color:#64748b;text-decoration:none;">官方原文 &nearr;</a>'
+            if orig_url_raw
             else ""
         )
-        bullets_html = f'<ul style="margin:10px 0 12px 18px;padding:0;">{li_items}</ul>{more_note}'
+        footer_links = (
+            f'<a href="{target_url}" style="color:#2563eb;text-decoration:none;font-weight:500;">查看完整明细 &rarr;</a>'
+            f"{orig_link}"
+        )
+    else:
+        footer_links = (
+            f'<a href="{target_url}" style="color:#2563eb;text-decoration:none;font-weight:500;">查看官方原文 &rarr;</a>'
+        )
 
     return f"""
-    <div style="border:1px solid #e2e8f0;border-left:4px solid {color};border-radius:10px;padding:16px 18px;margin-bottom:14px;background:#ffffff;">
-      <div style="margin-bottom:8px;">
-        <span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;background:{color};color:#ffffff;">{product}</span>
+    <div style="border:1px solid #e2e8f0;border-left:3px solid {color};border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#ffffff;">
+      <div style="margin-bottom:7px;">
+        <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:{color};color:#ffffff;">{product}</span>
         {ver_badge}
         {sev_badge}
-        <span style="float:right;font-size:12px;color:#64748b;">{pub}</span>
+        <span style="float:right;font-size:12px;color:#94a3b8;">{pub}</span>
       </div>
-      <div style="font-size:16px;font-weight:600;color:#0f172a;line-height:1.4;margin-bottom:4px;">
-        <a href="{url}" style="color:#0f172a;text-decoration:none;">{title_display}</a>
+      <div style="font-size:15px;font-weight:600;color:#0f172a;line-height:1.4;margin-bottom:6px;">
+        <a href="{target_url}" style="color:#0f172a;text-decoration:none;">{title_display}</a>
       </div>
-      {orig_sub}
-      <div style="font-size:13px;color:#475569;line-height:1.6;margin-bottom:8px;">{summary}</div>
-      {bullets_html}
-      <div style="font-size:12px;color:#64748b;margin-top:8px;">
-        来源：{src} &nbsp;·&nbsp;
-        <a href="{url}" style="color:#2563eb;text-decoration:none;font-weight:500;">查看官方原文 &rarr;</a>
+      <div style="font-size:13.5px;color:#334155;line-height:1.65;margin-bottom:9px;">{brief_text}</div>
+      <div style="font-size:12px;color:#64748b;">
+        {footer_links}
       </div>
     </div>
     """
@@ -137,37 +149,44 @@ def render_email_html(
     site_title: str,
     generated_at: str,
     public_site_url: str = "",
+    briefs: Optional[Dict[str, str]] = None,
 ) -> Dict[str, str]:
     """Return {'subject': ..., 'html': ..., 'text': ...} for baseline / major / digest mails."""
     count = len(items)
+    brief_map = briefs or {}
     if kind == "baseline":
-        subject = f"[{site_title}] 监控已启动 · 最近 {count} 条最新动态快照"
-        heading = "监控已启动"
-        subtitle = f"已完成首次基线初始化（共记录当前快照，展示最近 {count} 条动态）。历史旧更新不会重复推送。"
+        subject = f"[{site_title}] 监控已启动 · 最近 {count} 条最新动态"
+        heading = f"最近 {count} 条更新速览"
     elif kind == "major":
         first_prod = items[0]["product"] if items else "AI"
-        first_title = items[0]["title"] if items else "重大更新"
+        first_title = (items[0].get("title_zh") or items[0].get("title")) if items else "重大更新"
         if count == 1:
             subject = f"[{site_title} · 重大更新] {first_prod}: {first_title}"
         else:
             subject = f"[{site_title} · 重大更新] 新增 {count} 条重大更新（含 {first_prod}）"
         heading = f"发现 {count} 条重大更新"
-        subtitle = "检测到核心工具或模型能力重大发布，已即时为您合并推送。"
     else:
-        subject = f"[{site_title} · 每日摘要] {generated_at[:10]} 共 {count} 条常规动态"
-        heading = f"每日动态摘要（{generated_at[:10]}）"
-        subtitle = f"过去 24 小时共收录 {count} 条常规更新与动态。"
+        subject = f"[{site_title} · 每日摘要] {generated_at[:10]} 共 {count} 条动态"
+        heading = f"每日动态摘要 · {generated_at[:10]}（{count} 条）"
 
-    cards_html = "".join(_render_item_card_html(it) for it in items)
-    site_btn = ""
     safe_site_raw = sanitize_http_url(public_site_url, fallback="")
+    cards_html = "".join(
+        _render_item_card_html(
+            it,
+            public_site_url=safe_site_raw,
+            brief=brief_map.get(str(it.get("id") or ""), ""),
+        )
+        for it in items
+    )
+
+    site_btn = ""
     if safe_site_raw:
         safe_site = html.escape(safe_site_raw)
         site_btn = (
-            f'<div style="text-align:center;margin:22px 0 8px;">'
-            f'<a href="{safe_site}" style="display:inline-block;padding:10px 22px;border-radius:8px;'
-            f'background:#0f172a;color:#ffffff;font-size:13px;font-weight:600;text-decoration:none;">'
-            f"打开独立公告时间线 &rarr;</a></div>"
+            f'<div style="text-align:center;margin:20px 0 6px;">'
+            f'<a href="{safe_site}" style="display:inline-block;padding:9px 20px;border-radius:8px;'
+            f'border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:13px;font-weight:600;text-decoration:none;">'
+            f"打开完整时间线 &rarr;</a></div>"
         )
 
     body_html = f"""<!DOCTYPE html>
@@ -177,31 +196,34 @@ def render_email_html(
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{html.escape(subject)}</title>
 </head>
-<body style="margin:0;padding:24px 12px;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:#0f172a;">
-  <div style="max-width:680px;margin:0 auto;">
-    <div style="background:#0f172a;color:#f8fafc;border-radius:12px;padding:20px 24px;margin-bottom:18px;">
-      <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px;">{html.escape(site_title)}</div>
-      <div style="font-size:21px;font-weight:700;margin-bottom:6px;">{html.escape(heading)}</div>
-      <div style="font-size:13px;color:#cbd5e1;line-height:1.5;">{html.escape(subtitle)}</div>
+<body style="margin:0;padding:24px 14px;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;color:#0f172a;">
+  <div style="max-width:640px;margin:0 auto;">
+    <div style="padding:2px 0 14px;border-bottom:1px solid #e2e8f0;margin-bottom:18px;">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#64748b;margin-bottom:6px;">{html.escape(site_title)}</div>
+      <div style="font-size:21px;font-weight:700;color:#0f172a;line-height:1.3;">{html.escape(heading)}</div>
     </div>
     {cards_html}
     {site_btn}
-    <div style="text-align:center;font-size:11px;color:#94a3b8;margin-top:20px;line-height:1.6;">
-      生成时间：{html.escape(generated_at)} · 由 AI Update Radar 自动生成
+    <div style="text-align:center;font-size:11px;color:#94a3b8;margin-top:18px;line-height:1.6;">
+      {html.escape(generated_at[:16].replace('T', ' '))} · {html.escape(site_title)}
     </div>
   </div>
 </body>
 </html>
 """
 
-    text_lines = [subject, "=" * len(subject), subtitle, ""]
+    text_lines = [subject, "=" * len(subject), ""]
     for it in items:
         ver = f" ({it['version']})" if it.get("version") else ""
-        text_lines.append(f"[{it['product']}]{ver} {it['title']}")
-        text_lines.append(f"  {it.get('summary', '')}")
-        text_lines.append(f"  {it['url']}")
+        title_txt = it.get("title_zh") or it.get("title", "")
+        brief_txt = brief_map.get(str(it.get("id") or ""), "").strip() or it.get("summary_zh") or it.get("summary", "")
+        link_txt = _build_item_target_url(it, safe_site_raw)
+        text_lines.append(f"[{it['product']}]{ver} {title_txt}")
+        if brief_txt:
+            text_lines.append(f"  {brief_txt}")
+        text_lines.append(f"  {link_txt}")
         text_lines.append("")
-    if public_site_url:
-        text_lines.append(f"独立公告网页: {public_site_url}")
+    if safe_site_raw:
+        text_lines.append(f"完整时间线: {safe_site_raw}")
 
     return {"subject": subject, "html": body_html, "text": "\n".join(text_lines)}

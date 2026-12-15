@@ -577,3 +577,77 @@ def translate_items_batch(
         except Exception:  # noqa: BLE001
             continue
     return ok_count
+
+
+def summarize_items_for_email(
+    items: List[Dict[str, Any]],
+    *,
+    timeout: int = 40,
+) -> Dict[str, str]:
+    """Generate concise Chinese email briefs for a batch of items using the configured LLM.
+
+    Returns a mapping of {item_id: brief_zh}. Falls back to {} when no LLM key is
+    configured or if the request fails, allowing the renderer to use summary_zh cleanly.
+    """
+    if not items or os.environ.get("UPDATE_RADAR_DISABLE_TRANSLATE", "").strip() in ("1", "true", "yes"):
+        return {}
+    cfg = get_llm_config()
+    if not cfg:
+        return {}
+
+    raw_inputs: List[str] = []
+    item_ids: List[str] = []
+    for it in items:
+        iid = str(it.get("id") or "")
+        if not iid:
+            continue
+        title = str(it.get("title_zh") or it.get("title") or "").strip()
+        summary = str(it.get("summary_zh") or it.get("summary") or "").strip()
+        bullets = [str(b).strip() for b in (it.get("bullets_zh") or it.get("bullets") or []) if str(b).strip()]
+        content = str(it.get("content_zh") or it.get("content") or "").strip()
+        parts = [f"产品: {it.get('product', '')}"]
+        if it.get("version"):
+            parts.append(f"版本: {it['version']}")
+        parts.append(f"标题: {title}")
+        if summary:
+            parts.append(f"摘要: {summary}")
+        if bullets:
+            bullet_block = "\n".join(f"- {b}" for b in bullets[:25])
+            parts.append(f"明细:\n{bullet_block}")
+        elif content and content != summary:
+            parts.append(f"正文:\n{content[:1200]}")
+        raw_inputs.append("\n".join(parts)[:2200])
+        item_ids.append(iid)
+
+    if not raw_inputs:
+        return {}
+
+    masked_inputs, token_map = _mask_model_tokens(raw_inputs)
+    system_prompt = (
+        "你是 AI 产品更新邮件编辑。请为输入 JSON 数组中的每条官方更新分别提炼一段中文梗概。\n"
+        "严格要求：\n"
+        "1. 尽可能精简、惜字如金，但必须完整涵盖本次更新的核心大头特性与重要变更，果断略去零碎小修复和次要细节。\n"
+        "2. 使用自然流畅的纯文本中文陈述，不要添加项目符号、序号、引号或 Markdown 标记。\n"
+        "3. 原样保留所有形如 __AURM0__ 的占位符，以及产品名、版本号、CLI 命令、API 名称等专有名词。\n"
+        "4. 返回严格合法的 JSON 字符串数组，元素个数与顺序必须和输入完全一致；除 JSON 数组外不要输出任何多余文字。"
+    )
+    user_prompt = json.dumps(masked_inputs, ensure_ascii=False)
+
+    try:
+        if cfg["protocol"] == "anthropic":
+            raw = _call_anthropic_messages(cfg, system_prompt, user_prompt, timeout=timeout)
+        else:
+            raw = _call_openai_chat(cfg, system_prompt, user_prompt, timeout=timeout)
+    except Exception:  # noqa: BLE001
+        return {}
+
+    arr = _extract_json_array(raw or "")
+    if not arr or len(arr) != len(item_ids):
+        return {}
+
+    restored = _unmask_model_tokens(arr, token_map)
+    return {
+        iid: clean_text(brief)
+        for iid, brief in zip(item_ids, restored)
+        if clean_text(brief)
+    }

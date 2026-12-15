@@ -398,6 +398,11 @@ body {
   box-shadow: var(--shadow-md);
 }
 
+.card.card-focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
 .card.read .card-title {
   color: var(--text-secondary);
 }
