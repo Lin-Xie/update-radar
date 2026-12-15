@@ -844,16 +844,16 @@ body {
           <input type="text" id="cfg-model" class="field-input" placeholder="如 claude-sonnet-5-5 / gpt-4o-mini" autocomplete="off" />
         </label>
         <label class="field">
-          <span class="field-label">API Key（仅保存在本机，永不回显明文）</span>
+          <span class="field-label">API Key</span>
           <input type="password" id="cfg-key" class="field-input" placeholder="留空表示保留当前 Key；输入新 Key 则覆盖" autocomplete="new-password" />
         </label>
         <label class="checkbox-row">
           <input type="checkbox" id="cfg-sync-env" checked />
-          <span>同时同步写入本机 <code>.env</code>（让本地脚本 <code>monitor/run.py</code> 同步生效）</span>
+          <span>同步写入本地 <code>.env</code></span>
         </label>
         <div class="settings-test-result" id="settings-test-result" hidden></div>
         <p class="settings-hint">
-          安全说明：配置仅写入本机 <code>plugin/.data/</code> 与 <code>.env</code>（均已加入 <code>.gitignore</code>，绝不上传公共仓库）。如需更改云端 30 分钟巡检用的 Key，请同步更新 GitHub Actions Secrets。
+          云端定时巡检请同步更新 GitHub Actions Secrets。
         </p>
       </div>
       <div class="modal-foot">

@@ -4,10 +4,17 @@
 
 [简体中文](./README.md) | **English**
 
-24/7 automated update radar for **Antigravity · Gemini · Claude · OpenAI · Official X**<br/>
-Auto-tracking · Bilingual EN/ZH · Instant Major Alerts · Static Timeline · Native Antigravity Plugin
+Stay on top of official updates from major AI products without checking changelogs, blogs, and X every day.
 
-[Live Timeline](https://lin-xie.github.io/update-radar/)
+[![Monitor](https://github.com/Lin-Xie/update-radar/actions/workflows/monitor.yml/badge.svg)](https://github.com/Lin-Xie/update-radar/actions/workflows/monitor.yml)
+[![Pages](https://github.com/Lin-Xie/update-radar/actions/workflows/pages.yml/badge.svg)](https://lin-xie.github.io/update-radar/)
+[![Live Timeline](https://img.shields.io/badge/Live-Timeline-0f172a?style=flat)](https://lin-xie.github.io/update-radar/)
+
+<br/>
+
+<a href="https://lin-xie.github.io/update-radar/">
+  <img src="./assets/preview.png" alt="AI Update Radar Preview" width="100%" />
+</a>
 
 </div>
 
@@ -15,18 +22,27 @@ Auto-tracking · Bilingual EN/ZH · Instant Major Alerts · Static Timeline · N
 
 ## Highlights
 
-- **24/7 Official Tracking**: Polls official changelogs, blogs, and releases every 30 minutes, plus official X mirrors every 60 minutes.
-- **Zero-Cost Bilingual Toggle**: Newly fetched updates are auto-translated to Simplified Chinese alongside the original English. Toggling `🌐 中文 / EN` happens locally with **0 API calls**.
-- **Anti-Spam Email Alerts**: Instant HTML alerts for major launches; minor updates are batched into one daily digest at `09:00 Asia/Shanghai`.
-- **Web + Native Plugin**: Standalone GitHub Pages timeline (adaptive dark/light, filters, search, Markdown copy) and a native Antigravity side-pane plugin with a built-in `⚙` API Key settings modal and one-click chat deep-dive.
+- **First-Party Tracking**: Continuously monitors official changelogs, blogs, releases, and key X accounts for Antigravity, Gemini, Claude, and OpenAI, with automatic deduplication and full detail extraction.
+- **Side-by-Side Bilingual Reading**: New English announcements are translated to Simplified Chinese upon ingestion and stored alongside the original text—switch languages anytime with zero extra API calls.
+- **Tiered Email Alerts**: Major launches trigger instant email alerts, while minor updates are bundled into a single daily digest so you stay informed without inbox noise.
+- **Serverless & Free to Host**: Runs on GitHub Actions and publishes automatically to GitHub Pages—fork once to launch your own live timeline.
+- **Web Dashboard & Native Plugin**: Browse, filter, search, and export Markdown in the standalone web app, or use the native Antigravity side-pane plugin to switch model keys visually and run one-click AI deep dives.
 
----
+## Monitored Sources
 
-## Quick Self-Hosting (Fork & Go)
+| Product | Sources |
+| :--- | :--- |
+| **Antigravity** | Official Changelog · Official Blog · CLI Releases |
+| **Gemini** | Gemini API Changelog |
+| **Claude** | Claude API Release Notes |
+| **OpenAI** | OpenAI Platform Changelog (with Official News RSS fallback) |
+| **Official X** | `@antigravity` · `@GoogleDeepMind` · `@AnthropicAI` · `@OpenAI` |
+
+## Quick Self-Hosting
 
 1. **Fork this repository**.
 2. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Go to **Settings → Secrets and variables → Actions** and configure the secrets you need:
+3. Go to **Settings → Secrets and variables → Actions** and add the secrets you need (all optional—works out of the box with zero secrets):
 
 | Group | Secret | Description |
 | :--- | :--- | :--- |
@@ -39,14 +55,12 @@ Auto-tracking · Bilingual EN/ZH · Instant Major Alerts · Static Timeline · N
 | | `SMTP_USER` | Sender email address |
 | | `SMTP_PASS` | SMTP authorization code / App Password |
 | | `MAIL_TO` | Recipient email(s), comma-separated |
-| | `PUBLIC_SITE_URL` | Your GitHub Pages URL (adds a button in emails) |
+| | `PUBLIC_SITE_URL` | Your GitHub Pages URL (adds a direct link button in emails) |
 
-4. Open **Actions → AI Update Radar Monitor → Run workflow** once to populate updates and deploy Pages.
+4. Open **Actions → AI Update Radar Monitor → Run workflow** once to populate updates and publish Pages.
 
----
+## Switching Your Translation Model & Key
 
-## Switching Your Translation Key
-
-- **Cloud Monitor**: Update `AI_API_*` in GitHub **Settings → Secrets** (only new updates are translated; 0 calls when idle).
-- **Antigravity Plugin**: Click `⚙ 设置` in the panel header to update protocol, endpoint, model, and key with live connectivity testing (stored locally, never committed).
+- **Cloud Monitor**: Update `AI_API_*` in **Settings → Secrets** (only new items are translated; idle runs make zero API calls).
+- **Antigravity Plugin**: Click `⚙ 设置` in the panel header to configure protocol, endpoint, model, and API key with live connectivity testing.
 - **Local CLI**: Copy `.env.example` to `.env` and fill in your credentials.

@@ -4,49 +4,63 @@
 
 **简体中文** | [English](./README.en.md)
 
-**Antigravity · Gemini · Claude · OpenAI · 官方 X** 全天候官方更新雷达<br/>
-自动抓取 · 中英双语 · 重大更新即时邮件 · 静态时间线 · Antigravity 原生插件
+帮你盯住主流 AI 产品的官方更新，不用每天来回翻英文博客、更新日志和 X。
 
-[在线时间线](https://lin-xie.github.io/update-radar/)
+[![Monitor](https://github.com/Lin-Xie/update-radar/actions/workflows/monitor.yml/badge.svg)](https://github.com/Lin-Xie/update-radar/actions/workflows/monitor.yml)
+[![Pages](https://github.com/Lin-Xie/update-radar/actions/workflows/pages.yml/badge.svg)](https://lin-xie.github.io/update-radar/)
+[![Live Timeline](https://img.shields.io/badge/Live-在线时间线-0f172a?style=flat)](https://lin-xie.github.io/update-radar/)
+
+<br/>
+
+<a href="https://lin-xie.github.io/update-radar/">
+  <img src="./assets/preview.png" alt="AI Update Radar 界面预览" width="100%" />
+</a>
 
 </div>
 
 ---
 
-## 功能一览
+## 核心特性
 
-- **24/7 自动追踪**：每 30 分钟巡检五大 AI 产品官方 Changelog / Blog / Releases，每 60 分钟轮询官方 X 镜像。
-- **双语零消耗切换**：新增英文公告自动翻译为简体中文并与原文并存，点击 `🌐 中文 / EN` 纯本地切换、**0 额度消耗**。
-- **防炸信邮件推送**：重大更新即时提醒，常规动态汇总至每天 `09:00`（北京时间）发送一份日报。
-- **多端即用**：提供独立静态网页（自适应深浅色 / 筛选 / 搜索 / 复制 Markdown）与 Antigravity 侧边栏原生插件（内置 `⚙ 设置` 面板可视化切换本地翻译 Key 与一键深度解读）。
+- **官方一手追踪**：持续监控 Antigravity、Gemini、Claude、OpenAI 官方更新日志与核心 X 动态，自动去重并补全完整更新内容。
+- **中英双语对照**：英文公告入库时自动译为中文并与原文并存，阅读时随时一键切换语言，不重复调用翻译接口。
+- **分级邮件提醒**：重大版本发布即时推送邮件，常规更新合并为每日早报，重要变化不错过、日常不打扰。
+- **零服务器免费托管**：基于 GitHub Actions 定时运行、GitHub Pages 自动发布，Fork 后即可拥有自己的在线时间线。
+- **网页与插件双入口**：支持独立静态网页浏览、筛选与导出，也提供 Antigravity 原生侧边栏插件，可在插件内可视化更换模型 Key 或一键让 AI 深度解读。
 
----
+## 追踪范围
 
-## 快速自部署（Fork 即用）
+| 产品 | 追踪源 |
+| :--- | :--- |
+| **Antigravity** | Official Changelog · Official Blog · CLI Releases |
+| **Gemini** | Gemini API Changelog |
+| **Claude** | Claude API Release Notes |
+| **OpenAI** | OpenAI Platform Changelog（含官方 News RSS 兜底） |
+| **官方 X 动态** | `@antigravity` · `@GoogleDeepMind` · `@AnthropicAI` · `@OpenAI` |
+
+## 快速自部署
 
 1. **Fork 本仓库**。
 2. 打开 **Settings → Pages**，将 **Source** 设为 **GitHub Actions**。
-3. 打开 **Settings → Secrets and variables → Actions**，按需添加下表 Secrets：
+3. 打开 **Settings → Secrets and variables → Actions**，按需添加下表 Secrets（均为可选，不配也能零配置运行）：
 
 | 分类 | Secret 名称 | 说明 |
 | :--- | :--- | :--- |
 | **翻译模型** *(可选)* | `AI_API_PROTOCOL` | `anthropic` 或 `openai`（留空自动识别） |
 | | `AI_API_BASE` | 官方或兼容网关地址（如 `https://api.anthropic.com`） |
-| | `AI_API_KEY` | 你的 API Key（不填则自动降级免费翻译） |
+| | `AI_API_KEY` | 你的 API Key（留空自动降级免费翻译） |
 | | `AI_MODEL` | 模型名（如 `claude-sonnet-5-5`、`gpt-4o-mini`） |
-| **邮件推送** *(可选)* | `SMTP_HOST` | SMTP 服务器（QQ 邮箱填 `smtp.qq.com`） |
+| **邮件推送** *(可选)* | `SMTP_HOST` | SMTP 服务器（如 QQ 邮箱 `smtp.qq.com`） |
 | | `SMTP_PORT` | `465`（SSL）或 `587`（STARTTLS） |
 | | `SMTP_USER` | 发件邮箱地址 |
-| | `SMTP_PASS` | 邮箱 SMTP 授权码（非登录密码） |
+| | `SMTP_PASS` | 邮箱 SMTP 授权码 / 应用专用密码 |
 | | `MAIL_TO` | 收件邮箱（多个用逗号分隔） |
-| | `PUBLIC_SITE_URL` | 你的 GitHub Pages 网址（邮件内跳转按钮） |
+| | `PUBLIC_SITE_URL` | 你的 GitHub Pages 网址（用于邮件内直达按钮） |
 
-4. 前往 **Actions → AI Update Radar Monitor → Run workflow** 手动触发一次，即可生成数据并自动部署网页。
+4. 前往 **Actions → AI Update Radar Monitor → Run workflow** 手动触发一次，即可抓取数据并自动发布网页。
 
----
+## 切换翻译模型与 Key
 
-## 切换自定义翻译 Key
-
-- **云端自动巡检**：在 GitHub 仓库 `Settings → Secrets` 修改上述 `AI_API_*` 即可（仅翻译新增条目，无新更新时 0 消耗）。
-- **Antigravity 插件本地使用**：点击面板右上角 `⚙ 设置`，可视化修改协议、地址、模型与 Key 并测试连通性（Key 仅脱敏保存在本机，不会上传仓库）。
-- **本地脚本运行**：复制 `.env.example` 为 `.env` 填入对应字段即可。
+- **云端定时巡检**：在仓库 **Settings → Secrets** 中更新 `AI_API_*` 即可（仅翻译新增条目，无更新时不调用接口）。
+- **Antigravity 原生插件**：点击面板右上角 `⚙ 设置`，可视化修改协议、地址、模型与 Key 并测试连通性。
+- **本地脚本运行**：复制 `.env.example` 为 `.env` 并填入对应配置即可。
