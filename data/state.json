@@ -1,12 +1,12 @@
 {
   "initialized": true,
-  "last_run_at": "2026-12-16T03:05:04+08:00",
+  "last_run_at": "2026-12-16T16:57:39+08:00",
   "last_digest_date": "",
   "sources": {
     "antigravity-changelog": {
-      "etag": "\"6b217c0c-b3f37\"",
-      "last_modified": "Tue, 15 Dec 2026 17:42:36 GMT",
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "etag": "\"6b224cee-b427f\"",
+      "last_modified": "Wed, 16 Dec 2026 08:33:50 GMT",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": [
         "1fb833bd16284ef8",
         "dd0b4fa2532145ba",
@@ -22,13 +22,14 @@
         "ae5cc24f4ee69800",
         "f9adcf052e7ab4a1",
         "2c787a58c2a55243",
-        "c27ed3c3ecc277ef"
+        "c27ed3c3ecc277ef",
+        "f721772ce3e9a5a1"
       ]
     },
     "antigravity-blog": {
-      "etag": "\"6b217c09-33175\"",
-      "last_modified": "Tue, 15 Dec 2026 17:42:33 GMT",
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "etag": "\"6b224cea-33166\"",
+      "last_modified": "Wed, 16 Dec 2026 08:33:46 GMT",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": [
         "6759322a439fbc51",
         "12f27ccb0f1ab486",
@@ -40,13 +41,14 @@
         "cc7173a954f6001c",
         "84cf84bf6cae8682",
         "b8eb13aa7b11ae7a",
-        "1007ba15be6cb615"
+        "1007ba15be6cb615",
+        "d314c8f0acb61845"
       ]
     },
     "antigravity-cli-releases": {
-      "etag": "W/\"80ab24faf96699565e263ffcdc72b3ae\"",
+      "etag": "W/\"717eb5aaec86c68b5016881f8b5c9ace\"",
       "last_modified": null,
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": [
         "bb08e4eb483c3585",
         "e5b6d71895eae601",
@@ -57,13 +59,14 @@
         "9f9d603595a40351",
         "3f96ca2119b2c351",
         "bf6c7d08a0106c7e",
-        "1069e7c9e0125fc7"
+        "1069e7c9e0125fc7",
+        "5acfd9faee3f1fe3"
       ]
     },
     "gemini-api-changelog": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": [
         "0283db22f6070eef",
         "398c286891088532",
@@ -85,7 +88,7 @@
     "anthropic-api-release-notes": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": [
         "13686d62fc7f5d83",
         "3e1f5237cc93d64d",
@@ -101,13 +104,15 @@
         "2b4e4c0560802c9e",
         "eacacd7c548b5994",
         "94c2ae0e074a12da",
-        "e49232d9ca6e904c"
+        "e49232d9ca6e904c",
+        "adb43399429fe07c",
+        "2310e6a90c23f91d"
       ]
     },
     "openai-platform-changelog": {
-      "etag": "\"aa351e0da105beb919c1759f85ee1c07\"",
-      "last_modified": "Tue, 15 Dec 2026 18:52:02 GMT",
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "etag": "\"d228738163cad67800178fe32bfd9e9f\"",
+      "last_modified": "Wed, 16 Dec 2026 06:57:59 GMT",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": [
         "cd066ba2ce590283",
         "8ec466bb24ae02c2",
@@ -129,27 +134,29 @@
     "x-antigravity": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": []
     },
     "x-google-deepmind": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": []
     },
     "x-anthropic-ai": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": []
     },
     "x-openai": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-16T03:05:04+08:00",
+      "last_checked_at": "2026-12-16T16:57:39+08:00",
       "seen_ids": []
     }
   },
-  "pending_digest_ids": []
+  "pending_digest_ids": [
+    "5acfd9faee3f1fe3"
+  ]
 }
