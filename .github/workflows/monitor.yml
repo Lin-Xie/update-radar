@@ -21,9 +21,6 @@ on:
         default: false
         type: boolean
 
-permissions:
-  contents: write
-
 concurrency:
   group: ai-update-radar-monitor
   cancel-in-progress: false
@@ -31,6 +28,11 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      data_changed: ${{ steps.commit.outputs.changed }}
+      head_sha: ${{ steps.commit.outputs.head_sha }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -67,6 +69,7 @@ jobs:
           python monitor/run.py $ARGS
 
       - name: Commit updated radar data
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -74,6 +77,20 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): update AI Update Radar feed"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           else
             echo "No data changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+  deploy-pages:
+    needs: monitor
+    if: needs.monitor.outputs.data_changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: ${{ needs.monitor.outputs.head_sha }}
