@@ -160,12 +160,17 @@ try {
   });
   assert.equal(clearCfgRes.result?.structuredContent?.settings?.hasKey, false);
 
-  // 6. Query latest major updates via model tool
+  // 6. Query latest major updates via model tool (including new category/client filters)
   const latestRes = await sendReq("tools/call", {
     name: "get_latest_updates",
     arguments: { severity: "major", limit: 3 },
   });
   assert.ok(latestRes.result?.structuredContent?.items?.length <= 3);
+  const geminiRes = await sendReq("tools/call", {
+    name: "get_latest_updates",
+    arguments: { product: "Gemini", limit: 5 },
+  });
+  assert.ok((geminiRes.result?.structuredContent?.items?.length || 0) > 0, "Expected Gemini category items");
 
   console.log(
     `MCP smoke test PASSED: ${structured.items.length} updates loaded, HTML=${(

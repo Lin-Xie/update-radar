@@ -1,7 +1,8 @@
 # Gemini 4 Hydrogen 和 Orchestrator
 
 - **原文标题**：Gemini 4 Hydrogen and Orchestrator
-- **产品**：Antigravity
+- **分类**：Gemini
+- **产品**：Antigravity Blog
 - **来源**：Antigravity Official Blog
 - **重要度**：重大更新 (major)
 - **发布时间**：2026-11-12T09:00:00+08:00

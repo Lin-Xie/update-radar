@@ -1,7 +1,8 @@
 # 1.5.32 `v1.5.32`
 
 - **原文标题**：1.5.32
-- **产品**：Antigravity
+- **分类**：Gemini
+- **产品**：Antigravity CLI
 - **来源**：Antigravity CLI Releases
 - **重要度**：常规动态 (minor)
 - **发布时间**：2026-12-16T14:48:49+08:00

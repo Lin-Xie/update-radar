@@ -1,8 +1,9 @@
 # v2.32.2 — 多轮 /btw 旁支问题标签页及诊断日志修复 `v2.32.2`
 
 - **原文标题**：v2.32.2 — Multi-turn /btw side-question tabs and diagnostic logging fix
-- **产品**：Antigravity
-- **来源**：Antigravity Official Changelog
+- **分类**：Gemini
+- **产品**：Antigravity Desktop
+- **来源**：Antigravity Desktop Changelog
 - **重要度**：重大更新 (major)
 - **发布时间**：2026-11-16T09:00:00+08:00
 - **标签**：官方更新, 新版本, Agent

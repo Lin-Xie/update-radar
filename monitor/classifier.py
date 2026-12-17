@@ -9,8 +9,11 @@ import ssl
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
-from .fetcher import RawEntry
+from .fetcher import RawEntry, resolve_source_category
 from .utils import clean_text, parse_semver, truncate_text
+
+
+PRERELEASE_RE = re.compile(r"-(?:preview|alpha|beta|rc|nightly)\b", flags=re.IGNORECASE)
 
 
 def _matches_any(patterns: List[str], text: str) -> bool:
@@ -39,6 +42,8 @@ def _classify_semver_source(
     entry: RawEntry,
     previous_version: Optional[str],
 ) -> Tuple[str, str]:
+    if PRERELEASE_RE.search(entry.title or "") or PRERELEASE_RE.search(entry.version or ""):
+        return "minor", "semver_prerelease"
     cur = parse_semver(entry.version or entry.title)
     if cur is None:
         return "major", "semver_unparsed_default_major"
@@ -124,9 +129,10 @@ def classify_entry(
     """Classify a RawEntry into the unified item contract, or return None if filtered as X noise."""
     combined = f"{entry.title}\n{entry.summary}\n{' '.join(entry.bullets)}\n{entry.raw_text}"
     title_stripped = entry.title.strip()
+    category = entry.category or resolve_source_category({"id": entry.source_id, "product": entry.product})
 
     # Tier 3: X noise filtering & strict major gating
-    if entry.product == "X 动态" or entry.source_id.startswith("x-"):
+    if category == "X" or entry.product == "X 动态" or entry.source_id.startswith("x-"):
         x_noise = rules.get("x_noise", {})
         for prefix in x_noise.get("drop_prefixes", []):
             if title_stripped.startswith(prefix):
@@ -139,11 +145,11 @@ def classify_entry(
         has_model = _matches_any(rules.get("model_product_patterns", []), combined)
         has_launch = _matches_any(rules.get("strong_launch_patterns", []), combined)
         severity = "major" if (has_model and has_launch) else "minor"
-        extra_tags = ["X 动态"]
+        extra_tags = ["X"]
     # Tier 1: Hard rules for core Antigravity sources
     elif entry.source_id in set(rules.get("major_hard_sources", [])):
         severity = "major"
-        extra_tags = ["官方更新"]
+        extra_tags = ["Desktop", "官方更新"] if entry.source_id == "antigravity-changelog" else ["官方更新"]
     elif entry.source_id in set(rules.get("semver_sources", [])):
         severity, _ = _classify_semver_source(entry, previous_version)
         extra_tags = ["CLI"]
@@ -171,6 +177,7 @@ def classify_entry(
 
     return {
         "id": entry.id,
+        "category": category,
         "product": entry.product,
         "source_id": entry.source_id,
         "source_name": entry.source_name,

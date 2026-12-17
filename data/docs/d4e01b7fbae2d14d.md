@@ -1,7 +1,8 @@
 # 2026 年 12 月 3 日 — Compliance API 的远程会话列表现在可以仅返回自指定时间以来有活动的会话……
 
 - **原文标题**：December 3, 2026 — The Compliance API’s remote session list can now return only the sessions with activity since a…
-- **产品**：Claude
+- **分类**：Claude
+- **产品**：Claude API
 - **来源**：Claude API Release Notes
 - **重要度**：重大更新 (major)
 - **发布时间**：2026-12-03T09:00:00+08:00

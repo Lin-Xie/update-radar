@@ -13,8 +13,11 @@ from monitor.classifier import classify_entry
 from monitor.fetcher import (
     FetchResult,
     RawEntry,
+    fetch_source,
     parse_antigravity_blog,
     parse_antigravity_changelog,
+    parse_claude_changelog,
+    parse_codex_rss,
     parse_feed_xml,
     parse_html_changelog,
     parse_markdown_changelog,
@@ -73,12 +76,25 @@ class TestClassifierRules(unittest.TestCase):
 
         e_patch_bump = self._entry(
             source_id="antigravity-cli-releases",
-            product="Antigravity",
+            product="Antigravity CLI",
+            category="Gemini",
             title="Release v2.40.1",
             version="v2.40.1",
         )
         res_minor = classify_entry(e_patch_bump, RULES, previous_version="v2.40.0")
         self.assertEqual(res_minor["severity"], "minor")
+        self.assertEqual(res_minor["category"], "Gemini")
+        self.assertEqual(res_minor["product"], "Antigravity CLI")
+
+        e_prerelease = self._entry(
+            source_id="gemini-cli-releases",
+            product="Gemini CLI",
+            category="Gemini",
+            title="Release v0.75.0-preview.0",
+            version="v0.75.0",
+        )
+        res_pre = classify_entry(e_prerelease, RULES, previous_version="v0.74.0")
+        self.assertEqual(res_pre["severity"], "minor")
 
     def test_tier2_model_launch_and_high_impact_major(self) -> None:
         e1 = self._entry(
@@ -271,6 +287,180 @@ class TestParsersAndEndToEndFlow(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(item["title_zh"], "推出 Gemini 4")
         self.assertEqual(len(item["bullets_zh"]), 2)
+
+    def test_new_agent_parsers_and_x_api_channels(self) -> None:
+        now_dt = datetime(2026, 12, 17, 12, 0, tzinfo=SHANGHAI_TZ)
+
+        # Gemini CLI Atom: exclude nightly builds
+        gemini_atom = """<?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <entry>
+            <id>tag:github.com,2008:Repository/1/v0.76.0-nightly.20261217</id>
+            <title>Release v0.76.0-nightly.20261217</title>
+            <link rel="alternate" href="/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261217"/>
+            <updated>2026-12-17T01:00:00Z</updated>
+            <content type="html">&lt;p&gt;Nightly build&lt;/p&gt;</content>
+          </entry>
+          <entry>
+            <id>tag:github.com,2008:Repository/1/v0.74.0</id>
+            <title>Release v0.74.0</title>
+            <link rel="alternate" href="/google-gemini/gemini-cli/releases/tag/v0.74.0"/>
+            <updated>2026-12-15T08:00:00Z</updated>
+            <content type="html">&lt;ul&gt;&lt;li&gt;Added MCP workspace tools&lt;/li&gt;&lt;/ul&gt;</content>
+          </entry>
+        </feed>"""
+        g_src = {
+            "id": "gemini-cli-releases",
+            "category": "Gemini",
+            "product": "Gemini CLI",
+            "name": "Gemini CLI Releases",
+            "exclude_title_regex": "(?i)(?:nightly|alpha)",
+            "max_items": 10,
+        }
+        g_entries = parse_feed_xml(gemini_atom, g_src, "https://github.com/google-gemini/gemini-cli/releases.atom", now_dt)
+        self.assertEqual(len(g_entries), 1)
+        self.assertEqual(g_entries[0].category, "Gemini")
+        self.assertEqual(g_entries[0].product, "Gemini CLI")
+        self.assertEqual(g_entries[0].version, "v0.74.0")
+
+        # Codex RSS: separate Codex App (Markdown) vs Codex CLI (HTML) and drop iOS mobile
+        codex_rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+          <channel>
+            <item>
+              <title>Codex CLI Release: 0.178.0</title>
+              <link>https://developers.openai.com/codex/changelog/#github-release-1</link>
+              <guid>https://developers.openai.com/codex/changelog/#github-release-1</guid>
+              <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+              <content:encoded><![CDATA[<h2>New Features</h2><ul><li>Added persistent mode via /persistent</li></ul><h2>Bug Fixes</h2><ul><li>Fixed reconnect queue</li></ul>]]></content:encoded>
+            </item>
+            <item>
+              <title>Codex app</title>
+              <link>https://developers.openai.com/codex/changelog/#codex-2026-12-10-app</link>
+              <guid>https://developers.openai.com/codex/changelog/#codex-2026-12-10-app</guid>
+              <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+              <content:encoded><![CDATA[# Codex app
+### New features
+- Choose **Collapse all projects** from the Projects menu.
+### Bug fixes
+- Fixed sidebar scroll jump.]]></content:encoded>
+            </item>
+            <item>
+              <title>ChatGPT for iOS</title>
+              <link>https://developers.openai.com/codex/changelog/#codex-2026-12-10-mobile</link>
+              <guid>https://developers.openai.com/codex/changelog/#codex-2026-12-10-mobile</guid>
+              <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+              <description>Mobile update</description>
+            </item>
+          </channel>
+        </rss>"""
+        app_src = {
+            "id": "openai-codex-app",
+            "category": "OpenAI",
+            "product": "Codex App",
+            "name": "OpenAI Codex App Changelog",
+            "codex_variant": "app",
+            "max_items": 10,
+        }
+        cli_src = {
+            "id": "openai-codex-cli",
+            "category": "OpenAI",
+            "product": "Codex CLI",
+            "name": "OpenAI Codex CLI Releases",
+            "codex_variant": "cli",
+            "max_items": 10,
+        }
+        app_entries = parse_codex_rss(codex_rss, app_src, "https://developers.openai.com/codex/changelog/rss.xml", now_dt)
+        cli_entries = parse_codex_rss(codex_rss, cli_src, "https://developers.openai.com/codex/changelog/rss.xml", now_dt)
+        self.assertEqual(len(app_entries), 1)
+        self.assertEqual(app_entries[0].product, "Codex App")
+        self.assertIn("Collapse all projects", app_entries[0].title)
+        self.assertIn("[New features]", app_entries[0].bullets[0])
+        self.assertEqual(len(cli_entries), 1)
+        self.assertEqual(cli_entries[0].product, "Codex CLI")
+        self.assertEqual(cli_entries[0].version, "v0.178.0")
+        self.assertIn("[New Features]", cli_entries[0].bullets[0])
+
+        # Claude Desktop changelog parser
+        claude_html = '''<article class="post" data-post="">
+          <span class="postDate">Dec 16, 2026</span>
+          <h2><a href="/changelog/desktop-3p-mcp-file-transfers">You can now send and save files with managed MCP servers</a></h2>
+          <div class="summary"><p>Desktop users can now upload and save files via managed MCP servers.</p></div>
+          <div class="tags"><a href="/changelog?surface=desktop">Desktop</a><a href="/changelog?feature=plugins">Plugins</a></div>
+        </article>'''
+        cd_src = {
+            "id": "claude-desktop-changelog",
+            "category": "Claude",
+            "product": "Claude Desktop",
+            "name": "Claude Desktop Changelog",
+            "max_items": 10,
+        }
+        cd_entries = parse_claude_changelog(claude_html, cd_src, "https://claude.com/changelog?surface=desktop", now_dt)
+        self.assertEqual(len(cd_entries), 1)
+        self.assertEqual(cd_entries[0].category, "Claude")
+        self.assertEqual(cd_entries[0].product, "Claude Desktop")
+        self.assertEqual(cd_entries[0].url, "https://claude.com/changelog/desktop-3p-mcp-file-transfers")
+        self.assertIn("Plugins", cd_entries[0].extra_tags)
+
+        # Antigravity Desktop only_sub_products filters out CLI entries
+        ag_mixed = '''<article class="rn-row release-entry" id="rel-cli-1.5.32">
+          <a href="/releases?tab=cli&amp;version=1.5.32" class="rn-version-tag">v1.5.32</a>
+          <time class="rn-date-text">December 17, 2026</time>
+          <h3 class="rn-headline">CLI release</h3>
+          <div class="rn-summary"><p>CLI only</p></div>
+          <details data-product="cli" data-version="1.5.32"></details>
+        </article>
+        <article class="rn-row release-entry" id="rel-hub-2.41.2">
+          <a href="/releases?tab=hub&amp;version=2.41.2" class="rn-version-tag">v2.41.2</a>
+          <time class="rn-date-text">December 17, 2026</time>
+          <h3 class="rn-headline">Desktop fix</h3>
+          <div class="rn-summary"><p>Desktop app fix</p></div>
+          <details data-product="hub" data-version="2.41.2"></details>
+        </article>'''
+        ag_desk_src = {
+            "id": "antigravity-changelog",
+            "category": "Gemini",
+            "product": "Antigravity Desktop",
+            "name": "Antigravity Desktop Changelog",
+            "only_sub_products": ["hub", "models"],
+            "max_items": 5,
+        }
+        ag_desk_entries = parse_antigravity_changelog(
+            ag_mixed, ag_desk_src, "https://antigravity.google/docs/changelog/", now_dt, fetch_details=False
+        )
+        self.assertEqual(len(ag_desk_entries), 1)
+        self.assertEqual(ag_desk_entries[0].version, "v2.41.2")
+
+        # X TwitterAPI.io ingestion channel
+        x_src = {
+            "id": "x-openai",
+            "category": "X",
+            "product": "X @OpenAI",
+            "name": "X @OpenAI",
+            "type": "x_rss",
+            "handle": "OpenAI",
+            "url": "https://x.com/OpenAI",
+            "interval_minutes": 60,
+            "enabled": True,
+            "max_items": 5,
+        }
+        fake_tw_json = json.dumps(
+            {
+                "tweets": [
+                    {"id": "101", "text": "Introducing GPT-6.4 now available in API!", "createdAt": "Thu Dec 17 10:00:00 +0000 2026", "isReply": False},
+                    {"id": "102", "text": "RT @someone: retweet", "createdAt": "Thu Dec 17 09:00:00 +0000 2026", "retweeted_tweet": {"id": "99"}},
+                ]
+            }
+        )
+        with mock.patch.dict("os.environ", {"TWITTERAPI_IO_KEY": "fake-key"}, clear=False), mock.patch(
+            "monitor.fetcher._http_get", return_value=(200, fake_tw_json, {}, "https://api.twitterapi.io/twitter/user/last_tweets")
+        ):
+            x_res = fetch_source(x_src, {}, {}, [], now_dt=now_dt, force=True)
+        self.assertEqual(x_res.status, "ok")
+        self.assertEqual(len(x_res.entries), 1)
+        self.assertEqual(x_res.entries[0].category, "X")
+        self.assertEqual(x_res.entries[0].product, "X @OpenAI")
+        self.assertEqual(x_res.entries[0].url, "https://x.com/OpenAI/status/101")
 
     def test_baseline_then_incremental_major_and_digest(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

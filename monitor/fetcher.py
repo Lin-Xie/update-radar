@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import ssl
 import urllib.error
@@ -12,7 +13,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from html.parser import HTMLParser
 from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 
 from .utils import (
     clean_text,
@@ -41,10 +42,28 @@ class RawEntry:
     bullets: List[str]
     url: str
     published_at: str
+    category: str = ""
     version: str = ""
     raw_text: str = ""
     content: str = ""
     extra_tags: List[str] = field(default_factory=list)
+
+
+def resolve_source_category(source: Dict[str, Any]) -> str:
+    explicit = str(source.get("category") or "").strip()
+    if explicit:
+        return explicit
+    sid = str(source.get("id") or "").lower()
+    prod = str(source.get("product") or "").lower()
+    if sid.startswith("x-") or prod.startswith("x ") or prod in ("x", "x 动态"):
+        return "X"
+    if "antigravity" in sid or "gemini" in sid or "antigravity" in prod or "gemini" in prod:
+        return "Gemini"
+    if "claude" in sid or "anthropic" in sid or "claude" in prod:
+        return "Claude"
+    if "openai" in sid or "codex" in sid or "openai" in prod or "codex" in prod:
+        return "OpenAI"
+    return str(source.get("product") or "Gemini")
 
 
 @dataclass
@@ -63,6 +82,7 @@ def _http_get(
     timeout: int,
     etag: Optional[str] = None,
     last_modified: Optional[str] = None,
+    extra_headers: Optional[Dict[str, str]] = None,
 ) -> Tuple[int, str, Dict[str, str], str]:
     headers = {
         "User-Agent": user_agent,
@@ -73,6 +93,8 @@ def _http_get(
         headers["If-None-Match"] = etag
     if last_modified:
         headers["If-Modified-Since"] = last_modified
+    if extra_headers:
+        headers.update(extra_headers)
 
     req = urllib.request.Request(url, headers=headers, method="GET")
     ctx = ssl.create_default_context()
@@ -164,6 +186,9 @@ def parse_feed_xml(
     source_id = source["id"]
     source_name = source["name"]
     product = source["product"]
+    category = resolve_source_category(source)
+    exclude_title_re = re.compile(source["exclude_title_regex"]) if source.get("exclude_title_regex") else None
+    include_title_re = re.compile(source["include_title_regex"]) if source.get("include_title_regex") else None
 
     if root_name == "feed":
         for node in root:
@@ -192,6 +217,10 @@ def parse_feed_xml(
                         content = child.text
             if not title:
                 continue
+            if exclude_title_re and exclude_title_re.search(title):
+                continue
+            if include_title_re and not include_title_re.search(title):
+                continue
             pub_dt = parse_iso_datetime(published) or now_dt
             bullets = _parse_bullets_from_html_fragment(content)
             paragraphs = [
@@ -210,6 +239,7 @@ def parse_feed_xml(
                     source_id=source_id,
                     source_name=source_name,
                     product=product,
+                    category=category,
                     title=title,
                     summary=summary,
                     bullets=bullets[:MAX_BULLETS_PER_ITEM],
@@ -255,6 +285,10 @@ def parse_feed_xml(
                 title = truncate_text(desc, 140)
             if not title:
                 continue
+            if exclude_title_re and exclude_title_re.search(title):
+                continue
+            if include_title_re and not include_title_re.search(title):
+                continue
             pub_dt = parse_iso_datetime(pub_date) or now_dt
             plain_desc = clean_text(desc)
             bullets = _parse_bullets_from_html_fragment(desc) if not is_x else []
@@ -270,6 +304,7 @@ def parse_feed_xml(
                     source_id=source_id,
                     source_name=source_name,
                     product=product,
+                    category=category,
                     title=truncate_text(title, 200),
                     summary=summary,
                     bullets=bullets[:MAX_BULLETS_PER_ITEM],
@@ -484,12 +519,18 @@ def parse_antigravity_changelog(
     source_id = source["id"]
     source_name = source["name"]
     product = source["product"]
+    category = resolve_source_category(source)
     max_items = int(source.get("max_items", 15))
+    allowed_sub_prods = {
+        str(p).strip().lower()
+        for p in (source.get("only_sub_products") or [])
+        if str(p).strip()
+    }
 
     parsed_rows: List[Dict[str, Any]] = []
     needed_products: List[str] = []
 
-    for m in matches[:max_items]:
+    for m in matches:
         full_tag = m.group(0)
         inner = m.group(1)
         id_m = re.search(r'\bid="([^"]+)"', full_tag)
@@ -524,6 +565,8 @@ def parse_antigravity_changelog(
             parts = entry_dom_id.split("-")
             if len(parts) >= 3:
                 sub_prod = parts[1].lower()
+        if allowed_sub_prods and sub_prod and sub_prod not in allowed_sub_prods:
+            continue
         if sub_prod and sub_prod not in needed_products:
             needed_products.append(sub_prod)
 
@@ -544,6 +587,8 @@ def parse_antigravity_changelog(
                 "inline_bullets": inline_bullets,
             }
         )
+        if len(parsed_rows) >= max_items:
+            break
 
     detail_map = (
         _fetch_antigravity_detail_map(base_url, needed_products, user_agent, timeout)
@@ -585,6 +630,7 @@ def parse_antigravity_changelog(
                 source_id=source_id,
                 source_name=source_name,
                 product=product,
+                category=category,
                 title=display_title,
                 summary=truncate_text(row["summary"], 360),
                 bullets=bullets[:MAX_BULLETS_PER_ITEM],
@@ -613,6 +659,7 @@ def parse_openai_changelog(
     source_id = source["id"]
     source_name = source["name"]
     product = source["product"]
+    category = resolve_source_category(source)
     max_items = int(source.get("max_items", 15))
 
     # Split by month sections: <h3 ... _ChangelogSectionTitle_ ...>December, 2026</h3>
@@ -709,6 +756,7 @@ def parse_openai_changelog(
                     source_id=source_id,
                     source_name=source_name,
                     product=product,
+                    category=category,
                     title=truncate_text(title, 180),
                     summary=summary,
                     bullets=all_points[:MAX_BULLETS_PER_ITEM],
@@ -799,6 +847,7 @@ def parse_antigravity_blog(
     source_id = source["id"]
     source_name = source["name"]
     product = source["product"]
+    category = resolve_source_category(source)
     max_items = int(source.get("max_items", 12))
     existing_seen = existing_seen or set()
 
@@ -901,6 +950,7 @@ def parse_antigravity_blog(
                 source_id=source_id,
                 source_name=source_name,
                 product=product,
+                category=category,
                 title=truncate_text(cand["title"], 180),
                 summary=summary,
                 bullets=bullets,
@@ -930,6 +980,7 @@ def parse_html_changelog(
     source_id = source["id"]
     source_name = source["name"]
     product = source["product"]
+    category = resolve_source_category(source)
     max_items = int(source.get("max_items", 15))
     source_type = source.get("type", "html_changelog")
 
@@ -976,6 +1027,7 @@ def parse_html_changelog(
                         source_id=source_id,
                         source_name=source_name,
                         product=product,
+                        category=category,
                         title=title,
                         summary=summary,
                         bullets=[],
@@ -1075,6 +1127,7 @@ def parse_html_changelog(
                 source_id=source_id,
                 source_name=source_name,
                 product=product,
+                category=category,
                 title=truncate_text(display_title, 180),
                 summary=summary,
                 bullets=bullets[:MAX_BULLETS_PER_ITEM],
@@ -1108,6 +1161,7 @@ def parse_markdown_changelog(
     source_id = source["id"]
     source_name = source["name"]
     product = source["product"]
+    category = resolve_source_category(source)
     max_items = int(source.get("max_items", 15))
     public_base = source.get("public_url") or base_url
 
@@ -1184,6 +1238,7 @@ def parse_markdown_changelog(
                 source_id=source_id,
                 source_name=source_name,
                 product=product,
+                category=category,
                 title=truncate_text(display_title, 180),
                 summary=summary,
                 bullets=bullets,
@@ -1198,6 +1253,387 @@ def parse_markdown_changelog(
             break
 
     return entries
+
+
+def _parse_sectioned_html_or_markdown(raw_body: str) -> Tuple[List[str], List[str]]:
+    """Extract paragraphs and categorized bullets from either HTML or Markdown RSS content."""
+    if not raw_body or not raw_body.strip():
+        return [], []
+    if re.search(r"<(?:ul|li|h[2-4]|p)\b", raw_body, flags=re.IGNORECASE):
+        paragraphs = [
+            clean_text(m.group(1))
+            for m in re.finditer(r"<p[^>]*>(.*?)</p>", raw_body, flags=re.IGNORECASE | re.DOTALL)
+            if clean_text(m.group(1))
+        ]
+        bullets: List[str] = []
+        sec_chunks = re.split(r"(<h[2-4][^>]*>.*?</h[2-4]>)", raw_body, flags=re.IGNORECASE | re.DOTALL)
+        cur_sec = ""
+        for chunk in sec_chunks:
+            hm = re.match(r"^<h[2-4][^>]*>(.*?)</h[2-4]>$", chunk.strip(), flags=re.IGNORECASE | re.DOTALL)
+            if hm:
+                heading = clean_text(hm.group(1))
+                if heading and len(heading) <= 32:
+                    cur_sec = heading
+                continue
+            for lm in re.finditer(r"<li[^>]*>(.*?)</li>", chunk, flags=re.IGNORECASE | re.DOTALL):
+                txt = clean_text(lm.group(1))
+                if txt and len(txt) >= 4:
+                    bullets.append(f"[{cur_sec}] {txt}" if cur_sec else txt)
+                if len(bullets) >= MAX_BULLETS_PER_ITEM:
+                    break
+            if len(bullets) >= MAX_BULLETS_PER_ITEM:
+                break
+        if not bullets:
+            bullets = _parse_bullets_from_html_fragment(raw_body)
+        return paragraphs, bullets[:MAX_BULLETS_PER_ITEM]
+
+    paragraphs = []
+    bullets = []
+    cur_sec = ""
+    for raw_line in raw_body.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        hm = re.match(r"^#{1,4}\s+(.+?)\s*$", line)
+        if hm:
+            heading = _strip_markdown(hm.group(1))
+            if line.startswith("##") and heading and len(heading) <= 32:
+                cur_sec = heading
+            continue
+        bm = re.match(r"^[\-\*\+]\s+(.+)$", line)
+        if bm:
+            txt = _strip_markdown(bm.group(1))
+            if txt and len(txt) >= 4 and len(bullets) < MAX_BULLETS_PER_ITEM:
+                bullets.append(f"[{cur_sec}] {txt}" if cur_sec else txt)
+            continue
+        plain = _strip_markdown(line)
+        if plain and len(plain) >= 12:
+            paragraphs.append(plain)
+    return paragraphs, bullets[:MAX_BULLETS_PER_ITEM]
+
+
+def parse_codex_rss(
+    xml_text: str,
+    source: Dict[str, Any],
+    base_url: str,
+    now_dt: datetime,
+) -> List[RawEntry]:
+    """Dedicated parser for developers.openai.com/codex/changelog/rss.xml separating Codex App vs Codex CLI."""
+    cleaned = xml_text.lstrip("\ufeff \t\r\n")
+    root = ET.fromstring(cleaned)
+    channel = root.find("channel") if _local_tag(root.tag) == "rss" else root
+    if channel is None:
+        channel = root
+
+    source_id = source["id"]
+    source_name = source["name"]
+    product = source["product"]
+    category = resolve_source_category(source)
+    variant = str(source.get("codex_variant") or "app").lower()
+    max_items = int(source.get("max_items", 12))
+
+    entries: List[RawEntry] = []
+    for node in channel:
+        if _local_tag(node.tag) != "item":
+            continue
+        guid = ""
+        title = ""
+        link = base_url
+        pub_date = ""
+        desc = ""
+        encoded = ""
+        for child in node:
+            cname = _local_tag(child.tag)
+            if cname == "guid" and child.text:
+                guid = child.text.strip()
+            elif cname == "title" and child.text:
+                title = clean_text(child.text)
+            elif cname == "link" and child.text:
+                link = normalize_url(base_url, child.text.strip())
+            elif cname in ("pubdate", "date", "published", "updated") and child.text and not pub_date:
+                pub_date = child.text.strip()
+            elif cname == "encoded" and child.text:
+                encoded = child.text
+            elif cname == "description" and child.text:
+                desc = child.text
+        if not title:
+            continue
+
+        is_cli = bool(re.match(r"^Codex\s+CLI\s+Release\b", title, flags=re.IGNORECASE))
+        is_mobile = bool(
+            re.search(r"\b(?:for\s+iOS|for\s+Android|mobile)\b", title, flags=re.IGNORECASE)
+            or "-mobile" in link.lower()
+        )
+        if variant == "cli":
+            if not is_cli:
+                continue
+        elif variant == "app":
+            if is_cli or is_mobile:
+                continue
+
+        pub_dt = parse_iso_datetime(pub_date) or now_dt
+        body_raw = encoded if len(encoded) >= len(desc) else desc
+        paragraphs, bullets = _parse_sectioned_html_or_markdown(body_raw)
+        plain_body = _strip_markdown(body_raw) if not re.search(r"<[a-z]+", body_raw, re.I) else clean_text(body_raw)
+
+        display_title = title
+        if variant == "app" and title.strip().lower() in ("codex app", "codex desktop"):
+            lead_raw = bullets[0] if bullets else (paragraphs[0] if paragraphs else "")
+            lead_clean = re.sub(r"^\[[^\]]+\]\s*", "", lead_raw).strip()
+            date_tag = pub_dt.strftime("%Y-%m-%d")
+            if lead_clean:
+                display_title = f"Codex App ({date_tag}) — {truncate_text(lead_clean, 96)}"
+            else:
+                display_title = f"Codex App ({date_tag})"
+
+        summary_src = paragraphs[0] if paragraphs else (
+            re.sub(r"^\[[^\]]+\]\s*", "", bullets[0]) if bullets else (plain_body or display_title)
+        )
+        summary = truncate_text(summary_src, 340)
+        full_content = _build_full_content(paragraphs, bullets) or plain_body[:MAX_CONTENT_CHARS]
+        canonical = guid or link or f"{display_title}|{pub_dt.strftime('%Y-%m-%d')}"
+        version = extract_version(title) or (extract_version(desc) if variant == "cli" else "")
+        extra_tags = ["CLI"] if variant == "cli" else ["Desktop"]
+
+        entries.append(
+            RawEntry(
+                id=make_item_id(source_id, canonical),
+                source_id=source_id,
+                source_name=source_name,
+                product=product,
+                category=category,
+                title=truncate_text(display_title, 180),
+                summary=summary,
+                bullets=bullets[:MAX_BULLETS_PER_ITEM],
+                url=link,
+                published_at=format_iso(pub_dt),
+                version=version,
+                raw_text=f"{display_title}\n{plain_body[:3000]}",
+                content=full_content,
+                extra_tags=extra_tags,
+            )
+        )
+        if len(entries) >= max_items:
+            break
+
+    return entries
+
+
+def parse_claude_changelog(
+    html_text: str,
+    source: Dict[str, Any],
+    base_url: str,
+    now_dt: datetime,
+) -> List[RawEntry]:
+    """Dedicated parser for claude.com/changelog (e.g., ?surface=desktop)."""
+    articles = re.findall(r'<article\b[^>]*data-post=[^>]*>(.*?)</article>', html_text, flags=re.IGNORECASE | re.DOTALL)
+    if not articles:
+        return []
+
+    source_id = source["id"]
+    source_name = source["name"]
+    product = source["product"]
+    category = resolve_source_category(source)
+    max_items = int(source.get("max_items", 12))
+    skip_tag_labels = {"claude", "generally available", "desktop"}
+
+    entries: List[RawEntry] = []
+    seen_keys = set()
+    for inner in articles:
+        date_m = re.search(r'postDate[^>]*>([^<]+)<', inner, flags=re.IGNORECASE)
+        date_text = clean_text(date_m.group(1)) if date_m else ""
+
+        h_m = re.search(r'<h2[^>]*>.*?<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', inner, flags=re.IGNORECASE | re.DOTALL)
+        if not h_m:
+            continue
+        href = normalize_url("https://claude.com/changelog", h_m.group(1))
+        title = clean_text(h_m.group(2))
+        if not title:
+            continue
+
+        sum_m = re.search(r'<div[^>]*summary[^>]*>(.*?)</div>', inner, flags=re.IGNORECASE | re.DOTALL)
+        paras = (
+            [clean_text(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", sum_m.group(1), flags=re.IGNORECASE | re.DOTALL) if clean_text(p)]
+            if sum_m
+            else []
+        )
+        summary = truncate_text(" ".join(paras) if paras else title, 360)
+        bullets = _parse_bullets_from_html_fragment(sum_m.group(1)) if sum_m and "<li" in sum_m.group(1).lower() else []
+
+        raw_tags = re.findall(r'href="/changelog\?([^"]+)"[^>]*>([^<]+)<', inner, flags=re.IGNORECASE)
+        extra_tags = ["Desktop"]
+        for _, label in raw_tags:
+            cleaned_label = clean_text(label)
+            if cleaned_label and cleaned_label.lower() not in skip_tag_labels and cleaned_label not in extra_tags:
+                extra_tags.append(cleaned_label)
+            if len(extra_tags) >= 3:
+                break
+
+        pub_dt = extract_date_from_text(date_text) or now_dt
+        canonical = href or f"{title}|{pub_dt.strftime('%Y-%m-%d')}"
+        if canonical in seen_keys:
+            continue
+        seen_keys.add(canonical)
+
+        full_content = _build_full_content(paras or [summary], bullets)
+        entries.append(
+            RawEntry(
+                id=make_item_id(source_id, canonical),
+                source_id=source_id,
+                source_name=source_name,
+                product=product,
+                category=category,
+                title=truncate_text(title, 180),
+                summary=summary,
+                bullets=bullets[:MAX_BULLETS_PER_ITEM],
+                url=href,
+                published_at=format_iso(pub_dt),
+                version=extract_version(title),
+                raw_text=f"{title}\n{full_content[:2500]}",
+                content=full_content,
+                extra_tags=extra_tags,
+            )
+        )
+        if len(entries) >= max_items:
+            break
+
+    return entries
+
+
+def _fetch_x_via_twitterapi_io(
+    handle: str,
+    api_key: str,
+    source: Dict[str, Any],
+    user_agent: str,
+    timeout: int,
+    now_dt: datetime,
+) -> FetchResult:
+    url = "https://api.twitterapi.io/twitter/user/last_tweets?" + urlencode({"userName": handle})
+    _, body, _, _ = _http_get(
+        url=url,
+        user_agent=user_agent,
+        timeout=min(timeout, 15),
+        extra_headers={"X-API-Key": api_key, "Accept": "application/json"},
+    )
+    payload = json.loads(body)
+    tweets = payload.get("tweets")
+    if tweets is None and isinstance(payload.get("data"), dict):
+        tweets = payload["data"].get("tweets")
+    if not isinstance(tweets, list):
+        raise ValueError("Unexpected twitterapi.io response payload")
+
+    source_id = source["id"]
+    source_name = source["name"]
+    product = source["product"]
+    category = resolve_source_category(source)
+    max_items = int(source.get("max_items", 10))
+    entries: List[RawEntry] = []
+
+    for tw in tweets:
+        if not isinstance(tw, dict):
+            continue
+        if tw.get("retweeted_tweet") or tw.get("isReply"):
+            continue
+        text = clean_text(str(tw.get("text") or ""))
+        if not text:
+            continue
+        tid = str(tw.get("id") or "").strip()
+        raw_url = str(tw.get("url") or "").strip()
+        link = f"https://x.com/{handle}/status/{tid}" if tid else (raw_url or source.get("url", ""))
+        pub_dt = parse_iso_datetime(str(tw.get("createdAt") or "")) or now_dt
+        canonical = f"https://x.com/{handle}/status/{tid}" if tid else link.split("?")[0].rstrip("/")
+        entries.append(
+            RawEntry(
+                id=make_item_id(source_id, canonical),
+                source_id=source_id,
+                source_name=source_name,
+                product=product,
+                category=category,
+                title=truncate_text(text, 200),
+                summary=truncate_text(text, 320),
+                bullets=[],
+                url=link,
+                published_at=format_iso(pub_dt),
+                version=extract_version(text[:120]),
+                raw_text=text[:3000],
+                content=text[:MAX_CONTENT_CHARS],
+            )
+        )
+        if len(entries) >= max_items:
+            break
+
+    return FetchResult(source_id=source_id, status="ok", entries=entries)
+
+
+def _fetch_x_via_official_api(
+    handle: str,
+    bearer_token: str,
+    source: Dict[str, Any],
+    source_state: Dict[str, Any],
+    user_agent: str,
+    timeout: int,
+    now_dt: datetime,
+) -> FetchResult:
+    auth_headers = {"Authorization": f"Bearer {bearer_token}", "Accept": "application/json"}
+    user_id = str(source_state.get("x_user_id") or "").strip()
+    if not user_id:
+        user_url = f"https://api.x.com/2/users/by/username/{handle}"
+        _, user_body, _, _ = _http_get(
+            url=user_url, user_agent=user_agent, timeout=min(timeout, 15), extra_headers=auth_headers
+        )
+        user_payload = json.loads(user_body)
+        user_id = str((user_payload.get("data") or {}).get("id") or "").strip()
+        if not user_id:
+            raise ValueError(f"Could not resolve X user_id for @{handle}")
+        source_state["x_user_id"] = user_id
+
+    max_items = max(5, min(int(source.get("max_items", 10)), 20))
+    tweets_url = f"https://api.x.com/2/users/{user_id}/tweets?" + urlencode(
+        {"max_results": max_items, "exclude": "retweets,replies", "tweet.fields": "created_at"}
+    )
+    _, body, _, _ = _http_get(
+        url=tweets_url, user_agent=user_agent, timeout=min(timeout, 15), extra_headers=auth_headers
+    )
+    payload = json.loads(body)
+    tweets = payload.get("data") or []
+    if not isinstance(tweets, list):
+        tweets = []
+
+    source_id = source["id"]
+    source_name = source["name"]
+    product = source["product"]
+    category = resolve_source_category(source)
+    entries: List[RawEntry] = []
+
+    for tw in tweets:
+        if not isinstance(tw, dict):
+            continue
+        text = clean_text(str(tw.get("text") or ""))
+        if not text:
+            continue
+        tid = str(tw.get("id") or "").strip()
+        link = f"https://x.com/{handle}/status/{tid}" if tid else source.get("url", "")
+        pub_dt = parse_iso_datetime(str(tw.get("created_at") or "")) or now_dt
+        canonical = link.split("?")[0].rstrip("/")
+        entries.append(
+            RawEntry(
+                id=make_item_id(source_id, canonical),
+                source_id=source_id,
+                source_name=source_name,
+                product=product,
+                category=category,
+                title=truncate_text(text, 200),
+                summary=truncate_text(text, 320),
+                bullets=[],
+                url=link,
+                published_at=format_iso(pub_dt),
+                version=extract_version(text[:120]),
+                raw_text=text[:3000],
+                content=text[:MAX_CONTENT_CHARS],
+            )
+        )
+
+    return FetchResult(source_id=source_id, status="ok", entries=entries)
 
 
 def _is_xml_response(body: str, content_type: str) -> bool:
@@ -1234,9 +1670,14 @@ def _fetch_single_url(
             last_modified=resp_headers.get("last-modified") or last_modified,
         )
     content_type = resp_headers.get("content-type", "")
-    if source.get("type") == "markdown_changelog" or final_url.endswith((".md", ".md.txt")):
+    src_type = source.get("type", "")
+    if src_type == "codex_rss":
+        entries = parse_codex_rss(body, source, final_url, now_dt)
+    elif src_type == "claude_changelog":
+        entries = parse_claude_changelog(body, source, final_url, now_dt)
+    elif src_type == "markdown_changelog" or final_url.endswith((".md", ".md.txt")):
         entries = parse_markdown_changelog(body, source, final_url, now_dt)
-    elif _is_xml_response(body, content_type) or source.get("type") in ("atom", "rss", "x_rss"):
+    elif _is_xml_response(body, content_type) or src_type in ("atom", "rss", "x_rss"):
         entries = parse_feed_xml(body, source, final_url, now_dt, is_x=is_x)
     else:
         entries = parse_html_changelog(
@@ -1292,11 +1733,31 @@ def fetch_source(
 
     if source.get("type") == "x_rss":
         handle = source.get("handle", "").lstrip("@")
-        if not handle or not x_mirrors:
-            return FetchResult(source_id=source_id, status="silent_error", error="No X mirrors configured")
-        last_err = ""
-        for template in x_mirrors:
-            mirror_url = template.format(handle=handle)
+        if not handle:
+            return FetchResult(source_id=source_id, status="silent_error", error="No X handle configured")
+
+        errors: List[str] = []
+        twitterapi_key = os.environ.get("TWITTERAPI_IO_KEY", "").strip()
+        if twitterapi_key:
+            try:
+                return _fetch_x_via_twitterapi_io(handle, twitterapi_key, source, user_agent, timeout, now_dt)
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"twitterapi.io: {type(exc).__name__}: {exc}")
+
+        x_bearer = os.environ.get("X_BEARER_TOKEN", "").strip()
+        if x_bearer:
+            try:
+                return _fetch_x_via_official_api(handle, x_bearer, source, source_state, user_agent, timeout, now_dt)
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"x_api_v2: {type(exc).__name__}: {exc}")
+
+        env_mirrors_raw = os.environ.get("X_RSS_MIRRORS", "").strip()
+        env_mirrors = [m.strip() for m in re.split(r"[,;\n]+", env_mirrors_raw) if m.strip()] if env_mirrors_raw else []
+        all_mirrors = env_mirrors + [m for m in x_mirrors if m not in env_mirrors]
+
+        last_mirror_err = ""
+        for template in all_mirrors:
+            mirror_url = template.format(handle=handle) if "{handle}" in template else template
             try:
                 res = _fetch_single_url(
                     url=mirror_url,
@@ -1310,10 +1771,18 @@ def fetch_source(
                 )
                 if res.status == "ok" and res.entries:
                     return res
+                last_mirror_err = f"{urlparse(mirror_url).netloc}: empty"
             except Exception as exc:  # noqa: BLE001
-                last_err = str(exc)
+                last_mirror_err = f"{urlparse(mirror_url).netloc}: {exc}"
                 continue
-        return FetchResult(source_id=source_id, status="silent_error", error=last_err)
+
+        if last_mirror_err:
+            errors.append(f"mirrors: {last_mirror_err}")
+        if not twitterapi_key and not x_bearer and not env_mirrors:
+            err_msg = f"no TWITTERAPI_IO_KEY/X_BEARER_TOKEN/X_RSS_MIRRORS configured ({'; '.join(errors) or 'mirrors failed'})"
+        else:
+            err_msg = "; ".join(errors) or "all X fetch paths failed"
+        return FetchResult(source_id=source_id, status="silent_error", error=err_msg)
 
     urls = [source["url"]] + list(source.get("fallback_urls", []))
     last_err = ""

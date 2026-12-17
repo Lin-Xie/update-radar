@@ -12,7 +12,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from monitor.classifier import classify_entry
-from monitor.fetcher import fetch_source
+from monitor.fetcher import fetch_source, resolve_source_category
 from monitor.mailer import is_smtp_configured, load_smtp_config, send_html_email
 from monitor.renderer import render_email_html, render_item_markdown
 from monitor.translator import summarize_items_for_email, translate_items_batch
@@ -99,9 +99,10 @@ def run_monitor(
             sample_items = [
                 {
                     "id": "test-mail-sample",
-                    "product": "Antigravity",
+                    "category": "Gemini",
+                    "product": "Antigravity Desktop",
                     "source_id": "antigravity-changelog",
-                    "source_name": "Antigravity Official Changelog",
+                    "source_name": "Antigravity Desktop Changelog",
                     "version": "v1.0.0",
                     "severity": "major",
                     "title": "AI Update Radar SMTP 连通性测试邮件",
@@ -130,6 +131,15 @@ def run_monitor(
     state = read_json(state_path, default=_default_state())
     existing_payload = read_json(updates_path, default={"site_title": site_title, "items": []})
     existing_items: List[Dict[str, Any]] = list(existing_payload.get("items", []))
+    sources_by_id = {s["id"]: s for s in sources if s.get("id")}
+    for it in existing_items:
+        src_cfg = sources_by_id.get(it.get("source_id", ""))
+        if src_cfg:
+            it["category"] = resolve_source_category(src_cfg)
+            it["product"] = src_cfg["product"]
+            it["source_name"] = src_cfg["name"]
+        elif not it.get("category"):
+            it["category"] = resolve_source_category({"id": it.get("source_id", ""), "product": it.get("product", "")})
     items_by_id: Dict[str, Dict[str, Any]] = {it["id"]: it for it in existing_items if it.get("id")}
 
     is_initial = not bool(state.get("initialized", False))
@@ -138,6 +148,11 @@ def run_monitor(
 
     for src in sources:
         sid = src["id"]
+        existing_src_state = state.setdefault("sources", {}).get(sid)
+        is_new_source = is_initial or (
+            existing_src_state is None
+            or (not existing_src_state.get("last_checked_at") and not existing_src_state.get("seen_ids"))
+        )
         src_state = state.setdefault("sources", {}).setdefault(
             sid, {"etag": None, "last_modified": None, "last_checked_at": "", "seen_ids": []}
         )
@@ -150,7 +165,7 @@ def run_monitor(
             defaults=defaults,
             x_mirrors=x_mirrors,
             now_dt=now_dt,
-            force=force or is_initial,
+            force=force or is_initial or is_new_source,
         )
 
         # Record check timestamp for every non-skipped attempt (including silent X failures so X waits 60m)
@@ -173,7 +188,7 @@ def run_monitor(
                 if classified is None:
                     continue
                 classified["fetched_at"] = now_iso
-                classified["mail_status"] = "baseline" if is_initial else (
+                classified["mail_status"] = "baseline" if is_new_source else (
                     "instant_sent" if classified["severity"] == "major" else "digest_queued"
                 )
                 new_items.append(classified)
@@ -188,11 +203,12 @@ def run_monitor(
         source_stats.append(
             {
                 "source_id": sid,
+                "category": resolve_source_category(src),
                 "product": src["product"],
                 "status": res.status,
                 "fetched": len(res.entries),
                 "added": added_count,
-                "error": res.error if res.status == "error" else None,
+                "error": res.error if res.status in ("error", "silent_error") else None,
             }
         )
 
@@ -251,8 +267,9 @@ def run_monitor(
         elif all_items:
             state["initialized"] = True
     else:
-        new_majors = [it for it in new_items if it["severity"] == "major"]
-        new_minors = [it for it in new_items if it["severity"] == "minor"]
+        notify_items = [it for it in new_items if it.get("mail_status") != "baseline"]
+        new_majors = [it for it in notify_items if it["severity"] == "major"]
+        new_minors = [it for it in notify_items if it["severity"] == "minor"]
 
         if new_majors:
             new_majors.sort(key=lambda it: it.get("published_at", ""), reverse=True)

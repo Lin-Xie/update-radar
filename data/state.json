@@ -159,6 +159,90 @@
       "last_modified": null,
       "last_checked_at": "2026-12-17T23:49:00+08:00",
       "seen_ids": []
+    },
+    "gemini-cli-releases": {
+      "etag": "W/\"d6f4306bf2afaa40b3c44f5381bbf1a1\"",
+      "last_modified": null,
+      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "seen_ids": [
+        "0e90f81ddf8adf94",
+        "799c1b7628066306",
+        "108b5639b205ec20"
+      ]
+    },
+    "openai-codex-app": {
+      "etag": "\"9c35dcea833e9229add43794e22cc0df\"",
+      "last_modified": "Thu, 17 Dec 2026 12:04:46 GMT",
+      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "seen_ids": [
+        "cf09926ccb7dc6f5",
+        "a5767d36c3f36397",
+        "6187fa41307ea86e",
+        "16f0c6382b785f44",
+        "747c3074d2625303",
+        "76e9ddc8bbe53573",
+        "5ac8ed00df6d8ad3",
+        "c1298b0744688134",
+        "e46bac886e90a59e",
+        "e2a3fb7a0d8f3c5c",
+        "dfdddccc22d125e2",
+        "87871849f4f31137"
+      ]
+    },
+    "openai-codex-cli": {
+      "etag": "\"9c35dcea833e9229add43794e22cc0df\"",
+      "last_modified": "Thu, 17 Dec 2026 12:04:46 GMT",
+      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "seen_ids": [
+        "f89d6cbbff4cf17a",
+        "5e369de085777795",
+        "a8446979fb714e78",
+        "e9169bc8ce7b8a15",
+        "e0a156a90e1b2bd9",
+        "c474b7fa2af6a277",
+        "bdaad0e791cd5dc5",
+        "dfa28c1ca1c9f756",
+        "e33ac1c7e05cced7",
+        "2a61b6ad6770fc84",
+        "a474e98e53a1b597",
+        "4d0100d0520ecf75"
+      ]
+    },
+    "claude-desktop-changelog": {
+      "etag": null,
+      "last_modified": null,
+      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "seen_ids": [
+        "f416dd74d2419fe2",
+        "f87ceb9295e802ce",
+        "e2902d463a2032a1",
+        "902d89c7d16b4803",
+        "c7ddbeb57be0c5ee",
+        "8c6ccbbfd2ee099e",
+        "3fab9ae507949cc7",
+        "a2f7371f68d4daa9",
+        "af6bbcabc99254ea",
+        "fcee936bf694a85d",
+        "83d37d2d058c1d41",
+        "f64772c4c3c1dd8b"
+      ]
+    },
+    "claude-code-cli-releases": {
+      "etag": "W/\"209dc0585f5782aa286ee68525808619\"",
+      "last_modified": null,
+      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "seen_ids": [
+        "05842c086673533f",
+        "2bd3a0057addccb8",
+        "c9f5ee23bd5bee67",
+        "055f05b35cce3cff",
+        "3ed55f53b647520f",
+        "7b6ff3ffac1a9256",
+        "92832c1b421aa2b3",
+        "56f3951f6cafebe5",
+        "e9c34d1c050825af",
+        "d8c0b3d7dec2b804"
+      ]
     }
   },
   "pending_digest_ids": [

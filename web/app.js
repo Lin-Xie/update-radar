@@ -1,12 +1,50 @@
 (() => {
-  const PRODUCTS = ["全部", "Antigravity", "Gemini", "Claude", "OpenAI", "X 动态"];
+  const CATEGORIES = ["全部", "Gemini", "OpenAI", "Claude", "X"];
   const PRODUCT_COLORS = {
+    "Antigravity Desktop": "#2563eb",
+    "Antigravity CLI": "#4f46e5",
+    "Antigravity Blog": "#7c3aed",
+    "Gemini CLI": "#0891b2",
+    "Gemini API": "#0284c7",
+    "Codex App": "#059669",
+    "Codex CLI": "#0d9488",
+    "OpenAI API": "#16a34a",
+    "Claude Desktop": "#d97706",
+    "Claude Code CLI": "#ea580c",
+    "Claude API": "#b45309",
     Antigravity: "#2563eb",
     Gemini: "#0284c7",
     Claude: "#d97706",
     OpenAI: "#059669",
-    "X 动态": "#64748b",
+    X: "#475569",
+    "X 动态": "#475569",
   };
+
+  function resolveCategory(item) {
+    const raw = String(item?.category || "").trim();
+    if (raw) {
+      if (raw === "X 动态") return "X";
+      if (raw === "Antigravity") return "Gemini";
+      return raw;
+    }
+    const sid = String(item?.source_id || "").toLowerCase();
+    const prod = String(item?.product || "").toLowerCase();
+    if (sid.startsWith("x-") || prod.startsWith("x ") || prod === "x" || prod === "x 动态") return "X";
+    if (sid.includes("antigravity") || sid.includes("gemini") || prod.includes("antigravity") || prod.includes("gemini")) {
+      return "Gemini";
+    }
+    if (sid.includes("claude") || sid.includes("anthropic") || prod.includes("claude")) return "Claude";
+    if (sid.includes("openai") || sid.includes("codex") || prod.includes("openai") || prod.includes("codex")) return "OpenAI";
+    return "Gemini";
+  }
+
+  function resolveColor(item) {
+    const prod = String(item?.product || "");
+    if (PRODUCT_COLORS[prod]) return PRODUCT_COLORS[prod];
+    const cat = resolveCategory(item);
+    if (prod.startsWith("X ") || cat === "X") return "#475569";
+    return PRODUCT_COLORS[cat] || "#2563eb";
+  }
 
   const STORAGE_KEYS = {
     theme: "aur_theme",
@@ -191,6 +229,7 @@
       `# ${f.title}${ver}`,
       "",
       ...(f.useZh && item.title !== f.title ? [`- **原文标题**：${item.title}`] : []),
+      `- **分类**：${resolveCategory(item)}`,
       `- **产品**：${item.product}`,
       `- **来源**：${item.source_name}`,
       `- **重要度**：${sev}`,
@@ -234,7 +273,7 @@
   function getFilteredItems() {
     const q = state.query.trim().toLowerCase();
     return state.items.filter((item) => {
-      if (state.product !== "全部" && item.product !== state.product) return false;
+      if (state.product !== "全部" && resolveCategory(item) !== state.product) return false;
       if (state.majorOnly && item.severity !== "major") return false;
       if (state.unreadOnly && state.readIds.has(item.id)) return false;
       if (state.starredOnly && !state.starredIds.has(item.id)) return false;
@@ -244,6 +283,7 @@
           item.title_zh,
           item.summary,
           item.summary_zh,
+          resolveCategory(item),
           item.product,
           item.source_name,
           item.version,
@@ -263,17 +303,18 @@
 
   function renderPills() {
     const counts = { 全部: state.items.length };
-    for (const p of PRODUCTS.slice(1)) counts[p] = 0;
+    for (const c of CATEGORIES.slice(1)) counts[c] = 0;
     for (const item of state.items) {
-      if (counts[item.product] !== undefined) counts[item.product] += 1;
+      const cat = resolveCategory(item);
+      if (counts[cat] !== undefined) counts[cat] += 1;
     }
 
-    els.productPills.innerHTML = PRODUCTS.map((prod) => {
-      const active = state.product === prod ? " active" : "";
+    els.productPills.innerHTML = CATEGORIES.map((cat) => {
+      const active = state.product === cat ? " active" : "";
       return `
-        <button type="button" class="pill${active}" data-product="${escapeHtml(prod)}" role="tab" aria-selected="${state.product === prod}">
-          <span>${escapeHtml(prod)}</span>
-          <span class="pill-count">${counts[prod] || 0}</span>
+        <button type="button" class="pill${active}" data-product="${escapeHtml(cat)}" role="tab" aria-selected="${state.product === cat}">
+          <span>${escapeHtml(cat)}</span>
+          <span class="pill-count">${counts[cat] || 0}</span>
         </button>
       `;
     }).join("");
@@ -359,7 +400,7 @@
     for (const [day, groupItems] of groups.entries()) {
       const rows = groupItems
         .map((item) => {
-          const color = PRODUCT_COLORS[item.product] || "#2563eb";
+          const color = resolveColor(item);
           const isRead = state.readIds.has(item.id);
           const isExpanded = state.expandedIds.has(item.id);
           const isMajor = item.severity === "major";

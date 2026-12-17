@@ -10,12 +10,35 @@ from .utils import sanitize_http_url
 
 
 PRODUCT_COLORS = {
+    "Antigravity Desktop": "#2563eb",
+    "Antigravity CLI": "#4f46e5",
+    "Antigravity Blog": "#7c3aed",
+    "Gemini CLI": "#0891b2",
+    "Gemini API": "#0284c7",
+    "Codex App": "#059669",
+    "Codex CLI": "#0d9488",
+    "OpenAI API": "#16a34a",
+    "Claude Desktop": "#d97706",
+    "Claude Code CLI": "#ea580c",
+    "Claude API": "#b45309",
+    # Legacy fallbacks
     "Antigravity": "#2563eb",
     "Gemini": "#0ea5e9",
     "Claude": "#d97706",
     "OpenAI": "#10b981",
+    "X": "#475569",
     "X 动态": "#64748b",
 }
+
+
+def _product_color(product: str, category: str = "") -> str:
+    if product in PRODUCT_COLORS:
+        return PRODUCT_COLORS[product]
+    if product.startswith("X ") or category == "X":
+        return "#475569"
+    if category in PRODUCT_COLORS:
+        return PRODUCT_COLORS[category]
+    return "#334155"
 
 
 def render_item_markdown(item: Dict[str, Any]) -> str:
@@ -31,6 +54,7 @@ def render_item_markdown(item: Dict[str, Any]) -> str:
         f"# {title_zh}{version_part}",
         "",
         f"- **原文标题**：{item['title']}",
+        *([f"- **分类**：{item['category']}"] if item.get("category") else []),
         f"- **产品**：{item['product']}",
         f"- **来源**：{item['source_name']}",
         f"- **重要度**：{severity_label}",
@@ -83,7 +107,7 @@ def _render_item_card_html(
     brief: str = "",
 ) -> str:
     product = html.escape(item.get("product", ""))
-    color = PRODUCT_COLORS.get(item.get("product", ""), "#334155")
+    color = _product_color(item.get("product", ""), item.get("category", ""))
     severity = item.get("severity", "minor")
     sev_badge = (
         '<span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;'

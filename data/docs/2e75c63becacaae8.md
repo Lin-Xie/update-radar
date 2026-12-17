@@ -1,8 +1,9 @@
 # v2.39.0 — 对话分支、个人 Gemini API 密钥、重新设计的侧边栏以及整合的权限预设 `v2.39.0`
 
 - **原文标题**：v2.39.0 — Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions
-- **产品**：Antigravity
-- **来源**：Antigravity Official Changelog
+- **分类**：Gemini
+- **产品**：Antigravity Desktop
+- **来源**：Antigravity Desktop Changelog
 - **重要度**：重大更新 (major)
 - **发布时间**：2026-12-08T09:00:00+08:00
 - **标签**：官方更新, 新版本, 新模型, MCP

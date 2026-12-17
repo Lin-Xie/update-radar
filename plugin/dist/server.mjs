@@ -455,6 +455,23 @@ async function fetchUpdates(forceRefresh = false) {
   feedCache = { fetchedAtMs: now, dataSource: "local", data: localData };
   return { dataSource: "local", data: localData };
 }
+function resolveCategory(item) {
+  const raw = String(item.category || "").trim();
+  if (raw) {
+    if (raw === "X \u52A8\u6001") return "X";
+    if (raw === "Antigravity") return "Gemini";
+    return raw;
+  }
+  const sid = String(item.source_id || "").toLowerCase();
+  const prod = String(item.product || "").toLowerCase();
+  if (sid.startsWith("x-") || prod.startsWith("x ") || prod === "x" || prod === "x \u52A8\u6001") return "X";
+  if (sid.includes("antigravity") || sid.includes("gemini") || prod.includes("antigravity") || prod.includes("gemini")) {
+    return "Gemini";
+  }
+  if (sid.includes("claude") || sid.includes("anthropic") || prod.includes("claude")) return "Claude";
+  if (sid.includes("openai") || sid.includes("codex") || prod.includes("openai") || prod.includes("codex")) return "OpenAI";
+  return "Gemini";
+}
 function compactItemsForApp(items, maxItems = 100) {
   const PREVIEW_BULLETS = 6;
   return items.slice(0, maxItems).map((it) => {
@@ -467,6 +484,7 @@ function compactItemsForApp(items, maxItems = 100) {
     const hasMoreContent = totalBullets > PREVIEW_BULLETS || hasLongContent;
     return {
       id: it.id,
+      category: resolveCategory(it),
       product: it.product,
       source_id: it.source_id,
       source_name: it.source_name,
@@ -529,9 +547,9 @@ server.registerTool(
   "open_update_radar",
   {
     title: "AI Update Radar",
-    description: "Open the AI Update Radar timeline dashboard showing recent Antigravity, Gemini, Claude, OpenAI, and X updates.",
+    description: "Open the AI Update Radar timeline dashboard showing recent Gemini, OpenAI, Claude, and X updates (including Desktop, CLI, and API).",
     inputSchema: {
-      product: z.string().optional().describe("Optional product filter: Antigravity, Gemini, Claude, OpenAI, or X \u52A8\u6001"),
+      product: z.string().optional().describe("Optional category or client filter: Gemini, OpenAI, Claude, X (or specific client like Antigravity Desktop, Codex CLI, Claude Code CLI)"),
       majorOnly: z.boolean().optional().describe("Show only major updates"),
       query: z.string().optional().describe("Optional search keyword")
     },
@@ -850,9 +868,9 @@ server.registerTool(
   "get_latest_updates",
   {
     title: "Get Latest AI Updates",
-    description: "Query recent updates from Antigravity, Gemini, Claude, OpenAI, and X for summarization in chat.",
+    description: "Query recent updates from Gemini, OpenAI, Claude, and X (Desktop, CLI, API) for summarization in chat.",
     inputSchema: {
-      product: z.string().optional().describe("Filter by product: Antigravity, Gemini, Claude, OpenAI, or X \u52A8\u6001"),
+      product: z.string().optional().describe("Filter by category (Gemini, OpenAI, Claude, X) or specific client label (e.g. Antigravity Desktop, Codex CLI, Claude Code CLI)"),
       severity: z.enum(["all", "major", "minor"]).optional().describe("Filter by severity"),
       query: z.string().optional().describe("Keyword search"),
       limit: z.number().int().min(1).max(50).optional().describe("Maximum items to return (default 10)")
@@ -862,7 +880,12 @@ server.registerTool(
     const { dataSource, data } = await fetchUpdates(false);
     let items = Array.isArray(data.items) ? data.items : [];
     if (args?.product && args.product !== "\u5168\u90E8") {
-      items = items.filter((it) => it.product.toLowerCase() === args.product.toLowerCase());
+      const target = (args.product === "X \u52A8\u6001" ? "X" : args.product).trim().toLowerCase();
+      items = items.filter((it) => {
+        const cat = resolveCategory(it).toLowerCase();
+        const prod = (it.product || "").toLowerCase();
+        return cat === target || prod === target || prod.includes(target);
+      });
     }
     if (args?.severity && args.severity !== "all") {
       items = items.filter((it) => it.severity === args.severity);

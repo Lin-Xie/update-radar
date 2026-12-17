@@ -30,13 +30,12 @@
 
 ## 追踪范围
 
-| 产品 | 追踪源 |
+| 顶部分类 | 卡片标签与追踪源 |
 | :--- | :--- |
-| **Antigravity** | Official Changelog · Official Blog · CLI Releases |
-| **Gemini** | Gemini API Changelog |
-| **Claude** | Claude API Release Notes |
-| **OpenAI** | OpenAI Platform Changelog（含官方 News RSS 兜底） |
-| **官方 X 动态** | `@antigravity` · `@GoogleDeepMind` · `@AnthropicAI` · `@OpenAI` |
+| **Gemini** | `Antigravity Desktop` · `Antigravity CLI` · `Antigravity Blog` · `Gemini CLI` · `Gemini API` |
+| **OpenAI** | `Codex App` · `Codex CLI` · `OpenAI API` |
+| **Claude** | `Claude Desktop` · `Claude Code CLI` · `Claude API` |
+| **X** | `X @antigravity` · `X @GoogleDeepMind` · `X @AnthropicAI` · `X @OpenAI` |
 
 ## 快速自部署
 
@@ -56,6 +55,9 @@
 | | `SMTP_PASS` | 邮箱 SMTP 授权码 / 应用专用密码 |
 | | `MAIL_TO` | 收件邮箱（多个用逗号分隔） |
 | | `PUBLIC_SITE_URL` | 你的 GitHub Pages 网址（邮件卡片点击直达对应详情） |
+| **X 动态接入** *(可选，三选一)* | `TWITTERAPI_IO_KEY` | [TwitterAPI.io](https://twitterapi.io/) API Key（推荐，按量付费免月费） |
+| | `X_BEARER_TOKEN` | 官方 X API v2 Bearer Token（按量 Pay-Per-Use） |
+| | `X_RSS_MIRRORS` | 自定义私有 RSSHub / RSS 模板（含 `{handle}`，逗号分隔） |
 
 4. 前往 **Actions → AI Update Radar Monitor → Run workflow** 手动触发一次，即可抓取数据并自动发布网页。
 

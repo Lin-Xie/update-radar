@@ -10,7 +10,10 @@
     "antigravity-blog"
   ],
   "semver_sources": [
-    "antigravity-cli-releases"
+    "antigravity-cli-releases",
+    "gemini-cli-releases",
+    "openai-codex-cli",
+    "claude-code-cli-releases"
   ],
   "model_product_patterns": [
     "\\bantigravity\\b",

@@ -55,6 +55,9 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
           PUBLIC_SITE_URL: ${{ secrets.PUBLIC_SITE_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          X_RSS_MIRRORS: ${{ secrets.X_RSS_MIRRORS }}
         run: |
           ARGS=""
           if [ "${{ inputs.force }}" = "true" ]; then
