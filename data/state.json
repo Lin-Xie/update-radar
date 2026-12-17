@@ -1,12 +1,12 @@
 {
   "initialized": true,
-  "last_run_at": "2026-12-17T23:49:00+08:00",
+  "last_run_at": "2026-12-18T02:45:47+08:00",
   "last_digest_date": "",
   "sources": {
     "antigravity-changelog": {
       "etag": "\"6b23545d-b479b\"",
       "last_modified": "Thu, 17 Dec 2026 03:17:49 GMT",
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "1fb833bd16284ef8",
         "dd0b4fa2532145ba",
@@ -30,7 +30,7 @@
     "antigravity-blog": {
       "etag": "\"6b235458-332a0\"",
       "last_modified": "Thu, 17 Dec 2026 03:17:44 GMT",
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "6759322a439fbc51",
         "12f27ccb0f1ab486",
@@ -47,9 +47,9 @@
       ]
     },
     "antigravity-cli-releases": {
-      "etag": "W/\"717eb5aaec86c68b5016881f8b5c9ace\"",
+      "etag": "W/\"3560f48b2238ac0cfc95e10ea2952fce\"",
       "last_modified": null,
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "bb08e4eb483c3585",
         "e5b6d71895eae601",
@@ -61,13 +61,14 @@
         "3f96ca2119b2c351",
         "bf6c7d08a0106c7e",
         "1069e7c9e0125fc7",
-        "5acfd9faee3f1fe3"
+        "5acfd9faee3f1fe3",
+        "58543514e1b4acaf"
       ]
     },
     "gemini-api-changelog": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "0283db22f6070eef",
         "398c286891088532",
@@ -90,7 +91,7 @@
     "anthropic-api-release-notes": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "13686d62fc7f5d83",
         "3e1f5237cc93d64d",
@@ -112,9 +113,9 @@
       ]
     },
     "openai-platform-changelog": {
-      "etag": "\"cd7faba0c0d5390786b2311e8647cb81\"",
-      "last_modified": "Thu, 17 Dec 2026 12:04:53 GMT",
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "etag": "\"17280e0128d176bfbaf0ab6a3b5d498b\"",
+      "last_modified": "Thu, 17 Dec 2026 18:40:27 GMT",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "cd066ba2ce590283",
         "8ec466bb24ae02c2",
@@ -139,31 +140,31 @@
     "x-antigravity": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": []
     },
     "x-google-deepmind": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": []
     },
     "x-anthropic-ai": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": []
     },
     "x-openai": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-17T23:49:00+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": []
     },
     "gemini-cli-releases": {
       "etag": "W/\"d6f4306bf2afaa40b3c44f5381bbf1a1\"",
       "last_modified": null,
-      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "0e90f81ddf8adf94",
         "799c1b7628066306",
@@ -171,9 +172,9 @@
       ]
     },
     "openai-codex-app": {
-      "etag": "\"9c35dcea833e9229add43794e22cc0df\"",
-      "last_modified": "Thu, 17 Dec 2026 12:04:46 GMT",
-      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "etag": "\"6109f06b71f3919838471fa609b24182\"",
+      "last_modified": "Thu, 17 Dec 2026 18:40:27 GMT",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "cf09926ccb7dc6f5",
         "a5767d36c3f36397",
@@ -190,9 +191,9 @@
       ]
     },
     "openai-codex-cli": {
-      "etag": "\"9c35dcea833e9229add43794e22cc0df\"",
-      "last_modified": "Thu, 17 Dec 2026 12:04:46 GMT",
-      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "etag": "\"6109f06b71f3919838471fa609b24182\"",
+      "last_modified": "Thu, 17 Dec 2026 18:40:27 GMT",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "f89d6cbbff4cf17a",
         "5e369de085777795",
@@ -211,7 +212,7 @@
     "claude-desktop-changelog": {
       "etag": null,
       "last_modified": null,
-      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "f416dd74d2419fe2",
         "f87ceb9295e802ce",
@@ -224,13 +225,14 @@
         "af6bbcabc99254ea",
         "fcee936bf694a85d",
         "83d37d2d058c1d41",
-        "f64772c4c3c1dd8b"
+        "f64772c4c3c1dd8b",
+        "863a9745a2af8802"
       ]
     },
     "claude-code-cli-releases": {
-      "etag": "W/\"209dc0585f5782aa286ee68525808619\"",
+      "etag": "W/\"1fa9d494c80c56f0da941344a7a9854d\"",
       "last_modified": null,
-      "last_checked_at": "2026-12-18T00:22:03+08:00",
+      "last_checked_at": "2026-12-18T02:45:47+08:00",
       "seen_ids": [
         "05842c086673533f",
         "2bd3a0057addccb8",
@@ -241,13 +243,15 @@
         "92832c1b421aa2b3",
         "56f3951f6cafebe5",
         "e9c34d1c050825af",
-        "d8c0b3d7dec2b804"
+        "d8c0b3d7dec2b804",
+        "e6b73e11e5a0948b"
       ]
     }
   },
   "pending_digest_ids": [
     "5acfd9faee3f1fe3",
     "8ab35de57cbce0da",
-    "57a0b44096fb766d"
+    "57a0b44096fb766d",
+    "e6b73e11e5a0948b"
   ]
 }
