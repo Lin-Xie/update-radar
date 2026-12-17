@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T03:16:49+08:00",
+  "generated_at": "2026-12-17T08:59:00+08:00",
   "site_title": "AI Update Radar",
   "items": [
     {
@@ -142,6 +142,43 @@
       "translator": "claude-sonnet-5-5"
     },
     {
+      "id": "553c312553a7c22c",
+      "product": "Gemini",
+      "source_id": "gemini-api-changelog",
+      "source_name": "Gemini API Changelog",
+      "version": "",
+      "severity": "major",
+      "title": "December 16, 2026 — Gemini Live 1 (gemini-live-1) generally available (GA): Released Gemini Live 1, our production…",
+      "summary": "Gemini Live 1 (gemini-live-1) generally available (GA): Released Gemini Live 1, our production real-time conversational audio and video model on both the Free and Paid tiers. Serves on both the Live Interactions API (WebRTC and WebSocket) and BidiGenerateContent (WebSocket). Delivers stronger multi-step tool completion, smoother spoken narration during…",
+      "bullets": [
+        "Gemini Live 1 (gemini-live-1) generally available (GA): Released Gemini Live 1, our production real-time conversational audio and video model on both the Free and Paid tiers. Serves on both the Live Interactions API (WebRTC and WebSocket) and BidiGenerateContent (WebSocket). Delivers stronger multi-step tool completion, smoother spoken narration during background reasoning, consistent voice stability across long multi-turn sessions, 70+ languages, and over 2,000 preset voices. See Choosing a Live model, Pricing, and Rate limits. gemini-4-live remains active with no announced shutdown date for existing BidiGenerateContent integrations.",
+        "Gemini Live Duplex 1 (gemini-live-duplex-1): Released Gemini Live Duplex 1 on v1beta via the Live Interactions API (WebRTC and WebSocket only; available on both the Free and Paid tiers with tiered concurrent-session caps, not for always-on applications). Listens, sees live 1 FPS camera or screen video, thinks asynchronously, and speaks on one continuous full-duplex timeline with natural backchannels and smooth barge-in. Read the Full-duplex guide, Pricing, and Rate limits.",
+        "Live Interactions API (WebRTC and WebSocket): Added real-time WebRTC (/v1beta/interactions/{id}:webrtc) and WebSocket (wss://generativelanguage.googleapis.com/v1beta/interactions/live) streaming with interaction-scoped ephemeral authtokens and InteractionWebRTCTransport in @google/genai. See the Live Interactions API guide."
+      ],
+      "content": "- Gemini Live 1 (gemini-live-1) generally available (GA): Released Gemini Live 1, our production real-time conversational audio and video model on both the Free and Paid tiers. Serves on both the Live Interactions API (WebRTC and WebSocket) and BidiGenerateContent (WebSocket). Delivers stronger multi-step tool completion, smoother spoken narration during background reasoning, consistent voice stability across long multi-turn sessions, 70+ languages, and over 2,000 preset voices. See Choosing a Live model, Pricing, and Rate limits. gemini-4-live remains active with no announced shutdown date for existing BidiGenerateContent integrations.\n\n- Gemini Live Duplex 1 (gemini-live-duplex-1): Released Gemini Live Duplex 1 on v1beta via the Live Interactions API (WebRTC and WebSocket only; available on both the Free and Paid tiers with tiered concurrent-session caps, not for always-on applications). Listens, sees live 1 FPS camera or screen video, thinks asynchronously, and speaks on one continuous full-duplex timeline with natural backchannels and smooth barge-in. Read the Full-duplex guide, Pricing, and Rate limits.\n\n- Live Interactions API (WebRTC and WebSocket): Added real-time WebRTC (/v1beta/interactions/{id}:webrtc) and WebSocket (wss://generativelanguage.googleapis.com/v1beta/interactions/live) streaming with interaction-scoped ephemeral authtokens and InteractionWebRTCTransport in @google/genai. See the Live Interactions API guide.",
+      "tags": [
+        "新模型",
+        "推理/Thinking",
+        "价格/配额",
+        "弃用/破坏性"
+      ],
+      "published_at": "2026-12-16T09:00:00+08:00",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#12-16-2026",
+      "doc_path": "data/docs/553c312553a7c22c.md",
+      "fetched_at": "2026-12-17T08:59:00+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "2026 年 12 月 16 日 — Gemini Live 1 (gemini-live-1) 正式发布（GA）：推出 Gemini Live 1，我们的生产级……",
+      "summary_zh": "Gemini Live 1 (gemini-live-1) 正式发布（GA）：在免费版和付费版中推出生产级实时音视频对话模型 Gemini Live 1。支持 Live Interactions API（WebRTC 和 WebSocket）和 BidiGenerateContent（WebSocket）。具备更强的多步骤工具调用完成能力，并能在……期间提供更流畅的语音叙述",
+      "bullets_zh": [
+        "Gemini Live 1 (gemini-live-1) 正式发布（GA）：在免费版和付费版中推出生产级实时音视频对话模型 Gemini Live 1。支持 Live Interactions API（WebRTC 和 WebSocket）和 BidiGenerateContent（WebSocket）。具备更强的多步骤工具调用完成能力、后台推理时更流畅的语音叙述，以及长时间多轮会话中稳定一致的声音表现；支持 70 多种语言和 2,000 多种预设语音。请参阅 Live 模型选择指南、定价和速率限制。gemini-4-live 仍可用于现有的 BidiGenerateContent 集成，尚未公布停用日期。",
+        "Gemini Live Duplex 1 (gemini-live-duplex-1)：通过 Live Interactions API 在 v1beta 中推出 Gemini Live Duplex 1（仅支持 WebRTC 和 WebSocket；免费版和付费版均可使用，并发会话数上限因层级而异，不适用于持续运行的应用）。可在单一连续的全双工时间线上聆听、观看每秒 1 帧的实时摄像头或屏幕视频、异步思考并说话，同时支持自然的回应和流畅的打断。请参阅全双工指南、定价和速率限制。",
+        "Live Interactions API（WebRTC 和 WebSocket）：新增实时 WebRTC (/v1beta/interactions/{id}:webrtc) 和 WebSocket (wss://generativelanguage.googleapis.com/v1beta/interactions/live) 流式传输，支持交互范围的临时身份验证令牌以及 @google/genai 中的 InteractionWebRTCTransport。请参阅 Live Interactions API 指南。"
+      ],
+      "content_zh": "- Gemini Live 1 (gemini-live-1) 正式发布（GA）：在免费版和付费版中推出生产级实时音视频对话模型 Gemini Live 1。支持 Live Interactions API（WebRTC 和 WebSocket）和 BidiGenerateContent（WebSocket）。具备更强的多步骤工具调用完成能力、后台推理时更流畅的语音叙述，以及长时间多轮会话中稳定一致的声音表现；支持 70 多种语言和 2,000 多种预设语音。请参阅 Live 模型选择指南、定价和速率限制。gemini-4-live 仍可用于现有的 BidiGenerateContent 集成，尚未公布停用日期。\n\n- Gemini Live Duplex 1 (gemini-live-duplex-1)：通过 Live Interactions API 在 v1beta 中推出 Gemini Live Duplex 1（仅支持 WebRTC 和 WebSocket；免费版和付费版均可使用，并发会话数上限因层级而异，不适用于持续运行的应用）。可在单一连续的全双工时间线上聆听、观看每秒 1 帧的实时摄像头或屏幕视频、异步思考并说话，同时支持自然的回应和流畅的打断。请参阅全双工指南、定价和速率限制。\n\n- Live Interactions API（WebRTC 和 WebSocket）：新增实时 WebRTC (/v1beta/interactions/{id}:webrtc) 和 WebSocket (wss://generativelanguage.googleapis.com/v1beta/interactions/live) 流式传输，支持交互范围的临时身份验证令牌以及 @google/genai 中的 InteractionWebRTCTransport。请参阅 Live Interactions API 指南。",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
       "id": "adb43399429fe07c",
       "product": "Claude",
       "source_id": "anthropic-api-release-notes",
@@ -277,6 +314,37 @@
         "修复了 Remote Control 浏览器视图中较长的 ask_question 答案选项在触摸设备上被永久截断为三行，以及在桌面端悬停预览中超出视口的问题。"
       ],
       "content_zh": "- 为 agy acp 添加 /usage 命令支持（在 available_commands_update 中声明），无需调用模型即可返回实时会话上下文用量、累计 token 数（包括恢复和分叉的历史记录）以及刷新的账户配额。\n\n- 调整 /model、--model 和 agy acp 的模型选择逻辑：选择非默认模型系列时，使用该系列在服务器上配置的默认推理强度，而不再始终回退到 medium；同时保留显式指定的 --effort 覆盖值和已保存的各系列设置。\n\n- 改进 /projects，在本地和 --remote-agent 会话中均将当前会话的项目（current）直接列在 + New project... 下方（包括该项目匹配搜索筛选条件时），其余项目保持原有顺序。\n\n- 改进 /swarm 工作节点的模型切换：swarm 工具中的模型更新可同时针对所有受管理的工作节点（all）或以编号指定的工作节点组，并可直接使用新模型恢复已停止的工作节点，无需先用旧模型执行额外的唤醒轮次。\n\n- 改进普通消费者、Gemini Enterprise、Google Cloud 按量付费及 Application Default Credentials 会话中的多模态请求处理：强制执行各模型的媒体格式和大小限制；将不支持或不可用的媒体附件（例如 Claude 模型中的 BMP、TIFF 或 HEIC 图像）替换为描述性文本占位符，避免当前轮次失败；移除 Vertex AI 不接受的媒体元数据；并在遇到不可重试的媒体错误时立即终止。\n\n- 改进包含大量未加载子代理的会话的内存使用和轮次响应速度：从最新检查点开始，分批扫描并缓存后代代理的权限授权，响应轮次取消请求，而不是将所有子代理加载到内存中。\n\n- 提高本地会话数据库效率：跳过无实际变更的 SQLite 步骤保存，并在写入步骤时省略未变化的索引更新，减少长会话期间的磁盘写入放大。\n\n- 增强工具权限安全性：在精确匹配命令的权限提示中，以及组织策略要求审查命令或工作区外文件时，拒绝范围过宽的持久通配符命令授权以及根目录或通配符文件授权，同时保留一次性批准功能；此外，防止在 write_file 提示中授予的受限 read_file 持久权限扩大会话后续的已批准写入范围。\n\n- 增强终端输出和浏览器启动安全性：从无交互文本报告（agy models、agy usage 以及 -p \"/usage\"、-p \"/model\"、-p \"/credits\" 等 -p 命令）中移除 ANSI 转义序列、控制字符和 Unicode 格式字符；要求 -p \"/credits\" 中的升级链接为有效的 https:// 链接；并在 --remote-agent 会话中打开浏览器前验证 /plugin 和 /projects 的 OAuth 登录 URL。\n\n- 修复交互式 /usage（及 /quota）面板在首次获取配额失败时一直停留在 \"Loading quota summary...\" 的问题；现在会显示账户资格信息（包括验证或申诉链接，如有）或加载错误，在临时刷新失败时保留此前加载的配额，并在执行 /logout 或切换账户时清除过期错误。\n\n- 修复登录等待界面中换行显示的 OAuth 和企业 SSO 登录 URL 前后被填充空格的问题，使终端能够正确识别、点击和复制完整 URL。\n\n- 修复 /logout、账户切换以及计费方案或许可证变更后，活动 MCP 服务器连接、缓存的服务器状态以及进行中的 MCP 重新加载或 OAuth 登录仍然保留的问题；现在会重置并重新加载当前会话的 MCP 服务器。\n\n- 修复组织的 remote-agent 管理策略刷新或变更时，工作区范围的插件 MCP 服务器被停止并移除的问题。\n\n- 修复已安装插件没有适用于当前命令的有效凭据规则时，非沙箱 shell 命令仍会启动本地插件凭据代理并注入 HTTP_PROXY、HTTPS_PROXY 和 SSL_CERT_FILE 的问题；例如可选凭据未配置或规则仅适用于其他 CLI 时，此行为可能导致 WebSocket 客户端及依赖系统信任存储的工具无法正常工作。\n\n- 修复 agy plugin import 在导入 Gemini CLI 扩展时丢弃远程 MCP 服务器自定义 HTTP 标头的问题；同时以原子方式写入暂存的插件 mcp_config.json 文件，并将权限设为仅所有者可访问的 0600（此前为 0644）。\n\n- 修复插件目录路径包含 glob 元字符（*、?、[、]）时，agy plugin validate 静默跳过技能、代理、规则和布局检查的问题。\n\n- 修复 /hooks 写入 hooks.json 失败时静默忽略保存错误、未显示内联错误信息的问题。\n\n- 修复了长对话中较早的用户提示词步骤从内存中卸载后，/diff 的“按轮次”视图会合并相邻轮次的问题。\n\n- 修复了 /artifact、文件内搜索和行裁剪无法正确处理冒号分隔的 SGR 样式代码（如真彩色和带样式的下划线）以及非 SGR 终端转义序列的问题。\n\n- 修复了 /add-dir、/open、@ 文件搜索以及工作区或项目路径解析时，将任意以 ~ 开头的相对名称（如 ~backup）展开为主目录的问题；现在仅展开 ~ 和 ~/（Windows 上还包括 ~\\）。\n\n- 修复了自定义 statusLine 命令输出保留尾随回车符（\\r\\n），以及 CRLF 输出为空时无法清除状态行的问题。\n\n- 修复了 agy acp 在身份验证重新绑定或服务器关闭时，导致进行中或被引导的会话/提示词轮次挂起、待处理的权限请求或 ask_question 提示被遗留的问题，同时确保会话仍可用于后续轮次；并确保交互上下文在 session/close 后保持取消状态。\n\n- 修复了 --remote-agent 未在查询管理员控制设置前，在本地拦截不受支持的 Gemini Enterprise Classic 许可证和 Application Default Credentials 会话的问题，并将通用的不可用消息替换为针对管理员禁用、不受支持的许可证或身份验证模式的具体错误。\n\n- 修复了云端对话路由不可用时，--remote-agent 对话文件读取（如 /artifact）和 @ 文件搜索会回退到本地主机文件而不是报错的问题。\n\n- 修复了流式模型响应和 --remote-agent 响应在流传输过程中连接重置时，对截断的末尾帧错误地报告解码错误（或在远程终端流中丢失错误），而非交付完整帧并报告传输错误的问题。\n\n- 修复了长时间运行或输出较多的后台 shell 命令每秒重写完整累计任务输出日志的问题；现在仅增量追加新的 UTF-8 输出，并在持续写入错误时延长重试间隔。\n\n- 修复了未关联工作区的对话（如 agy remote-control 中的独立对话）中的 shell 命令和钩子默认在宿主进程启动目录中运行的问题；现在它们会在对话的隔离 scratch/ 目录中运行。\n\n- 修复了归档对话后，进行中的轮次、监视器、后台守护进程命令或定时任务仍在运行的问题，并阻止已归档的对话及其子智能体在 agy remote-control 守护进程重启时自动恢复。\n\n- 修复了 read_file 和 agy acp 提示词附件接受空的零时长 MP4 和 MOV 视频（如单帧屏幕录制分段文件），导致后续模型轮次因媒体无效而失败的问题；现在会提前拒绝此类视频，同时仍允许分片录制文件。\n\n- 修复了 /swarm 的低配额检查跳过链式执行交接（如 Orchestrator 协调器模型交接），或检查模型列表中过时的模型而非当前活动模型的问题。\n\n- 修复了已保存的 Windows 项目和旧版 Windows Remote Control 主机使用旧式双斜杠驱动器 URI（如 file://C:/...）时，将驱动器号视为网络主机名或创建重复迁移项目的问题；现在读取时会将其规范化为 file:/// URI，而不重写磁盘上的文件。\n\n- 修复了短暂的反向隧道……",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "31cef243298c96d6",
+      "product": "Antigravity",
+      "source_id": "antigravity-changelog",
+      "source_name": "Antigravity Official Changelog",
+      "version": "v2.41.2",
+      "severity": "major",
+      "title": "v2.41.2 — Fixes an issue that could cause unexpected sign-outs",
+      "summary": "Antigravity App 2.41.2 fixes an issue that could unexpectedly sign users out of active sessions.",
+      "bullets": [
+        "[Fixes] Fixed an issue that could cause unexpected \"Authentication expired\" errors and sign-outs during active sessions."
+      ],
+      "content": "Antigravity App 2.41.2 fixes an issue that could unexpectedly sign users out of active sessions.\n\n- [Fixes] Fixed an issue that could cause unexpected \"Authentication expired\" errors and sign-outs during active sessions.",
+      "tags": [
+        "官方更新",
+        "新版本"
+      ],
+      "published_at": "2026-12-15T09:00:00+08:00",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.41.2",
+      "doc_path": "data/docs/31cef243298c96d6.md",
+      "fetched_at": "2026-12-17T08:59:00+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "v2.41.2 — 修复可能导致用户意外退出登录的问题",
+      "summary_zh": "Antigravity App 2.41.2 修复了可能导致用户在活跃会话中意外退出登录的问题。",
+      "bullets_zh": [
+        "[修复] 修复了活跃会话期间可能意外出现“身份验证已过期”错误并导致用户退出登录的问题。"
+      ],
+      "content_zh": "Antigravity App 2.41.2 修复了可能导致用户在活跃会话中意外退出登录的问题。\n\n- [修复] 修复了活跃会话期间可能意外出现“身份验证已过期”错误并导致用户退出登录的问题。",
       "translated": true,
       "translator": "claude-sonnet-5-5"
     },
