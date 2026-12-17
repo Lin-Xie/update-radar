@@ -1,7 +1,75 @@
 {
-  "generated_at": "2026-12-18T02:45:47+08:00",
+  "generated_at": "2026-12-18T06:37:23+08:00",
   "site_title": "AI Update Radar",
   "items": [
+    {
+      "id": "d887271724667463",
+      "category": "Gemini",
+      "product": "Gemini CLI",
+      "source_id": "gemini-cli-releases",
+      "source_name": "Gemini CLI Releases",
+      "version": "v0.75.0",
+      "severity": "minor",
+      "title": "Release v0.75.0-preview.1",
+      "summary": "Full Changelog : v0.75.0-preview.0...v0.75.0-preview.1",
+      "bullets": [
+        "fix(patch): cherry-pick 34a994f to release/v0.75.0-preview.0-pr-30864 to patch version v0.75.0-preview.0 and create version 0.75.0-preview.1 by @gemini-cli-robot in #30907"
+      ],
+      "content": "Full Changelog : v0.75.0-preview.0...v0.75.0-preview.1\n\n- fix(patch): cherry-pick 34a994f to release/v0.75.0-preview.0-pr-30864 to patch version v0.75.0-preview.0 and create version 0.75.0-preview.1 by @gemini-cli-robot in #30907",
+      "tags": [
+        "CLI",
+        "新版本",
+        "新模型",
+        "CLI/SDK"
+      ],
+      "published_at": "2026-12-18T04:53:56+08:00",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-preview.1",
+      "doc_path": "data/docs/d887271724667463.md",
+      "fetched_at": "2026-12-18T06:37:23+08:00",
+      "mail_status": "digest_queued",
+      "title_zh": "发布 v0.75.0-preview.1",
+      "summary_zh": "完整更新日志：v0.75.0-preview.0...v0.75.0-preview.1",
+      "bullets_zh": [
+        "修复（补丁）：将 34a994f 拣选至 release/v0.75.0-preview.0-pr-30864，为版本 v0.75.0-preview.0 应用补丁并创建版本 0.75.0-preview.1，由 @gemini-cli-robot 在 #30907 中提交"
+      ],
+      "content_zh": "完整更新日志：v0.75.0-preview.0...v0.75.0-preview.1\n\n- 修复（补丁）：将 34a994f 拣选至 release/v0.75.0-preview.0-pr-30864，为版本 v0.75.0-preview.0 应用补丁并创建版本 0.75.0-preview.1，由 @gemini-cli-robot 在 #30907 中提交",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "9e8965ab7129797c",
+      "category": "Gemini",
+      "product": "Gemini CLI",
+      "source_id": "gemini-cli-releases",
+      "source_name": "Gemini CLI Releases",
+      "version": "v0.74.1",
+      "severity": "minor",
+      "title": "Release v0.74.1",
+      "summary": "Full Changelog : v0.74.0...v0.74.1",
+      "bullets": [
+        "fix(patch): cherry-pick 34a994f to release/v0.74.0-pr-30864 to patch version v0.74.0 and create version 0.74.1 by @gemini-cli-robot in #30908"
+      ],
+      "content": "Full Changelog : v0.74.0...v0.74.1\n\n- fix(patch): cherry-pick 34a994f to release/v0.74.0-pr-30864 to patch version v0.74.0 and create version 0.74.1 by @gemini-cli-robot in #30908",
+      "tags": [
+        "CLI",
+        "新版本",
+        "新模型",
+        "CLI/SDK"
+      ],
+      "published_at": "2026-12-18T04:49:21+08:00",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1",
+      "doc_path": "data/docs/9e8965ab7129797c.md",
+      "fetched_at": "2026-12-18T06:37:23+08:00",
+      "mail_status": "digest_queued",
+      "title_zh": "发布 v0.74.1",
+      "summary_zh": "完整更新日志：v0.74.0...v0.74.1",
+      "bullets_zh": [
+        "修复（补丁）：由 @gemini-cli-robot 在 #30908 中将 34a994f 拣选至 release/v0.74.0-pr-30864，为 v0.74.0 打补丁并创建版本 0.74.1"
+      ],
+      "content_zh": "完整更新日志：v0.74.0...v0.74.1\n\n- 修复（补丁）：由 @gemini-cli-robot 在 #30908 中将 34a994f 拣选至 release/v0.74.0-pr-30864，为 v0.74.0 打补丁并创建版本 0.74.1",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
     {
       "id": "e6b73e11e5a0948b",
       "category": "Claude",
@@ -289,6 +357,79 @@
         "修复 Web UI 和 Remote Control 浏览器视图的浏览器通知会抑制同一步骤中连续审批提示的问题；现在除步骤索引外，还使用权限资源区分通知。"
       ],
       "content_zh": "- 新增 Agent View（通过 agy agentview 启动，可选用 --needs-you 和搜索查询；也可在交互式会话中按 Alt+[ 启动，再用 Alt+[ 和 Alt+] 在仅列表、分屏和仅对话布局之间切换；还可在 /config 中选择启用 Agent View on Start 设置）。该全屏分屏视图在实时对话窗格旁，按 Pinned、Needs you、Working、Unread、Recent 和 Older 分组列出对话，支持内联摘要、审批、搜索、置顶、标记未读、重命名、停止、归档和删除；切换对话时保留各对话的模型选择，并在状态栏和终端标题中显示需要用户处理的对话数量，同时保留独立会话已保存的内联 Rendering Mode 偏好设置。\n\n- 新增共享本地 CLI 服务器（agy server 支持 start、status、stop、restart 和 run 子命令，新增 --server 和 --no-server 参数、/detach 斜杠命令，以及 /config 中的 Shared Server 设置，选项为 off、attach 和 auto-start）。现在可从交互式会话中分离，让正在进行的任务继续在后台运行，并在多个终端间共享一个本地服务器；直接运行 agy 仍默认启动独立会话（Shared Server 默认为 off）。\n\n- 新增 --hub 和 --hub-port 参数，可在本地端口（默认 4400）上提供嵌入式 Web UI，替代终端 UI；支持通过 --add-dir 添加工作区文件夹，并可与 --remote-control 组合使用，在同一会话中同时提供本地浏览器访问和 Remote Control。启动时会提示仅限本地访问及 ssh -L 转发方法；在非托管云环境中绑定到 0.0.0.0 时还会发出警告。\n\n- 新增用户自定义配色方案，存储于 ~/.gemini/antigravity-cli/themes/，支持 Base16/Base24 YAML、Ghostty、Windows Terminal JSON、iTerm2 .itermcolors 和原生 JSON 格式，并支持自适应浅色/深色主题及实时自动重载。可通过 /theme import、/theme new、/theme delete 管理，也可在 /theme 和 /config 的选择器中创建和删除。\n\n- 面向消费者账户的 --remote-agent 会话新增 /btw 附带提问功能，在首条消息之后提供无需调用工具的单次回答。\n\n- 为拥有 Business 许可证的 CLI 账户新增语音听写支持；当账户未启用任何听写模型时，自动隐藏 /record、F5 和听写提示，而不是等到开始录音后才报错。\n\n- 子代理、隐藏的 run_workflow 工作进程，以及从子代理发起的 /btw 附带提问，默认改为非交互式运行（此前会继承交互式工具）。除非明确配置，否则不再提供 ask_question 和 update_steps 等交互式提示工具，避免子代理因等待用户输入而停滞。\n\n- 无界面 CLI 会话（-p 和 --input-format stream-json）默认不再出现在 Remote Control 对话列表、Remote Control 通知和对话搜索中（此前会与交互式会话一同列出），直到以交互方式恢复这些会话；它们仍会显示在 Agent View 中。\n\n- 改进消费者账户的 Auto 模式：当 MCP 服务器声明工具具有 readOnlyHint: true 且不具有 destructiveHint: true 时，自动批准该工具调用，同时继续执行用户明确设置的 Deny 和 Ask 规则。\n\n- 改进 Auto 模式的响应速度：当现有权限授权、允许列表、拒绝规则、强制管理员审核或沙箱回退已决定结果时，跳过安全关卡审核调用。\n\n- 提升 CLI 启动速度：将初始 hook 发现移出同步启动流程，且只扫描已启用插件的 hook 清单；如果过早打开 /hooks，则自动等待；同时避免为没有 hook 的插件创建空的 plugin_data 目录。\n\n- 改进 CLI、Web UI 和 Remote Control 浏览器视图中的语音听写错误消息，将原始连接和 gRPC 错误替换为针对代理、HTTP/2 或 TLS 检查拦截、配额和计费限制、请求量过高及活动流数量限制的可操作指引，并在永久性故障时停止重试。\n\n- 增强凭据安全性：无条件禁止代理文件工具和命令沙箱访问由 Antigravity 管理的 OAuth 和 Remote Control 凭据文件，即使存在广泛的文件授权、hook 或符号链接也不例外。\n\n- 增强插件和 MCP OAuth 安全性：要求插件 OAuth2 和发现的 MCP OAuth 端点使用 https://（仅当 MCP 服务器使用环回地址 http:// 时，才允许环回地址 http://），并将通过操作系统浏览器打开的 URL 限制为不含嵌入式凭据或控制字符的纯净 http / https URL。\n\n- 通过在重新连接和重载后始终按名称对已启用的 MCP 工具进行确定性排序，提高 /mcp 列表的一致性和提示词缓存的稳定性。\n\n- 通过在 MCP 状态缓存中拒绝不安全的服务器和工具名称（包含路径分隔符、路径遍历片段或控制字符），并从不可信的 MCP 工具响应中移除保留的内部压缩元数据键，提升了 MCP 安全性。\n\n- 提升了长会话和多智能体会话的本地存储效率及摘要加载速度。\n\n- 对于快速启动的工作区，将就绪状态轮询间隔从 150 毫秒逐步延长至 1 秒，而非每次检查都等待整整 1 秒，缩短了 --remote-agent 和云端会话的启动延迟。\n\n- 改进了 Web UI 和 Remote Control 浏览器视图中已暂停的云端会话：在 Artifact Viewer、Directory Viewer、Workspace File Explorer 和聊天内嵌媒体中显示内联的 \"Environment paused\" 提示及一键 \"Resume environment\" 按钮，取代原始错误信息或卡住的加载指示。\n\n- 通过隔离当前轮次的实时更新，避免每个流式输出的 token 或工具步骤都触发先前轮次重新渲染，提升了 Web UI 和 Remote Control 浏览器视图中长会话的滚动与流式响应性能。\n\n- 通过优先加载可见文件并限制并发 diff 请求数量，提升了 Web UI 和 Remote Control 浏览器视图中 Review Changes 对大型多文件 diff 的加载速度。\n\n- 改进了 Web UI 和 Remote Control 浏览器视图中的 Model Selector 及 Account and Models 设置，打开时可自动刷新套餐升级、组织许可证和模型配额，无需手动刷新。\n\n- 通过阻止指向远程主机或包含控制字符的 file:// 图像 URL、阻止外部 URL 被重写为本地 artifact 路径，并扩展 Remote Control 回环地址阻止列表，提升了 Web UI 和 Remote Control 浏览器视图中的 Markdown 图像安全性。\n\n- 修复了 --remote-agent 会话进入空闲暂停状态时，实时权限、编辑和 ask_question 提示被静默屏蔽的问题；同时，将排队的后续消息暂缓至未处理的提示及交互响应完成后再发送。\n\n- 修复了直接向子智能体发送消息（ @ 或 /btw ）时，子智能体自身的模型被覆盖，且交互工具被主会话配置重新启用的问题。\n\n- 修复了打印模式（ -p ）下，--mode auto 和保存的 agentMode: \"auto\" 在静默身份验证（如 AGY_ADC_AUTH ）、功能标志和管理员控制项加载完成前就已确定的问题。\n\n- 修复了会话在用户输入前记录了轮次前配置步骤时，/diff (Per Turn) 丢失轮次以及按轮次创建会话分支失败的问题。\n\n- 修复了 MCP OAuth 登录和断开连接时的竞态问题：使用 Esc 取消 /mcp 重定向登录，或断开、移除 MCP 服务器及切换其身份验证模式时，可能导致过期的浏览器回调仍然有效、缓冲的按键重新打开浏览器，或影响已重置的会话。\n\n- 修复了独立 CLI 命令（如 agy remote-control 和 agy plugin ）为非消费者账户（如 Google Cloud、Workspace 或企业会话）发送消费者遥测数据的问题；现在仅在有效的消费者令牌处于活动状态时才允许独立命令上传遥测数据。\n\n- 修复了 self 子智能体和隐藏的 run_workflow 工作子智能体在权限提示未获响应时无限等待，而非在 60 秒后超时的问题。\n\n- 修复 CLI 会话导致已读、已归档或已删除的对话在 Web UI 或 des… 中重新显示为未读的问题。",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "128f762184168d21",
+      "category": "Gemini",
+      "product": "Antigravity Blog",
+      "source_id": "antigravity-blog",
+      "source_name": "Antigravity Official Blog",
+      "version": "",
+      "severity": "major",
+      "title": "Introducing Agent View in Antigravity CLI",
+      "summary": "If you use the Antigravity CLI (agy) every day, you probably run multiple agents in parallel across repositories, branches, and SSH hosts.",
+      "bullets": [
+        "If you use the Antigravity CLI ( agy ) every day, you probably run multiple agents in parallel across repositories, branches, and SSH hosts. The bottleneck is rarely starting another session. It’s keeping track of them once they’re running: flipping across terminal tabs and tmux panes to find which agent is waiting on a permission prompt, and losing in-progress work when a terminal closes or an SSH connection drops.",
+        "Starting in Antigravity CLI 1.6.0, we’re introducing Agent View , backed by a shared local CLI server . Kick off a refactor in one repository, let a test suite run in another, and keep every session in one keyboard-driven split workspace: preview what needs your input with Space , approve a pending command inline with 1 , and detach without interrupting background work. Agent View brings the multi-agent visibility of the Antigravity App natively into your terminal without sacrificing CLI speed.",
+        "Agent View in Antigravity CLI 1.6.0: monitor parallel sessions, preview updates inline, approve pending commands, and filter your history from the keyboard.",
+        "Agent View places a live list of your conversations beside your active chat, sorted automatically by what needs your attention: Pinned , Needs you , Working , Unread , Recent , and Older .",
+        "Even when you collapse back to a single conversation, the status bar keeps a live count of sessions waiting on you so blocked work never goes unnoticed.",
+        "Here is what you can do from the workspace:"
+      ],
+      "content": "If you use the Antigravity CLI (agy) every day, you probably run multiple agents in parallel across repositories, branches, and SSH hosts.\n\nIf you use the Antigravity CLI ( agy ) every day, you probably run multiple agents in parallel across repositories, branches, and SSH hosts. The bottleneck is rarely starting another session. It’s keeping track of them once they’re running: flipping across terminal tabs and tmux panes to find which agent is waiting on a permission prompt, and losing in-progress work when a terminal closes or an SSH connection drops.\n\nStarting in Antigravity CLI 1.6.0, we’re introducing Agent View , backed by a shared local CLI server . Kick off a refactor in one repository, let a test suite run in another, and keep every session in one keyboard-driven split workspace: preview what needs your input with Space , approve a pending command inline with 1 , and detach without interrupting background work. Agent View brings the multi-agent visibility of the Antigravity App natively into your terminal without sacrificing CLI speed.\n\nAgent View in Antigravity CLI 1.6.0: monitor parallel sessions, preview updates inline, approve pending commands, and filter your history from the keyboard.\n\nAgent View places a live list of your conversations beside your active chat, sorted automatically by what needs your attention: Pinned , Needs you , Working , Unread , Recent , and Older .\n\nEven when you collapse back to a single conversation, the status bar keeps a live count of sessions waiting on you so blocked work never goes unnoticed.\n\nHere is what you can do from the workspace:",
+      "tags": [
+        "官方更新",
+        "Product",
+        "新版本",
+        "Agent"
+      ],
+      "published_at": "2026-12-17T09:00:00+08:00",
+      "url": "https://antigravity.google/blog/agent-view-in-antigravity-cli/",
+      "doc_path": "data/docs/128f762184168d21.md",
+      "fetched_at": "2026-12-18T06:37:23+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "Antigravity CLI 推出 Agent View",
+      "summary_zh": "如果你每天都使用 Antigravity CLI (agy)，你很可能会在多个代码仓库、分支和 SSH 主机上并行运行多个代理。",
+      "bullets_zh": [
+        "如果你每天都使用 Antigravity CLI ( agy )，你很可能会在多个代码仓库、分支和 SSH 主机上并行运行多个代理。瓶颈通常不在于启动新会话，而在于会话运行后如何跟踪：你需要在终端标签页和 tmux 窗格之间来回切换，找出哪个代理正在等待权限确认；终端关闭或 SSH 连接断开时，还可能丢失正在进行的工作。",
+        "从 Antigravity CLI 1.6.0 开始，我们推出了由共享本地 CLI 服务器支持的 Agent View。你可以在一个代码仓库中启动重构，在另一个仓库中运行测试套件，并在一个由键盘操控的分屏工作区中管理所有会话：按 Space 预览需要你处理的事项，按 1 直接批准待执行命令，还可以断开会话而不中断后台工作。Agent View 将 Antigravity App 的多代理可视化管理能力原生引入终端，同时保留 CLI 的速度优势。",
+        "Antigravity CLI 1.6.0 中的 Agent View：通过键盘监控并行会话、直接预览更新、批准待执行命令并筛选历史记录。",
+        "Agent View 在当前聊天旁显示实时对话列表，并根据需要你关注的事项自动排序：已置顶、需要你处理、工作中、未读、最近和更早。",
+        "即使你收起列表、回到单个对话，状态栏也会实时显示等待你处理的会话数量，确保受阻的工作不会被忽视。",
+        "你可以在工作区中执行以下操作："
+      ],
+      "content_zh": "如果你每天都使用 Antigravity CLI (agy)，你很可能会在多个代码仓库、分支和 SSH 主机上并行运行多个代理。\n\n如果你每天都使用 Antigravity CLI ( agy )，你很可能会在多个代码仓库、分支和 SSH 主机上并行运行多个代理。瓶颈通常不在于启动新会话，而在于会话运行后如何跟踪：你需要在终端标签页和 tmux 窗格之间来回切换，找出哪个代理正在等待权限确认；终端关闭或 SSH 连接断开时，还可能丢失正在进行的工作。\n\n从 Antigravity CLI 1.6.0 开始，我们推出了由共享本地 CLI 服务器支持的 Agent View。你可以在一个代码仓库中启动重构，在另一个仓库中运行测试套件，并在一个由键盘操控的分屏工作区中管理所有会话：按 Space 预览需要你处理的事项，按 1 直接批准待执行命令，还可以断开会话而不中断后台工作。Agent View 将 Antigravity App 的多代理可视化管理能力原生引入终端，同时保留 CLI 的速度优势。\n\nAntigravity CLI 1.6.0 中的 Agent View：通过键盘监控并行会话、直接预览更新、批准待执行命令并筛选历史记录。\n\nAgent View 在当前聊天旁显示实时对话列表，并根据需要你关注的事项自动排序：已置顶、需要你处理、工作中、未读、最近和更早。\n\n即使你收起列表、回到单个对话，状态栏也会实时显示等待你处理的会话数量，确保受阻的工作不会被忽视。\n\n你可以在工作区中执行以下操作：",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "1a57d191da143ca7",
+      "category": "Claude",
+      "product": "Claude API",
+      "source_id": "anthropic-api-release-notes",
+      "source_name": "Claude API Release Notes",
+      "version": "",
+      "severity": "minor",
+      "title": "December 17, 2026 — Approved companies can now offer Enterprise Frontier Safeguards (EFS) to their own eligible…",
+      "summary": "Approved companies can now offer Enterprise Frontier Safeguards (EFS) to their own eligible customers. Offering EFS is in beta. See Offer Enterprise Frontier Safeguards to your customers and the platforms where it’s available .",
+      "bullets": [
+        "Approved companies can now offer Enterprise Frontier Safeguards (EFS) to their own eligible customers. Offering EFS is in beta. See Offer Enterprise Frontier Safeguards to your customers and the platforms where it’s available ."
+      ],
+      "content": "- Approved companies can now offer Enterprise Frontier Safeguards (EFS) to their own eligible customers. Offering EFS is in beta. See Offer Enterprise Frontier Safeguards to your customers and the platforms where it’s available .",
+      "tags": [],
+      "published_at": "2026-12-17T09:00:00+08:00",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#december-17-2026",
+      "doc_path": "data/docs/1a57d191da143ca7.md",
+      "fetched_at": "2026-12-18T06:37:23+08:00",
+      "mail_status": "digest_queued",
+      "title_zh": "2026 年 12 月 17 日 - 获批企业现在可以向自身符合条件的客户提供 Enterprise Frontier Safeguards (EFS)…",
+      "summary_zh": "获批企业现在可以向自身符合条件的客户提供 Enterprise Frontier Safeguards (EFS)。提供 EFS 的功能目前处于测试阶段。请参阅《向客户提供 Enterprise Frontier Safeguards》以及支持该功能的平台。",
+      "bullets_zh": [
+        "获批企业现在可以向自身符合条件的客户提供 Enterprise Frontier Safeguards (EFS)。提供 EFS 的功能目前处于测试阶段。请参阅《向客户提供 Enterprise Frontier Safeguards》以及支持该功能的平台。"
+      ],
+      "content_zh": "- 获批企业现在可以向自身符合条件的客户提供 Enterprise Frontier Safeguards (EFS)。提供 EFS 的功能目前处于测试阶段。请参阅《向客户提供 Enterprise Frontier Safeguards》以及支持该功能的平台。",
       "translated": true,
       "translator": "claude-sonnet-5-5"
     },
@@ -6430,6 +6571,38 @@
       "translated": true,
       "translator": "claude-sonnet-5-5",
       "category": "Gemini"
+    },
+    {
+      "id": "d79aff99071e47de",
+      "category": "Claude",
+      "product": "Claude API",
+      "source_id": "anthropic-api-release-notes",
+      "source_name": "Claude API Release Notes",
+      "version": "",
+      "severity": "major",
+      "title": "November 24, 2026 — We’ve added the data controls API, in beta. It sets the Cloud Storage buckets and Cloud KMS keys…",
+      "summary": "We’ve added the data controls API, in beta. It sets the Cloud Storage buckets and Cloud KMS keys that Enterprise Frontier Safeguards uses for your project on Google Cloud’s Agent Platform. Setting a key or bucket needs Anthropic’s approval. See Set a project’s keys and buckets .",
+      "bullets": [
+        "We’ve added the data controls API, in beta. It sets the Cloud Storage buckets and Cloud KMS keys that Enterprise Frontier Safeguards uses for your project on Google Cloud’s Agent Platform. Setting a key or bucket needs Anthropic’s approval. See Set a project’s keys and buckets ."
+      ],
+      "content": "- We’ve added the data controls API, in beta. It sets the Cloud Storage buckets and Cloud KMS keys that Enterprise Frontier Safeguards uses for your project on Google Cloud’s Agent Platform. Setting a key or bucket needs Anthropic’s approval. See Set a project’s keys and buckets .",
+      "tags": [
+        "Agent",
+        "CLI/SDK"
+      ],
+      "published_at": "2026-11-24T09:00:00+08:00",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#november-24-2026",
+      "doc_path": "data/docs/d79aff99071e47de.md",
+      "fetched_at": "2026-12-18T06:37:23+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "2026 年 11 月 24 日 — 我们新增了处于 Beta 阶段的 data controls API，用于设置 Cloud Storage 存储桶和 Cloud KMS 密钥……",
+      "summary_zh": "我们新增了处于 Beta 阶段的 data controls API，用于设置 Enterprise Frontier Safeguards 在 Google Cloud 的 Agent Platform 上为您的项目使用的 Cloud Storage 存储桶和 Cloud KMS 密钥。设置密钥或存储桶需要获得 Anthropic 的批准。请参阅“设置项目的密钥和存储桶”。",
+      "bullets_zh": [
+        "我们新增了处于 Beta 阶段的 data controls API，用于设置 Enterprise Frontier Safeguards 在 Google Cloud 的 Agent Platform 上为您的项目使用的 Cloud Storage 存储桶和 Cloud KMS 密钥。设置密钥或存储桶需要获得 Anthropic 的批准。请参阅“设置项目的密钥和存储桶”。"
+      ],
+      "content_zh": "- 我们新增了处于 Beta 阶段的 data controls API，用于设置 Enterprise Frontier Safeguards 在 Google Cloud 的 Agent Platform 上为您的项目使用的 Cloud Storage 存储桶和 Cloud KMS 密钥。设置密钥或存储桶需要获得 Anthropic 的批准。请参阅“设置项目的密钥和存储桶”。",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
     },
     {
       "id": "f64772c4c3c1dd8b",
