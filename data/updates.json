@@ -1,7 +1,204 @@
 {
-  "generated_at": "2026-12-18T22:30:44+08:00",
+  "generated_at": "2026-12-19T03:23:21+08:00",
   "site_title": "AI Update Radar",
   "items": [
+    {
+      "id": "6fda553d07cbbfc5",
+      "category": "Gemini",
+      "product": "Antigravity Desktop",
+      "source_id": "antigravity-changelog",
+      "source_name": "Antigravity Desktop Changelog",
+      "version": "",
+      "severity": "major",
+      "title": "Gemini Helium",
+      "summary": "Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.",
+      "bullets": [
+        "Model launch · December 18, 2026",
+        "Gemini Helium",
+        "Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.",
+        "Gemini Helium: Read on the Antigravity blog"
+      ],
+      "content": "Gemini Helium is now available across all plans, including Gemini for business accounts, with four thinking levels (Low, Medium, High default, and Extra), faster focused execution, upgraded parallel subagent performance, and Orchestrator executor support.\n\n- Model launch · December 18, 2026\n\n- Gemini Helium\n\n- Gemini Helium: Read on the Antigravity blog",
+      "tags": [
+        "Desktop",
+        "官方更新",
+        "MODELS",
+        "新版本"
+      ],
+      "published_at": "2026-12-18T09:00:00+08:00",
+      "url": "https://antigravity.google:443/docs/changelog/",
+      "doc_path": "data/docs/6fda553d07cbbfc5.md",
+      "fetched_at": "2026-12-19T03:23:21+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "Gemini Helium",
+      "summary_zh": "Gemini Helium 现已面向所有套餐开放，包括 Gemini 商业账户。它提供四种思考级别（Low、Medium、High 默认、Extra），支持更快的专注执行、性能升级的并行子代理，以及 Orchestrator 执行器。",
+      "bullets_zh": [
+        "模型发布 · 2026年12月18日",
+        "Gemini Helium",
+        "Gemini Helium 现已面向所有套餐开放，包括 Gemini 商业账户。它提供四种思考级别（Low、Medium、High 默认、Extra），支持更快的专注执行、性能升级的并行子代理，以及 Orchestrator 执行器。",
+        "Gemini Helium：阅读 Antigravity 博客"
+      ],
+      "content_zh": "Gemini Helium 现已面向所有套餐开放，包括 Gemini 商业账户。它提供四种思考级别（Low、Medium、High 默认、Extra），支持更快的专注执行、性能升级的并行子代理，以及 Orchestrator 执行器。\n\n- 模型发布 · 2026年12月18日\n\n- Gemini Helium\n\n- Gemini Helium：阅读 Antigravity 博客",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "5c35407bce821358",
+      "category": "Gemini",
+      "product": "Antigravity Blog",
+      "source_id": "antigravity-blog",
+      "source_name": "Antigravity Official Blog",
+      "version": "",
+      "severity": "major",
+      "title": "Gemini Helium in Google Antigravity",
+      "summary": "Today, we're rolling out Gemini Helium in Google Antigravity, bringing best-in-class intelligence with speed and efficiency for high-frequency workflows and…",
+      "bullets": [
+        "Today, we’re rolling out Gemini Helium in Google Antigravity, bringing best-in-class intelligence with speed and efficiency for high-frequency workflows and parallel subagent tasks.",
+        "It leads its efficiency class on the updated Artificial Analysis Intelligence Index (v5.1) with a score of 55 at Extra High, matches Gemini Hydrogen’s top intelligence score at its High setting while using over 40% fewer output tokens, and completes coding turns up to 2x faster at Extra High in internal coding tests. Read the announcement for the full model details.",
+        "When you’re iterating quickly on a live codebase, waiting on a heavier model can slow down your loop and burn through quota. In Antigravity, Gemini Helium gives you four thinking levels to match the task: Low, Medium, High, and Extra High. On SWE-sweep, which measures repository-wide bug discovery and fixing, Helium reaches 18.9% at Extra High (up from Hydrogen’s 13.5%) in Antigravity CLI using parallel subagents. It’s also more disciplined on existing repos, reducing repeat file reads by 54% in live internal coding tests, and flagging unverified details and risky assumptions before editing.",
+        "That speed and reliability carry directly into multi-agent workflows, batching parallel tool calls cleanly across tests, file edits, and browser verification. Let Antigravity subagents run parallel lookups, or kick off an agent swarm to split codebase mapping, implementation, and checks across concurrent workers so larger jobs finish sooner.",
+        "Four Gemini Helium workers run in parallel via /swarm in Google Antigravity to quickly map all workflows in a repo and draft a cited handoff brief.",
+        "Orchestrator now supports Gemini Helium as an executor model. Instead of switching models mid-task, Orchestrator uses a larger reasoning model like Gemini Neon or Gemini Carbon for planning while handing off task execution to a faster model. If the executor model hits friction, it hands back to the planner to inspect state, repair the plan, and resume execution, stretching your quota further on every run."
+      ],
+      "content": "Today, we're rolling out Gemini Helium in Google Antigravity, bringing best-in-class intelligence with speed and efficiency for high-frequency workflows and…\n\nToday, we’re rolling out Gemini Helium in Google Antigravity, bringing best-in-class intelligence with speed and efficiency for high-frequency workflows and parallel subagent tasks.\n\nIt leads its efficiency class on the updated Artificial Analysis Intelligence Index (v5.1) with a score of 55 at Extra High, matches Gemini Hydrogen’s top intelligence score at its High setting while using over 40% fewer output tokens, and completes coding turns up to 2x faster at Extra High in internal coding tests. Read the announcement for the full model details.\n\nWhen you’re iterating quickly on a live codebase, waiting on a heavier model can slow down your loop and burn through quota. In Antigravity, Gemini Helium gives you four thinking levels to match the task: Low, Medium, High, and Extra High. On SWE-sweep, which measures repository-wide bug discovery and fixing, Helium reaches 18.9% at Extra High (up from Hydrogen’s 13.5%) in Antigravity CLI using parallel subagents. It’s also more disciplined on existing repos, reducing repeat file reads by 54% in live internal coding tests, and flagging unverified details and risky assumptions before editing.\n\nThat speed and reliability carry directly into multi-agent workflows, batching parallel tool calls cleanly across tests, file edits, and browser verification. Let Antigravity subagents run parallel lookups, or kick off an agent swarm to split codebase mapping, implementation, and checks across concurrent workers so larger jobs finish sooner.\n\nFour Gemini Helium workers run in parallel via /swarm in Google Antigravity to quickly map all workflows in a repo and draft a cited handoff brief.\n\nOrchestrator now supports Gemini Helium as an executor model. Instead of switching models mid-task, Orchestrator uses a larger reasoning model like Gemini Neon or Gemini Carbon for planning while handing off task execution to a faster model. If the executor model hits friction, it hands back to the planner to inspect state, repair the plan, and resume execution, stretching your quota further on every run.",
+      "tags": [
+        "官方更新",
+        "Model",
+        "新版本",
+        "新模型"
+      ],
+      "published_at": "2026-12-18T09:00:00+08:00",
+      "url": "https://antigravity.google/blog/gemini-helium-in-google-antigravity/",
+      "doc_path": "data/docs/5c35407bce821358.md",
+      "fetched_at": "2026-12-19T03:23:21+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "Google Antigravity 中的 Gemini Helium",
+      "summary_zh": "今天，我们在 Google Antigravity 中推出 Gemini Helium，为高频工作流和……带来一流的智能表现、速度与效率。",
+      "bullets_zh": [
+        "今天，我们在 Google Antigravity 中推出 Gemini Helium，为高频工作流和并行子智能体任务带来一流的智能表现、速度与效率。",
+        "在更新后的 Artificial Analysis Intelligence Index (v5.1) 中，它在 Extra High 档位以 55 分领跑同效率级别模型；在 High 档位，它以减少超过 40% 的输出 token 用量，达到 Gemini Hydrogen 的最高智能评分。在内部编码测试中，它在 Extra High 档位下完成单轮编码任务的速度最高提升 2 倍。有关模型的完整详情，请阅读发布公告。",
+        "在实时代码库中快速迭代时，等待更重量级的模型可能会拖慢开发节奏并消耗大量配额。在 Antigravity 中，Gemini Helium 提供 Low、Medium、High 和 Extra High 四个思考级别，以适配不同任务。在衡量整个代码仓库中缺陷发现与修复能力的 SWE-sweep 测试中，Helium 在 Antigravity CLI 中使用并行子智能体时，Extra High 档位的得分达到 18.9%，高于 Hydrogen 的 13.5%。它在处理现有代码仓库时也更加严谨：在内部实时编码测试中，重复读取文件的次数减少了 54%，并会在编辑前标出未经验证的细节和有风险的假设。",
+        "这种速度和可靠性同样适用于多智能体工作流，能够在测试、文件编辑和浏览器验证中有序批量执行并行工具调用。你可以让 Antigravity 子智能体并行查询，也可以启动智能体集群，将代码库梳理、实现和检查分配给并发工作单元，让大型任务更快完成。",
+        "四个 Gemini Helium 工作单元通过 Google Antigravity 中的 /swarm 并行运行，快速梳理代码仓库中的所有工作流，并起草附有引用来源的交接摘要。",
+        "Orchestrator 现已支持将 Gemini Helium 用作执行模型。Orchestrator 不再需要在任务中途切换模型，而是使用 Gemini Neon 或 Gemini Carbon 等更大型的推理模型进行规划，同时将任务执行交给速度更快的模型。如果执行模型遇到阻碍，它会将控制权交还给规划模型，以检查状态、修正计划并恢复执行，从而在每次运行中更高效地利用配额。"
+      ],
+      "content_zh": "今天，我们在 Google Antigravity 中推出 Gemini Helium，为高频工作流和……带来一流的智能表现、速度与效率。\n\n今天，我们在 Google Antigravity 中推出 Gemini Helium，为高频工作流和并行子智能体任务带来一流的智能表现、速度与效率。\n\n在更新后的 Artificial Analysis Intelligence Index (v5.1) 中，它在 Extra High 档位以 55 分领跑同效率级别模型；在 High 档位，它以减少超过 40% 的输出 token 用量，达到 Gemini Hydrogen 的最高智能评分。在内部编码测试中，它在 Extra High 档位下完成单轮编码任务的速度最高提升 2 倍。有关模型的完整详情，请阅读发布公告。\n\n在实时代码库中快速迭代时，等待更重量级的模型可能会拖慢开发节奏并消耗大量配额。在 Antigravity 中，Gemini Helium 提供 Low、Medium、High 和 Extra High 四个思考级别，以适配不同任务。在衡量整个代码仓库中缺陷发现与修复能力的 SWE-sweep 测试中，Helium 在 Antigravity CLI 中使用并行子智能体时，Extra High 档位的得分达到 18.9%，高于 Hydrogen 的 13.5%。它在处理现有代码仓库时也更加严谨：在内部实时编码测试中，重复读取文件的次数减少了 54%，并会在编辑前标出未经验证的细节和有风险的假设。\n\n这种速度和可靠性同样适用于多智能体工作流，能够在测试、文件编辑和浏览器验证中有序批量执行并行工具调用。你可以让 Antigravity 子智能体并行查询，也可以启动智能体集群，将代码库梳理、实现和检查分配给并发工作单元，让大型任务更快完成。\n\n四个 Gemini Helium 工作单元通过 Google Antigravity 中的 /swarm 并行运行，快速梳理代码仓库中的所有工作流，并起草附有引用来源的交接摘要。\n\nOrchestrator 现已支持将 Gemini Helium 用作执行模型。Orchestrator 不再需要在任务中途切换模型，而是使用 Gemini Neon 或 Gemini Carbon 等更大型的推理模型进行规划，同时将任务执行交给速度更快的模型。如果执行模型遇到阻碍，它会将控制权交还给规划模型，以检查状态、修正计划并恢复执行，从而在每次运行中更高效地利用配额。",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "77c408742048ca6d",
+      "category": "Gemini",
+      "product": "Gemini API",
+      "source_id": "gemini-api-changelog",
+      "source_name": "Gemini API Changelog",
+      "version": "",
+      "severity": "major",
+      "title": "December 18, 2026 — Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on…",
+      "summary": "Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API and generateContent). Succeeding gemini-4-hydrogen, Helium delivers best-in-class intelligence with speed and efficiency for high-volume workloads, parallel…",
+      "bullets": [
+        "Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API and generateContent). Succeeding gemini-4-hydrogen, Helium delivers best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, computer use, coding, and complex everyday tasks. It provides a unified 1M-token context window (with a 64K-token per-request default), five configurable thinking levels (minimal for near-off thinking, low, medium, high default, and xhigh), default \"auto\" video processing, and streamlined default PDF page-image extraction (pageimage only by default; set contentlayers to [\"pageimage\", \"pagetext\"] to include extracted text alongside page images—passing [\"pagetext\"] alone omits rendered page images, and explicitly requesting pagetext bills extracted text tokens). See What's new in Gemini Helium, Pricing, and Batch API rate limits.",
+        "Automatic (AUTO) video processing mode: Added \"auto\" (mediaprocessing=\"AUTO\" on generateContent) video processing so the server routes short clips through static processing and long videos through agentic processing without client-side duration checks. Supported Google GenAI SDK versions default to \"auto\" on gemini-helium, and you can opt in explicitly on earlier agentic-capable models. See Agentic video understanding and Tokens."
+      ],
+      "content": "- Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API and generateContent). Succeeding gemini-4-hydrogen, Helium delivers best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, computer use, coding, and complex everyday tasks. It provides a unified 1M-token context window (with a 64K-token per-request default), five configurable thinking levels (minimal for near-off thinking, low, medium, high default, and xhigh), default \"auto\" video processing, and streamlined default PDF page-image extraction (pageimage only by default; set contentlayers to [\"pageimage\", \"pagetext\"] to include extracted text alongside page images—passing [\"pagetext\"] alone omits rendered page images, and explicitly requesting pagetext bills extracted text tokens). See What's new in Gemini Helium, Pricing, and Batch API rate limits.\n\n- Automatic (AUTO) video processing mode: Added \"auto\" (mediaprocessing=\"AUTO\" on generateContent) video processing so the server routes short clips through static processing and long videos through agentic processing without client-side duration checks. Supported Google GenAI SDK versions default to \"auto\" on gemini-helium, and you can opt in explicitly on earlier agentic-capable models. See Agentic video understanding and Tokens.",
+      "tags": [
+        "新模型",
+        "推理/Thinking",
+        "Agent",
+        "价格/配额"
+      ],
+      "published_at": "2026-12-18T09:00:00+08:00",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#12-18-2026",
+      "doc_path": "data/docs/77c408742048ca6d.md",
+      "fetched_at": "2026-12-19T03:23:21+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "2026 年 12 月 18 日 — Gemini Helium (gemini-helium) 正式发布 (GA)：已在…推出 Gemini Helium (gemini-helium)。",
+      "summary_zh": "Gemini Helium (gemini-helium) 正式发布 (GA)：已在 Google AI Studio 和 Gemini API（包括 Interactions API 和 generateContent）的免费层级和付费层级推出 Gemini Helium (gemini-helium)。作为 gemini-4-hydrogen 的继任者，Helium 以出类拔萃的智能能力、速度和效率，支持大规模工作负载、并行…",
+      "bullets_zh": [
+        "Gemini Helium (gemini-helium) 正式发布 (GA)：已在 Google AI Studio 和 Gemini API（包括 Interactions API 和 generateContent）的免费层级和付费层级推出 Gemini Helium (gemini-helium)。作为 gemini-4-hydrogen 的继任者，Helium 以出类拔萃的智能能力、速度和效率，支持大规模工作负载、并行子智能体、计算机操作、编程和复杂的日常任务。它提供统一的 1M token 上下文窗口（每个请求默认为 64K token）、五种可配置的思考级别（minimal 为近乎关闭思考，另有 low、medium、默认为 high 的 high，以及 xhigh）、默认的 \"auto\" 视频处理模式，以及简化的默认 PDF 页面图像提取方式（默认仅使用 pageimage；将 contentlayers 设为 [\"pageimage\", \"pagetext\"] 可同时获取页面图像和提取的文本；仅传入 [\"pagetext\"] 会省略渲染后的页面图像；显式请求 pagetext 会对提取的文本 token 计费）。参见《Gemini Helium 新特性》《定价》和《Batch API 速率限制》。",
+        "自动 (AUTO) 视频处理模式：新增 \"auto\" 视频处理模式（在 generateContent 中设置 mediaprocessing=\"AUTO\"），服务器可自动对短片段使用静态处理、对长视频使用智能体处理，无需客户端检查视频时长。受支持的 Google GenAI SDK 版本在使用 gemini-helium 时默认启用 \"auto\"，也可在更早支持智能体处理的模型上显式启用。参见《智能体视频理解》和《Token》。"
+      ],
+      "content_zh": "- Gemini Helium (gemini-helium) 正式发布 (GA)：已在 Google AI Studio 和 Gemini API（包括 Interactions API 和 generateContent）的免费层级和付费层级推出 Gemini Helium (gemini-helium)。作为 gemini-4-hydrogen 的继任者，Helium 以出类拔萃的智能能力、速度和效率，支持大规模工作负载、并行子智能体、计算机操作、编程和复杂的日常任务。它提供统一的 1M token 上下文窗口（每个请求默认为 64K token）、五种可配置的思考级别（minimal 为近乎关闭思考，另有 low、medium、默认为 high 的 high，以及 xhigh）、默认的 \"auto\" 视频处理模式，以及简化的默认 PDF 页面图像提取方式（默认仅使用 pageimage；将 contentlayers 设为 [\"pageimage\", \"pagetext\"] 可同时获取页面图像和提取的文本；仅传入 [\"pagetext\"] 会省略渲染后的页面图像；显式请求 pagetext 会对提取的文本 token 计费）。参见《Gemini Helium 新特性》《定价》和《Batch API 速率限制》。\n\n- 自动 (AUTO) 视频处理模式：新增 \"auto\" 视频处理模式（在 generateContent 中设置 mediaprocessing=\"AUTO\"），服务器可自动对短片段使用静态处理、对长视频使用智能体处理，无需客户端检查视频时长。受支持的 Google GenAI SDK 版本在使用 gemini-helium 时默认启用 \"auto\"，也可在更早支持智能体处理的模型上显式启用。参见《智能体视频理解》和《Token》。",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "26a584a4c8142c4a",
+      "category": "OpenAI",
+      "product": "OpenAI API",
+      "source_id": "openai-platform-changelog",
+      "source_name": "OpenAI Platform Changelog",
+      "version": "v1.2",
+      "severity": "minor",
+      "title": "[Feature · gpt-live-1.2] GPT-Live-1.2 accepts live video input during a voice conversation.",
+      "summary": "GPT-Live-1.2 accepts live video input during a voice conversation. Set session.model to gpt-live-1.2 and include video in your WebRTC offer so callers can share their camera without restarting the call. To use one of ten new built-in voices , set session.audio.output.voice when you create the session.",
+      "bullets": [
+        "tanyang and bailin for Mandarin Chinese",
+        "senda and lino for Spanish (Spain)",
+        "yaz and orkun for Turkish",
+        "sandeul for Korean",
+        "aabha for Indian English",
+        "yomna and nader for Egyptian Arabic"
+      ],
+      "content": "GPT-Live-1.2 accepts live video input during a voice conversation. Set session.model to gpt-live-1.2 and include video in your WebRTC offer so callers can share their camera without restarting the call.\n\nTo use one of ten new built-in voices , set session.audio.output.voice when you create the session.\n\nWith Responses delegation , set session.delegation.responses.include_input_audio to true to send audio from the latest caller turn alongside the transcript.\n\nSet session.speech_eagerness at startup to give callers more time to finish ( \"low\" ) or encourage earlier replies ( \"high\" ). Omit it to keep the default, \"medium\" .\n\n- tanyang and bailin for Mandarin Chinese\n\n- senda and lino for Spanish (Spain)\n\n- yaz and orkun for Turkish\n\n- sandeul for Korean\n\n- aabha for Indian English\n\n- yomna and nader for Egyptian Arabic",
+      "tags": [
+        "Feature",
+        "gpt-live-1.2",
+        "v1/live/sessions",
+        "新版本"
+      ],
+      "published_at": "2026-12-18T09:00:00+08:00",
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "doc_path": "data/docs/26a584a4c8142c4a.md",
+      "fetched_at": "2026-12-19T03:23:21+08:00",
+      "mail_status": "digest_queued",
+      "title_zh": "[新特性 · gpt-live-1.2] GPT-Live-1.2 支持在语音对话中接收实时视频输入。",
+      "summary_zh": "GPT-Live-1.2 支持在语音对话中接收实时视频输入。将 session.model 设为 gpt-live-1.2，并在 WebRTC offer 中包含视频，即可让通话者无需重新开始通话就能共享摄像头画面。要使用十种新增内置音色之一，请在创建会话时设置 session.audio.output.voice。",
+      "bullets_zh": [
+        "tanyang 和 bailin：中文普通话",
+        "senda 和 lino：西班牙语（西班牙）",
+        "yaz 和 orkun：土耳其语",
+        "sandeul：韩语",
+        "aabha：印度英语",
+        "yomna 和 nader：埃及阿拉伯语"
+      ],
+      "content_zh": "GPT-Live-1.2 支持在语音对话中接收实时视频输入。将 session.model 设为 gpt-live-1.2，并在 WebRTC offer 中包含视频，即可让通话者无需重新开始通话就能共享摄像头画面。\n\n要使用十种新增内置音色之一，请在创建会话时设置 session.audio.output.voice。\n\n使用 Responses delegation 时，将 session.delegation.responses.include_input_audio 设为 true，即可在发送转录文本的同时发送通话者最近一轮发言的音频。\n\n在启动时设置 session.speech_eagerness，可为通话者留出更多时间说完（\"low\"），或促使系统更早回复（\"high\"）。不设置则使用默认值 \"medium\"。\n\n- tanyang 和 bailin：中文普通话\n\n- senda 和 lino：西班牙语（西班牙）\n\n- yaz 和 orkun：土耳其语\n\n- sandeul：韩语\n\n- aabha：印度英语\n\n- yomna 和 nader：埃及阿拉伯语",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "ca44f37c2596a30b",
+      "category": "Claude",
+      "product": "Claude API",
+      "source_id": "anthropic-api-release-notes",
+      "source_name": "Claude API Release Notes",
+      "version": "v1.2",
+      "severity": "minor",
+      "title": "December 18, 2026 — The TLS certificates for the Claude API, Claude Console, and claude.ai are changing to P-384 keys…",
+      "summary": "The TLS certificates for the Claude API, Claude Console, and claude.ai are changing to P-384 keys. Most clients need no changes. If your client or proxy uses TLS 1.2 without P-384, enable TLS 1.3 (recommended) or P-384 now. The Claude API will require TLS 1.3 in the future. If you pin our certificates, check your pins. See TLS handshake errors .",
+      "bullets": [
+        "The TLS certificates for the Claude API, Claude Console, and claude.ai are changing to P-384 keys. Most clients need no changes. If your client or proxy uses TLS 1.2 without P-384, enable TLS 1.3 (recommended) or P-384 now. The Claude API will require TLS 1.3 in the future. If you pin our certificates, check your pins. See TLS handshake errors ."
+      ],
+      "content": "- The TLS certificates for the Claude API, Claude Console, and claude.ai are changing to P-384 keys. Most clients need no changes. If your client or proxy uses TLS 1.2 without P-384, enable TLS 1.3 (recommended) or P-384 now. The Claude API will require TLS 1.3 in the future. If you pin our certificates, check your pins. See TLS handshake errors .",
+      "tags": [
+        "新版本",
+        "新模型",
+        "CLI/SDK"
+      ],
+      "published_at": "2026-12-18T09:00:00+08:00",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#december-18-2026",
+      "doc_path": "data/docs/ca44f37c2596a30b.md",
+      "fetched_at": "2026-12-19T03:23:21+08:00",
+      "mail_status": "digest_queued",
+      "title_zh": "2026 年 12 月 18 日 - Claude API、Claude Console 和 claude.ai 的 TLS 证书将改用 P-384 密钥……",
+      "summary_zh": "Claude API、Claude Console 和 claude.ai 的 TLS 证书将改用 P-384 密钥。大多数客户端无需更改。如果您的客户端或代理使用 TLS 1.2 且不支持 P-384，请立即启用 TLS 1.3（推荐）或 P-384。Claude API 未来将要求使用 TLS 1.3。如果您固定了我们的证书，请检查您的证书固定配置。请参阅 TLS 握手错误。",
+      "bullets_zh": [
+        "Claude API、Claude Console 和 claude.ai 的 TLS 证书将改用 P-384 密钥。大多数客户端无需更改。如果您的客户端或代理使用 TLS 1.2 且不支持 P-384，请立即启用 TLS 1.3（推荐）或 P-384。Claude API 未来将要求使用 TLS 1.3。如果您固定了我们的证书，请检查您的证书固定配置。请参阅 TLS 握手错误。"
+      ],
+      "content_zh": "- Claude API、Claude Console 和 claude.ai 的 TLS 证书将改用 P-384 密钥。大多数客户端无需更改。如果您的客户端或代理使用 TLS 1.2 且不支持 P-384，请立即启用 TLS 1.3（推荐）或 P-384。Claude API 未来将要求使用 TLS 1.3。如果您固定了我们的证书，请检查您的证书固定配置。请参阅 TLS 握手错误。",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
     {
       "id": "d887271724667463",
       "category": "Gemini",
