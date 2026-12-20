@@ -452,7 +452,7 @@ class TestParsersAndEndToEndFlow(unittest.TestCase):
                 ]
             }
         )
-        with mock.patch.dict("os.environ", {"TWITTERAPI_IO_KEY": "fake-key"}, clear=False), mock.patch(
+        with mock.patch.dict("os.environ", {"TWITTERAPI_IO_KEY": "fake-key", "SORSA_API_KEY": ""}, clear=False), mock.patch(
             "monitor.fetcher._http_get", return_value=(200, fake_tw_json, {}, "https://api.twitterapi.io/twitter/user/last_tweets")
         ):
             x_res = fetch_source(x_src, {}, {}, [], now_dt=now_dt, force=True)
@@ -461,6 +461,32 @@ class TestParsersAndEndToEndFlow(unittest.TestCase):
         self.assertEqual(x_res.entries[0].category, "X")
         self.assertEqual(x_res.entries[0].product, "X @OpenAI")
         self.assertEqual(x_res.entries[0].url, "https://x.com/OpenAI/status/101")
+
+    def test_sorsa_preserves_x_timeline_identity(self) -> None:
+        src = {"id": "x-lab", "type": "x_rss", "handle": "@lab", "product": "X @lab",
+               "name": "Lab", "max_items": 2}
+        first = {"id": "1999999999999999999", "full_text": "Release v1.2.3",
+                 "created_at": "Thu Dec 17 10:00:00 +0000 2026"}
+        posts = [dict(first, is_reply=True), dict(first, retweeted_status={"id": "1"}),
+                 first, first, dict(first, id="2"), dict(first, id="3")]
+        with mock.patch.dict("os.environ", {"SORSA_API_KEY": "test"}, clear=True), mock.patch(
+            "monitor.fetcher.urllib.request.urlopen"
+        ) as urlopen:
+            urlopen.return_value.__enter__.return_value.read.return_value = json.dumps(
+                {"tweets": posts, "next_cursor": "more"}
+            ).encode()
+            result = fetch_source(src, {}, {}, [], force=True)
+        urlopen.assert_called_once()
+        request = urlopen.call_args[0][0]
+        self.assertEqual(request.full_url, "https://api.sorsa.io/v3/user-tweets")
+        self.assertEqual(request.unredirected_hdrs.get("Apikey"), "test")
+        self.assertEqual(json.loads(request.data), {"username": "lab", "with_replies": False})
+        self.assertEqual(result.status, "ok")
+        self.assertEqual([e.url for e in result.entries], [
+            "https://x.com/lab/status/1999999999999999999", "https://x.com/lab/status/2",
+        ])
+        self.assertEqual(result.entries[0].published_at, "2026-12-17T18:00:00+08:00")
+        self.assertEqual(result.entries[0].version, "v1.2.3")
 
     def test_baseline_then_incremental_major_and_digest(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
