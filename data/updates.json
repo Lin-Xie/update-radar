@@ -1,7 +1,81 @@
 {
-  "generated_at": "2026-12-21T16:06:47+08:00",
+  "generated_at": "2026-12-22T02:01:51+08:00",
   "site_title": "AI Update Radar",
   "items": [
+    {
+      "id": "30af7904a281a257",
+      "category": "Gemini",
+      "product": "Antigravity Blog",
+      "source_id": "antigravity-blog",
+      "source_name": "Antigravity Official Blog",
+      "version": "",
+      "severity": "major",
+      "title": "Introducing Google Antigravity on Android and iOS",
+      "summary": "Google Antigravity is now available as a native mobile app on Android and iOS.",
+      "bullets": [
+        "Google Antigravity is mission control for managing agents: build locally or remotely, watch live progress, and guide agents in real time on mobile devices. Designed around calm visibility, quick one-handed decisions, and comfortable review, the mobile app makes it possible to step away from a desk and stay in control.",
+        "Because projects can live on a local machine or remotely, the goal is a single, connected experience across both. One switcher at the top of the Home page brings paired machines and remote environments into one place, making it clear where a task is running.",
+        "With remote agents , no laptop is required. Kick off tasks in isolated, Google-managed environments, watch live app and browser previews inside the app, and keep building even with the computer closed. With our Google Cloud: Antigravity Apps plugin (available on eligible personal plans), you can deploy, manage, and scale straight from Antigravity. The plugin marketplace also lets agents work across apps like Gmail, Google Docs, Sheets, Slides, and more.",
+        "With remote control , heavier builds stay on a workstation while remaining steerable from a phone. Pair the mobile app with the Antigravity desktop app or Antigravity CLI on macOS, Windows, or Linux over an encrypted connection.",
+        "Switch in one tap between a unified All devices view, Remote Agents, and paired Remote Control machines on iOS and Android."
+      ],
+      "content": "Google Antigravity is now available as a native mobile app on Android and iOS.\n\nGoogle Antigravity is mission control for managing agents: build locally or remotely, watch live progress, and guide agents in real time on mobile devices. Designed around calm visibility, quick one-handed decisions, and comfortable review, the mobile app makes it possible to step away from a desk and stay in control.\n\nBecause projects can live on a local machine or remotely, the goal is a single, connected experience across both. One switcher at the top of the Home page brings paired machines and remote environments into one place, making it clear where a task is running.\n\nWith remote agents , no laptop is required. Kick off tasks in isolated, Google-managed environments, watch live app and browser previews inside the app, and keep building even with the computer closed. With our Google Cloud: Antigravity Apps plugin (available on eligible personal plans), you can deploy, manage, and scale straight from Antigravity. The plugin marketplace also lets agents work across apps like Gmail, Google Docs, Sheets, Slides, and more.\n\nWith remote control , heavier builds stay on a workstation while remaining steerable from a phone. Pair the mobile app with the Antigravity desktop app or Antigravity CLI on macOS, Windows, or Linux over an encrypted connection.\n\nSwitch in one tap between a unified All devices view, Remote Agents, and paired Remote Control machines on iOS and Android.",
+      "tags": [
+        "官方更新",
+        "Product",
+        "Agent",
+        "CLI/SDK"
+      ],
+      "published_at": "2026-12-21T09:00:00+08:00",
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "doc_path": "data/docs/30af7904a281a257.md",
+      "fetched_at": "2026-12-22T02:01:51+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "隆重推出适用于 Android 和 iOS 的 Google Antigravity",
+      "summary_zh": "Google Antigravity 原生移动应用现已登陆 Android 和 iOS。",
+      "bullets_zh": [
+        "Google Antigravity 是管理智能体的任务控制中心：您可以在本地或远程构建，查看实时进度，并在移动设备上实时引导智能体。移动应用围绕清晰的信息呈现、便捷的单手决策和舒适的审阅体验设计，让您离开办公桌也能掌控全局。",
+        "项目既可以位于本地计算机上，也可以位于远程环境中，因此我们的目标是提供统一、互联的体验。首页顶部的切换器将已配对的计算机和远程环境集中在一处，让您清楚了解任务的运行位置。",
+        "借助远程智能体，您无需使用笔记本电脑。您可以在由 Google 管理的隔离环境中启动任务，在应用内实时预览应用和浏览器，并在合上电脑后继续构建。借助 Google Cloud: Antigravity Apps 插件（适用于符合条件的个人方案），您可以直接从 Antigravity 进行部署、管理和扩展。插件市场还支持智能体跨 Gmail、Google Docs、Sheets、Slides 等应用开展工作。",
+        "借助远程控制，资源密集型构建任务可以留在工作站上运行，同时通过手机进行控制。您可以通过加密连接，将移动应用与 macOS、Windows 或 Linux 上的 Antigravity 桌面应用或 Antigravity CLI 配对。",
+        "在 iOS 和 Android 上，轻点一下即可在统一的 All devices 视图、Remote Agents 和已配对的 Remote Control 计算机之间切换。"
+      ],
+      "content_zh": "Google Antigravity 原生移动应用现已登陆 Android 和 iOS。\n\nGoogle Antigravity 是管理智能体的任务控制中心：您可以在本地或远程构建，查看实时进度，并在移动设备上实时引导智能体。移动应用围绕清晰的信息呈现、便捷的单手决策和舒适的审阅体验设计，让您离开办公桌也能掌控全局。\n\n项目既可以位于本地计算机上，也可以位于远程环境中，因此我们的目标是提供统一、互联的体验。首页顶部的切换器将已配对的计算机和远程环境集中在一处，让您清楚了解任务的运行位置。\n\n借助远程智能体，您无需使用笔记本电脑。您可以在由 Google 管理的隔离环境中启动任务，在应用内实时预览应用和浏览器，并在合上电脑后继续构建。借助 Google Cloud: Antigravity Apps 插件（适用于符合条件的个人方案），您可以直接从 Antigravity 进行部署、管理和扩展。插件市场还支持智能体跨 Gmail、Google Docs、Sheets、Slides 等应用开展工作。\n\n借助远程控制，资源密集型构建任务可以留在工作站上运行，同时通过手机进行控制。您可以通过加密连接，将移动应用与 macOS、Windows 或 Linux 上的 Antigravity 桌面应用或 Antigravity CLI 配对。\n\n在 iOS 和 Android 上，轻点一下即可在统一的 All devices 视图、Remote Agents 和已配对的 Remote Control 计算机之间切换。",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "292f3f3343f33dc3",
+      "category": "Claude",
+      "product": "Claude API",
+      "source_id": "anthropic-api-release-notes",
+      "source_name": "Claude API Release Notes",
+      "version": "",
+      "severity": "minor",
+      "title": "December 21, 2026 — Claude Enterprise organizations can now use the Admin API to read which members took which Claude…",
+      "summary": "Claude Enterprise organizations can now use the Admin API to read which members took which Claude Academy courses and who completed them. The endpoint takes an Enterprise Admin API key with the read:academy scope. It isn’t available to organizations with HIPAA readiness enabled. See Read Claude Academy enrollments with the Admin API .",
+      "bullets": [
+        "Claude Enterprise organizations can now use the Admin API to read which members took which Claude Academy courses and who completed them. The endpoint takes an Enterprise Admin API key with the read:academy scope. It isn’t available to organizations with HIPAA readiness enabled. See Read Claude Academy enrollments with the Admin API ."
+      ],
+      "content": "- Claude Enterprise organizations can now use the Admin API to read which members took which Claude Academy courses and who completed them. The endpoint takes an Enterprise Admin API key with the read:academy scope. It isn’t available to organizations with HIPAA readiness enabled. See Read Claude Academy enrollments with the Admin API .",
+      "tags": [
+        "新模型",
+        "CLI/SDK"
+      ],
+      "published_at": "2026-12-21T09:00:00+08:00",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#december-21-2026",
+      "doc_path": "data/docs/292f3f3343f33dc3.md",
+      "fetched_at": "2026-12-22T02:01:51+08:00",
+      "mail_status": "digest_queued",
+      "title_zh": "2026 年 12 月 21 日 — Claude Enterprise 组织现在可以使用 Admin API 查询哪些成员参加了哪些 Claude…",
+      "summary_zh": "Claude Enterprise 组织现在可以使用 Admin API 查询哪些成员参加了哪些 Claude Academy 课程，以及哪些成员完成了课程。该端点需要具有 read:academy 权限的 Enterprise Admin API 密钥。已启用 HIPAA 合规准备的组织无法使用此功能。请参阅“使用 Admin API 查询 Claude Academy 课程注册信息”。",
+      "bullets_zh": [
+        "Claude Enterprise 组织现在可以使用 Admin API 查询哪些成员参加了哪些 Claude Academy 课程，以及哪些成员完成了课程。该端点需要具有 read:academy 权限的 Enterprise Admin API 密钥。已启用 HIPAA 合规准备的组织无法使用此功能。请参阅“使用 Admin API 查询 Claude Academy 课程注册信息”。"
+      ],
+      "content_zh": "- Claude Enterprise 组织现在可以使用 Admin API 查询哪些成员参加了哪些 Claude Academy 课程，以及哪些成员完成了课程。该端点需要具有 read:academy 权限的 Enterprise Admin API 密钥。已启用 HIPAA 合规准备的组织无法使用此功能。请参阅“使用 Admin API 查询 Claude Academy 课程注册信息”。",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
     {
       "id": "99b88be7dfcd5945",
       "category": "Gemini",
