@@ -1,7 +1,39 @@
 {
-  "generated_at": "2026-12-22T23:10:26+08:00",
+  "generated_at": "2026-12-23T04:55:43+08:00",
   "site_title": "AI Update Radar",
   "items": [
+    {
+      "id": "eabceb5f7e04ef8d",
+      "category": "Claude",
+      "product": "Claude Code CLI",
+      "source_id": "claude-code-cli-releases",
+      "source_name": "Claude Code CLI Releases",
+      "version": "v2.1.356",
+      "severity": "minor",
+      "title": "v2.1.356",
+      "summary": "Bug fixes and reliability improvements",
+      "bullets": [
+        "Bug fixes and reliability improvements"
+      ],
+      "content": "- Bug fixes and reliability improvements",
+      "tags": [
+        "CLI",
+        "新版本"
+      ],
+      "published_at": "2026-12-23T02:45:18+08:00",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+      "doc_path": "data/docs/eabceb5f7e04ef8d.md",
+      "fetched_at": "2026-12-23T04:55:43+08:00",
+      "mail_status": "digest_queued",
+      "title_zh": "v2.1.356",
+      "summary_zh": "错误修复和可靠性改进",
+      "bullets_zh": [
+        "错误修复和可靠性改进"
+      ],
+      "content_zh": "- 错误修复和可靠性改进",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
     {
       "id": "8c4ced13f4ee919a",
       "category": "Gemini",
@@ -183,6 +215,46 @@
         "错误修复和可靠性改进"
       ],
       "content_zh": "- 错误修复和可靠性改进",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "a92d51a39943f24f",
+      "category": "Claude",
+      "product": "Claude API",
+      "source_id": "anthropic-api-release-notes",
+      "source_name": "Claude API Release Notes",
+      "version": "",
+      "severity": "major",
+      "title": "December 22, 2026 — Claude Enterprise cost and usage reports can now have null in model , product , and context_window…",
+      "summary": "Claude Enterprise cost and usage reports can now have null in model , product , and context_window . This applies to data from November 1, 2026 (UTC), in the Usage and Cost Analytics API and the Claude Enterprise Analytics API . Update your integration to accept these values. See Working with the API .",
+      "bullets": [
+        "Claude Enterprise cost and usage reports can now have null in model , product , and context_window . This applies to data from November 1, 2026 (UTC), in the Usage and Cost Analytics API and the Claude Enterprise Analytics API . Update your integration to accept these values. See Working with the API .",
+        "These reports now show some costs during the month instead of after it closes. They aren’t new charges. November and December 2026 totals can be higher than in reports that you saved earlier. Request both months again and replace your saved rows.",
+        "The Claude Tag API can now manage a Claude Tag Bundle’s service credentials and allowed or blocked domains. The endpoints are in beta for Claude Enterprise organizations and require the experimental-claude-tag-2026-10-21 beta header. Existing Enterprise Admin API keys with the write:claude_tag scope can make these changes. See Manage a Claude Tag Bundle’s credentials and Manage a Claude Tag Bundle’s domains .",
+        "We’ve launched Resumable Messages in beta with the resumption-2026-10-08 beta header. A response that stops at max_tokens , at the server timeout, or with pause_turn can return a resumption token. The client can send the complete blocks back with the token, and Claude continues from where it stopped. See Resumable Messages ."
+      ],
+      "content": "- Claude Enterprise cost and usage reports can now have null in model , product , and context_window . This applies to data from November 1, 2026 (UTC), in the Usage and Cost Analytics API and the Claude Enterprise Analytics API . Update your integration to accept these values. See Working with the API .\n\n- These reports now show some costs during the month instead of after it closes. They aren’t new charges. November and December 2026 totals can be higher than in reports that you saved earlier. Request both months again and replace your saved rows.\n\n- The Claude Tag API can now manage a Claude Tag Bundle’s service credentials and allowed or blocked domains. The endpoints are in beta for Claude Enterprise organizations and require the experimental-claude-tag-2026-10-21 beta header. Existing Enterprise Admin API keys with the write:claude_tag scope can make these changes. See Manage a Claude Tag Bundle’s credentials and Manage a Claude Tag Bundle’s domains .\n\n- We’ve launched Resumable Messages in beta with the resumption-2026-10-08 beta header. A response that stops at max_tokens , at the server timeout, or with pause_turn can return a resumption token. The client can send the complete blocks back with the token, and Claude continues from where it stopped. See Resumable Messages .",
+      "tags": [
+        "新版本",
+        "新模型",
+        "上下文",
+        "CLI/SDK"
+      ],
+      "published_at": "2026-12-22T09:00:00+08:00",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#december-22-2026",
+      "doc_path": "data/docs/a92d51a39943f24f.md",
+      "fetched_at": "2026-12-23T04:55:43+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "2026 年 12 月 22 日 - Claude Enterprise 成本和使用情况报告中的 model、product 和 context_window 现可为 null……",
+      "summary_zh": "Claude Enterprise 成本和使用情况报告中的 model、product 和 context_window 现可为 null。此变更适用于 Usage and Cost Analytics API 和 Claude Enterprise Analytics API 中自 2026 年 11 月 1 日（UTC）起的数据。请更新您的集成以接受这些值。参见 Working with the API。",
+      "bullets_zh": [
+        "Claude Enterprise 成本和使用情况报告中的 model、product 和 context_window 现可为 null。此变更适用于 Usage and Cost Analytics API 和 Claude Enterprise Analytics API 中自 2026 年 11 月 1 日（UTC）起的数据。请更新您的集成以接受这些值。参见 Working with the API。",
+        "这些报告现在会在月内显示部分成本，而不是等到当月结束后才显示。这些并非新增费用。2026 年 11 月和 12 月的总额可能高于您之前保存的报告。请重新请求这两个月的数据，并替换已保存的记录。",
+        "Claude Tag API 现在可管理 Claude Tag Bundle 的服务凭据以及允许或屏蔽的域名。这些端点面向 Claude Enterprise 组织提供测试版，需要使用 experimental-claude-tag-2026-10-21 测试版请求头。具有 write:claude_tag 权限范围的现有 Enterprise Admin API 密钥可用于进行这些更改。参见 Manage a Claude Tag Bundle’s credentials 和 Manage a Claude Tag Bundle’s domains。",
+        "我们已推出 Resumable Messages 测试版，可通过 resumption-2026-10-08 测试版请求头使用。因达到 max_tokens、服务器超时或出现 pause_turn 而停止的响应可以返回恢复令牌。客户端可以将完整的块连同令牌一起发回，Claude 便会从停止的位置继续。参见 Resumable Messages。"
+      ],
+      "content_zh": "- Claude Enterprise 成本和使用情况报告中的 model、product 和 context_window 现可为 null。此变更适用于 Usage and Cost Analytics API 和 Claude Enterprise Analytics API 中自 2026 年 11 月 1 日（UTC）起的数据。请更新您的集成以接受这些值。参见 Working with the API。\n\n- 这些报告现在会在月内显示部分成本，而不是等到当月结束后才显示。这些并非新增费用。2026 年 11 月和 12 月的总额可能高于您之前保存的报告。请重新请求这两个月的数据，并替换已保存的记录。\n\n- Claude Tag API 现在可管理 Claude Tag Bundle 的服务凭据以及允许或屏蔽的域名。这些端点面向 Claude Enterprise 组织提供测试版，需要使用 experimental-claude-tag-2026-10-21 测试版请求头。具有 write:claude_tag 权限范围的现有 Enterprise Admin API 密钥可用于进行这些更改。参见 Manage a Claude Tag Bundle’s credentials 和 Manage a Claude Tag Bundle’s domains。\n\n- 我们已推出 Resumable Messages 测试版，可通过 resumption-2026-10-08 测试版请求头使用。因达到 max_tokens、服务器超时或出现 pause_turn 而停止的响应可以返回恢复令牌。客户端可以将完整的块连同令牌一起发回，Claude 便会从停止的位置继续。参见 Resumable Messages。",
       "translated": true,
       "translator": "claude-sonnet-5-5"
     },
