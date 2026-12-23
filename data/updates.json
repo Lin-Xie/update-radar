@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T04:55:43+08:00",
+  "generated_at": "2026-12-23T08:55:43+08:00",
   "site_title": "AI Update Radar",
   "items": [
     {
@@ -215,6 +215,43 @@
         "错误修复和可靠性改进"
       ],
       "content_zh": "- 错误修复和可靠性改进",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "043fbf4e226934ef",
+      "category": "Gemini",
+      "product": "Antigravity Desktop",
+      "source_id": "antigravity-changelog",
+      "source_name": "Antigravity Desktop Changelog",
+      "version": "v2.43.0",
+      "severity": "major",
+      "title": "v2.43.0 — Updated macOS Computer Use app permissions, side-panel refresh feedback, and gateway model catalog support.",
+      "summary": "This release refines macOS Computer Use app permissions, adds visual refresh feedback in the side-panel file viewer, and improves model catalog reliability.",
+      "bullets": [
+        "[Improvements] Updated macOS Computer Use app permissions so code editors, third-party terminals, and System Settings are allowed while password managers, web browsers, system authentication prompts, and Apple Terminal stay protected.",
+        "[Improvements] Added a spinning loading indicator to the Refresh button in side-panel file and directory views.",
+        "[Fixes] Improved model catalog and fallback handling for Enterprise Gateway configurations."
+      ],
+      "content": "This release refines macOS Computer Use app permissions, adds visual refresh feedback in the side-panel file viewer, and improves model catalog reliability.\n\n- [Improvements] Updated macOS Computer Use app permissions so code editors, third-party terminals, and System Settings are allowed while password managers, web browsers, system authentication prompts, and Apple Terminal stay protected.\n\n- [Improvements] Added a spinning loading indicator to the Refresh button in side-panel file and directory views.\n\n- [Fixes] Improved model catalog and fallback handling for Enterprise Gateway configurations.",
+      "tags": [
+        "Desktop",
+        "官方更新",
+        "新版本"
+      ],
+      "published_at": "2026-12-22T09:00:00+08:00",
+      "url": "https://antigravity.google/releases?tab=hub&version=2.43.0",
+      "doc_path": "data/docs/043fbf4e226934ef.md",
+      "fetched_at": "2026-12-23T08:55:43+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "v2.43.0 — 更新了 macOS Computer Use 应用权限、侧边栏刷新反馈及网关模型目录支持。",
+      "summary_zh": "此版本优化了 macOS Computer Use 应用权限，在侧边栏文件查看器中增加了刷新视觉反馈，并提高了模型目录的可靠性。",
+      "bullets_zh": [
+        "[改进] 更新了 macOS Computer Use 应用权限，允许访问代码编辑器、第三方终端和系统设置，同时继续保护密码管理器、网页浏览器、系统身份验证提示和 Apple Terminal。",
+        "[改进] 在侧边栏文件和目录视图的刷新按钮上添加了旋转加载指示器。",
+        "[修复] 改进了 Enterprise Gateway 配置的模型目录及回退处理。"
+      ],
+      "content_zh": "此版本优化了 macOS Computer Use 应用权限，在侧边栏文件查看器中增加了刷新视觉反馈，并提高了模型目录的可靠性。\n\n- [改进] 更新了 macOS Computer Use 应用权限，允许访问代码编辑器、第三方终端和系统设置，同时继续保护密码管理器、网页浏览器、系统身份验证提示和 Apple Terminal。\n\n- [改进] 在侧边栏文件和目录视图的刷新按钮上添加了旋转加载指示器。\n\n- [修复] 改进了 Enterprise Gateway 配置的模型目录及回退处理。",
       "translated": true,
       "translator": "claude-sonnet-5-5"
     },
