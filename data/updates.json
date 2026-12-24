@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T14:55:14+08:00",
+  "generated_at": "2026-12-24T22:32:13+08:00",
   "site_title": "AI Update Radar",
   "items": [
     {
@@ -183,6 +183,49 @@
         "Windows：改进了自动模式，现在会检查 Git Bash 中未明确写出目标的 rm 命令（例如 cd out && rm -rf *），而不是询问或拒绝"
       ],
       "content_zh": "- Windows：改进了自动模式，现在会检查 Git Bash 中未明确写出目标的 rm 命令（例如 cd out && rm -rf *），而不是询问或拒绝",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "8f60f7943b9bc21c",
+      "category": "Gemini",
+      "product": "Antigravity Blog",
+      "source_id": "antigravity-blog",
+      "source_name": "Antigravity Official Blog",
+      "version": "",
+      "severity": "major",
+      "title": "Build a holiday virtual fireplace with Antigravity Apps",
+      "summary": "Build, customize, and deploy an interactive holiday virtual fireplace on a live .cloud.run URL.",
+      "bullets": [
+        "Every December, millions of people put a looping yule log video on their TV. That works, though as an intrepid agentic coder you can have one tailored to your own living room.",
+        "If you have 10 minutes over the holidays, build your own virtual fireplace, put it on a live .cloud.run URL, and cast it to your TV. No boilerplate and no cloud console clicking. Just creative direction and the adoration of your family.",
+        "Seriously, though, this is fun and fast to build. I made one called Gravity Hearth where I can adjust the gravity of the logs. It opens straight into a painterly stone-and-timber cabin hearth with snow outside the window, real-time flickering flames, procedural Web Audio crackle and wood pops, and a gravity dial that floats the logs into mid-air or sends the snow drifting upward. All of the artwork fits into four compressed WebP files totaling 324 KB, and the fireplace sound is synthesized in the browser with zero MP3 downloads.",
+        "You don’t have to build a stone cabin or an antigravity dial, though. Pick a starter theme below or swap a few lines in the prompt to build a mid-century A-frame ski chalet with northern lights, a starship observation lounge facing a nebula, or a Victorian library in a winter thunderstorm.",
+        "No manual plugin setup needed. Open a Remote Agents conversation on antigravity.google.com , in the Antigravity App (switch This Computer to Remote ), or in Antigravity Mobile . When Antigravity later asks to connect Google Cloud, click Add (or Sign in ; tap Connect on mobile) using the same personal Google Account.",
+        "Antigravity Apps works on Google AI Pro and Google AI Ultra personal plans. Eligible accounts get a no-cost Google Cloud Starter Tier project with up to 10 live apps on Cloud Run, .cloud.run domains, and no credit card required (or you can deploy to a standard billed Google Cloud project). See the deploy and host apps guide for full setup details."
+      ],
+      "content": "Build, customize, and deploy an interactive holiday virtual fireplace on a live .cloud.run URL.\n\nEvery December, millions of people put a looping yule log video on their TV. That works, though as an intrepid agentic coder you can have one tailored to your own living room.\n\nIf you have 10 minutes over the holidays, build your own virtual fireplace, put it on a live .cloud.run URL, and cast it to your TV. No boilerplate and no cloud console clicking. Just creative direction and the adoration of your family.\n\nSeriously, though, this is fun and fast to build. I made one called Gravity Hearth where I can adjust the gravity of the logs. It opens straight into a painterly stone-and-timber cabin hearth with snow outside the window, real-time flickering flames, procedural Web Audio crackle and wood pops, and a gravity dial that floats the logs into mid-air or sends the snow drifting upward. All of the artwork fits into four compressed WebP files totaling 324 KB, and the fireplace sound is synthesized in the browser with zero MP3 downloads.\n\nYou don’t have to build a stone cabin or an antigravity dial, though. Pick a starter theme below or swap a few lines in the prompt to build a mid-century A-frame ski chalet with northern lights, a starship observation lounge facing a nebula, or a Victorian library in a winter thunderstorm.\n\nNo manual plugin setup needed. Open a Remote Agents conversation on antigravity.google.com , in the Antigravity App (switch This Computer to Remote ), or in Antigravity Mobile . When Antigravity later asks to connect Google Cloud, click Add (or Sign in ; tap Connect on mobile) using the same personal Google Account.\n\nAntigravity Apps works on Google AI Pro and Google AI Ultra personal plans. Eligible accounts get a no-cost Google Cloud Starter Tier project with up to 10 live apps on Cloud Run, .cloud.run domains, and no credit card required (or you can deploy to a standard billed Google Cloud project). See the deploy and host apps guide for full setup details.",
+      "tags": [
+        "官方更新",
+        "Examples",
+        "Agent"
+      ],
+      "published_at": "2026-12-24T09:00:00+08:00",
+      "url": "https://antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps/",
+      "doc_path": "data/docs/8f60f7943b9bc21c.md",
+      "fetched_at": "2026-12-24T22:32:13+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "使用 Antigravity Apps 打造节日虚拟壁炉",
+      "summary_zh": "构建、定制并部署交互式节日虚拟壁炉，通过公开的 .cloud.run URL 访问。",
+      "bullets_zh": [
+        "每年 12 月，数百万人会在电视上循环播放圣诞壁炉视频。这样做当然可以，但作为勇于探索的智能体编程达人，你完全可以打造一个专为自家客厅定制的壁炉。",
+        "如果假期里有 10 分钟，不妨打造自己的虚拟壁炉，将它部署到公开的 .cloud.run URL，再投屏到电视上。无需编写样板代码，也不用在云控制台里点来点去。你只需发挥创意，坐等家人的赞叹。",
+        "说真的，这个项目有趣又容易上手。我做了一个叫 Gravity Hearth 的壁炉，可以调节木柴的重力。打开后，映入眼帘的是一座绘画风格的木石小屋壁炉：窗外飘着雪，火焰实时闪烁，Web Audio 以程序化方式生成噼啪作响的燃烧声和木柴爆裂声；转动重力旋钮，还能让木柴飘到半空，或让雪花向上飘。所有美术资源都压缩在四个 WebP 文件中，总共只有 324 KB；壁炉音效由浏览器合成，无需下载任何 MP3。",
+        "当然，你不必照搬石屋或反重力旋钮。可以从下方选择一个入门主题，也可以修改提示词中的几行内容，打造极光下的中世纪现代风格 A 字形滑雪小屋、面向星云的星舰观景休息室，或冬日雷雨中的维多利亚式图书馆。",
+        "无需手动设置插件。在 antigravity.google.com、Antigravity App（将 This Computer 切换为 Remote）或 Antigravity Mobile 中打开一个 Remote Agents 对话。之后 Antigravity 提示连接 Google Cloud 时，使用同一个个人 Google 账号点击 Add（或 Sign in；在移动设备上点击 Connect）。",
+        "Antigravity Apps 适用于 Google AI Pro 和 Google AI Ultra 个人套餐。符合条件的账号可免费获得一个 Google Cloud Starter Tier 项目，最多可在 Cloud Run 上运行 10 个应用，使用 .cloud.run 域名，且无需信用卡；你也可以部署到标准的按量计费 Google Cloud 项目。完整设置详情请参阅应用部署和托管指南。"
+      ],
+      "content_zh": "构建、定制并部署交互式节日虚拟壁炉，通过公开的 .cloud.run URL 访问。\n\n每年 12 月，数百万人会在电视上循环播放圣诞壁炉视频。这样做当然可以，但作为勇于探索的智能体编程达人，你完全可以打造一个专为自家客厅定制的壁炉。\n\n如果假期里有 10 分钟，不妨打造自己的虚拟壁炉，将它部署到公开的 .cloud.run URL，再投屏到电视上。无需编写样板代码，也不用在云控制台里点来点去。你只需发挥创意，坐等家人的赞叹。\n\n说真的，这个项目有趣又容易上手。我做了一个叫 Gravity Hearth 的壁炉，可以调节木柴的重力。打开后，映入眼帘的是一座绘画风格的木石小屋壁炉：窗外飘着雪，火焰实时闪烁，Web Audio 以程序化方式生成噼啪作响的燃烧声和木柴爆裂声；转动重力旋钮，还能让木柴飘到半空，或让雪花向上飘。所有美术资源都压缩在四个 WebP 文件中，总共只有 324 KB；壁炉音效由浏览器合成，无需下载任何 MP3。\n\n当然，你不必照搬石屋或反重力旋钮。可以从下方选择一个入门主题，也可以修改提示词中的几行内容，打造极光下的中世纪现代风格 A 字形滑雪小屋、面向星云的星舰观景休息室，或冬日雷雨中的维多利亚式图书馆。\n\n无需手动设置插件。在 antigravity.google.com、Antigravity App（将 This Computer 切换为 Remote）或 Antigravity Mobile 中打开一个 Remote Agents 对话。之后 Antigravity 提示连接 Google Cloud 时，使用同一个个人 Google 账号点击 Add（或 Sign in；在移动设备上点击 Connect）。\n\nAntigravity Apps 适用于 Google AI Pro 和 Google AI Ultra 个人套餐。符合条件的账号可免费获得一个 Google Cloud Starter Tier 项目，最多可在 Cloud Run 上运行 10 个应用，使用 .cloud.run 域名，且无需信用卡；你也可以部署到标准的按量计费 Google Cloud 项目。完整设置详情请参阅应用部署和托管指南。",
       "translated": true,
       "translator": "claude-sonnet-5-5"
     },
