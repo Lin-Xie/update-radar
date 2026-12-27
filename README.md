@@ -55,7 +55,8 @@
 | | `SMTP_PASS` | 邮箱 SMTP 授权码 / 应用专用密码 |
 | | `MAIL_TO` | 收件邮箱（多个用逗号分隔） |
 | | `PUBLIC_SITE_URL` | 你的 GitHub Pages 网址（邮件卡片点击直达对应详情） |
-| **X 动态接入** *(可选，三选一)* | `TWITTERAPI_IO_KEY` | [TwitterAPI.io](https://twitterapi.io/) API Key（推荐，按量付费免月费） |
+| **X 动态接入** *(可选)* | `SORSA_API_KEY` | [Sorsa API](https://api.sorsa.io/migrate-from-twitterapi-io) 独立密钥，每次轮询每个账号读取一页公开动态，按请求计费。使用 Actions 时，需自行在 monitor.yml 的运行步骤 env 中加入 `SORSA_API_KEY: ${{ secrets.SORSA_API_KEY }}`。 |
+| | `TWITTERAPI_IO_KEY` | [TwitterAPI.io](https://twitterapi.io/) 已停止服务。旧密钥不会发送给 Sorsa。 |
 | | `X_BEARER_TOKEN` | 官方 X API v2 Bearer Token（按量 Pay-Per-Use） |
 | | `X_RSS_MIRRORS` | 自定义私有 RSSHub / RSS 模板（含 `{handle}`，逗号分隔） |
 

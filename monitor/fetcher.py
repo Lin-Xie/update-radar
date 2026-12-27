@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -1500,6 +1501,42 @@ def parse_claude_changelog(
     return entries
 
 
+def _fetch_x_via_sorsa(
+    handle: str,
+    api_key: str,
+    source: Dict[str, Any],
+    user_agent: str,
+    timeout: int,
+    now_dt: datetime,
+) -> FetchResult:
+    """Read one public page per poll, preserving the existing item IDs."""
+    req = urllib.request.Request(
+        "https://api.sorsa.io/v3/user-tweets",
+        data=json.dumps({"username": handle, "with_replies": False}).encode("utf-8"),
+        headers={"Content-Type": "application/json", "User-Agent": user_agent},
+    )
+    req.add_unredirected_header("ApiKey", api_key)
+    with urllib.request.urlopen(req, timeout=min(timeout, 15)) as response:
+        payload = json.load(response)
+    if not isinstance(payload, dict) or not isinstance(payload.get("tweets"), list):
+        raise ValueError("Unexpected Sorsa timeline payload")
+
+    tweets = []
+    seen = set()
+    for post in payload["tweets"]:
+        if not isinstance(post, dict) or post.get("is_reply") or post.get("retweeted_status"):
+            continue
+        tid = post.get("id")
+        text = post.get("full_text")
+        if not isinstance(tid, str) or not tid.isdigit() or tid in seen:
+            continue
+        if not isinstance(text, str) or not text.strip():
+            continue
+        seen.add(tid)
+        tweets.append({"id": tid, "text": text, "createdAt": post.get("created_at")})
+    return _x_timeline_entries(tweets, handle, source, now_dt)
+
+
 def _fetch_x_via_twitterapi_io(
     handle: str,
     api_key: str,
@@ -1521,6 +1558,12 @@ def _fetch_x_via_twitterapi_io(
         tweets = payload["data"].get("tweets")
     if not isinstance(tweets, list):
         raise ValueError("Unexpected twitterapi.io response payload")
+    return _x_timeline_entries(tweets, handle, source, now_dt)
+
+
+def _x_timeline_entries(
+    tweets: List[Dict[str, Any]], handle: str, source: Dict[str, Any], now_dt: datetime
+) -> FetchResult:
 
     source_id = source["id"]
     source_name = source["name"]
@@ -1738,7 +1781,13 @@ def fetch_source(
 
         errors: List[str] = []
         twitterapi_key = os.environ.get("TWITTERAPI_IO_KEY", "").strip()
-        if twitterapi_key:
+        sorsa_key = os.environ.get("SORSA_API_KEY", "").strip()
+        if sorsa_key:
+            try:
+                return _fetch_x_via_sorsa(handle, sorsa_key, source, user_agent, timeout, now_dt)
+            except (OSError, ValueError, http.client.HTTPException) as exc:
+                errors.append(f"sorsa: {type(exc).__name__}")
+        elif twitterapi_key:
             try:
                 return _fetch_x_via_twitterapi_io(handle, twitterapi_key, source, user_agent, timeout, now_dt)
             except Exception as exc:  # noqa: BLE001
@@ -1778,8 +1827,8 @@ def fetch_source(
 
         if last_mirror_err:
             errors.append(f"mirrors: {last_mirror_err}")
-        if not twitterapi_key and not x_bearer and not env_mirrors:
-            err_msg = f"no TWITTERAPI_IO_KEY/X_BEARER_TOKEN/X_RSS_MIRRORS configured ({'; '.join(errors) or 'mirrors failed'})"
+        if not sorsa_key and not twitterapi_key and not x_bearer and not env_mirrors:
+            err_msg = f"no SORSA_API_KEY/TWITTERAPI_IO_KEY/X_BEARER_TOKEN/X_RSS_MIRRORS configured ({'; '.join(errors) or 'mirrors failed'})"
         else:
             err_msg = "; ".join(errors) or "all X fetch paths failed"
         return FetchResult(source_id=source_id, status="silent_error", error=err_msg)
