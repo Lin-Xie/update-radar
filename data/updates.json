@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T18:38:10+08:00",
+  "generated_at": "2026-12-29T05:16:09+08:00",
   "site_title": "AI Update Radar",
   "items": [
     {
@@ -743,6 +743,38 @@
         "错误修复和可靠性改进"
       ],
       "content_zh": "- 错误修复和可靠性改进",
+      "translated": true,
+      "translator": "claude-sonnet-5-5"
+    },
+    {
+      "id": "773f9eab6b94b3aa",
+      "category": "Gemini",
+      "product": "Gemini API",
+      "source_id": "gemini-api-changelog",
+      "source_name": "Gemini API Changelog",
+      "version": "",
+      "severity": "major",
+      "title": "December 22, 2026 — Agent templates, stateful managed agents, and baseenvironment deprecation (effective January 15…",
+      "summary": "Agent templates, stateful managed agents, and baseenvironment deprecation (effective January 15, 2027): Released versioned Agent templates (/v1beta/agents/templates), PATCH /v1beta/agents/{id}, and persistent agent-owned environments (environment and environmentid on Agent) on v1beta. Managed agents created with environment or from a template provision a…",
+      "bullets": [
+        "Agent templates, stateful managed agents, and baseenvironment deprecation (effective January 15, 2027): Released versioned Agent templates (/v1beta/agents/templates), PATCH /v1beta/agents/{id}, and persistent agent-owned environments (environment and environmentid on Agent) on v1beta. Managed agents created with environment or from a template provision a persistent sandbox reused automatically across interactions (omit environment on interactions.create to resume it, and deleting the agent deletes its owned environment). Agent.baseenvironment is now deprecated and scheduled for removal on January 15, 2027. Existing baseenvironment calls continue to work unchanged during the transition window, but cannot be combined with environment or template on the same create call. Review Migrating from baseenvironment before switching: single-user persistent agents can switch to environment, while multi-user or multi-tenant agents should move to Agent templates so each user gets an isolated environment."
+      ],
+      "content": "- Agent templates, stateful managed agents, and baseenvironment deprecation (effective January 15, 2027): Released versioned Agent templates (/v1beta/agents/templates), PATCH /v1beta/agents/{id}, and persistent agent-owned environments (environment and environmentid on Agent) on v1beta. Managed agents created with environment or from a template provision a persistent sandbox reused automatically across interactions (omit environment on interactions.create to resume it, and deleting the agent deletes its owned environment). Agent.baseenvironment is now deprecated and scheduled for removal on January 15, 2027. Existing baseenvironment calls continue to work unchanged during the transition window, but cannot be combined with environment or template on the same create call. Review Migrating from baseenvironment before switching: single-user persistent agents can switch to environment, while multi-user or multi-tenant agents should move to Agent templates so each user gets an isolated environment.",
+      "tags": [
+        "Agent",
+        "弃用/破坏性"
+      ],
+      "published_at": "2026-12-22T09:00:00+08:00",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#12-22-2026",
+      "doc_path": "data/docs/773f9eab6b94b3aa.md",
+      "fetched_at": "2026-12-29T05:16:09+08:00",
+      "mail_status": "instant_sent",
+      "title_zh": "2026 年 12 月 22 日 — Agent 模板、有状态托管 Agent 及 baseenvironment 弃用（2027 年 1 月 15 日生效…",
+      "summary_zh": "Agent 模板、有状态托管 Agent 及 baseenvironment 弃用（2027 年 1 月 15 日生效）：在 v1beta 中发布了版本化的 Agent 模板（/v1beta/agents/templates）、PATCH /v1beta/agents/{id}，以及 Agent 持有的持久化环境（Agent 上的 environment 和 environmentid）。使用 environment 或从模板创建的托管 Agent 会配置一个…",
+      "bullets_zh": [
+        "Agent 模板、有状态托管 Agent 及 baseenvironment 弃用（2027 年 1 月 15 日生效）：在 v1beta 中发布了版本化的 Agent 模板（/v1beta/agents/templates）、PATCH /v1beta/agents/{id}，以及 Agent 持有的持久化环境（Agent 上的 environment 和 environmentid）。使用 environment 或从模板创建的托管 Agent 会配置一个持久化沙箱，并在交互之间自动复用（在 interactions.create 中省略 environment 即可恢复该沙箱，删除 Agent 时也会删除其持有的环境）。Agent.baseenvironment 现已弃用，计划于 2027 年 1 月 15 日移除。过渡期间，现有 baseenvironment 调用无需修改即可继续使用，但不能在同一次创建调用中与 environment 或 template 一起使用。切换前请查阅“Migrating from baseenvironment”：单用户持久化 Agent 可以切换到 environment，而多用户或多租户 Agent 应迁移到 Agent 模板，以便为每位用户提供隔离的环境。"
+      ],
+      "content_zh": "- Agent 模板、有状态托管 Agent 及 baseenvironment 弃用（2027 年 1 月 15 日生效）：在 v1beta 中发布了版本化的 Agent 模板（/v1beta/agents/templates）、PATCH /v1beta/agents/{id}，以及 Agent 持有的持久化环境（Agent 上的 environment 和 environmentid）。使用 environment 或从模板创建的托管 Agent 会配置一个持久化沙箱，并在交互之间自动复用（在 interactions.create 中省略 environment 即可恢复该沙箱，删除 Agent 时也会删除其持有的环境）。Agent.baseenvironment 现已弃用，计划于 2027 年 1 月 15 日移除。过渡期间，现有 baseenvironment 调用无需修改即可继续使用，但不能在同一次创建调用中与 environment 或 template 一起使用。切换前请查阅“Migrating from baseenvironment”：单用户持久化 Agent 可以切换到 environment，而多用户或多租户 Agent 应迁移到 Agent 模板，以便为每位用户提供隔离的环境。",
       "translated": true,
       "translator": "claude-sonnet-5-5"
     },
