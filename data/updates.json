@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T05:34:28+08:00",
+  "generated_at": "2026-12-31T10:03:16+08:00",
   "site_title": "AI Update Radar",
   "items": [
     {
@@ -80,7 +80,7 @@
       "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.6",
       "doc_path": "data/docs/675dd8f17869c9d6.md",
       "fetched_at": "2026-12-30T15:29:42+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "1.6.6",
       "summary_zh": "调整了终端通知（在 /config 中开启 Notifications 时生效，默认仍为关闭）：发送就绪提醒前会等待非守护后台任务完成，且不再因自动批准的子代理步骤、打开面板、取消操作或切换对话而触发通知。面板打开时被遮挡的提示现在会触发通知，并且……",
       "bullets_zh": [
@@ -223,7 +223,7 @@
       "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.5",
       "doc_path": "data/docs/fad217c106f707db.md",
       "fetched_at": "2026-12-29T11:49:28+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "1.6.5",
       "summary_zh": "向传递给自定义状态栏和终端标题脚本的 JSON 添加了 model.quota_bucket，用于报告 quota 中约束所选模型的已启用且具有剩余比例的限额桶中最紧张者的键，以便脚本直接查找其配额（若并列，则优先选择最早在未来重置的限额桶；本地 Orchestrator…",
       "bullets_zh": [
@@ -371,7 +371,7 @@
       "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4",
       "doc_path": "data/docs/f7a78877a7d16da8.md",
       "fetched_at": "2026-12-24T14:55:14+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "1.6.4",
       "summary_zh": "在 /config 中新增默认关闭的 Terminal Title 设置（settings.json 中的 terminalTitle），无需编写脚本，即可在终端标签页标题中显示 Agent 状态、Session 名称和 Project（默认项目则显示工作区文件夹名称）。使用 Space 切换选项时会实时预览标题，直到……",
       "bullets_zh": [
@@ -462,7 +462,7 @@
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
       "doc_path": "data/docs/6fb9894a9a9b0b8c.md",
       "fetched_at": "2026-12-24T14:55:14+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "v2.1.358",
       "summary_zh": "Windows：改进了自动模式，现在会检查 Git Bash 中未明确写出目标的 rm 命令（例如 cd out && rm -rf *），而不是询问或拒绝",
       "bullets_zh": [
@@ -597,7 +597,7 @@
       "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3",
       "doc_path": "data/docs/23e44e2dda59c0b3.md",
       "fetched_at": "2026-12-23T14:48:00+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "1.6.3",
       "summary_zh": "在 --remote-agent 会话中新增 /diff，可查看远程 Git 仓库的 All Changes 和 Per Turn 差异，无需唤醒已停止的环境（Commit Tree 已隐藏）。--remote-agent 会话中的自定义状态栏脚本现在也会接收远程工作区的 vcs 字段（适用于 Git 仓库），而不再检查…",
       "bullets_zh": [
@@ -654,7 +654,7 @@
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
       "doc_path": "data/docs/f3c3522eeee6be8a.md",
       "fetched_at": "2026-12-23T14:48:00+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "v2.1.357",
       "summary_zh": "错误修复和可靠性改进",
       "bullets_zh": [
@@ -838,7 +838,7 @@
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
       "doc_path": "data/docs/eabceb5f7e04ef8d.md",
       "fetched_at": "2026-12-23T04:55:43+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "v2.1.356",
       "summary_zh": "错误修复和可靠性改进",
       "bullets_zh": [
@@ -931,7 +931,7 @@
       "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.2",
       "doc_path": "data/docs/8c4ced13f4ee919a.md",
       "fetched_at": "2026-12-22T15:11:59+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "1.6.2",
       "summary_zh": "为 --remote-agent 会话新增 /rewind（及 /undo）和双击 Esc 回退功能，可将远程对话恢复到之前的消息，并在回退失败时恢复提示词草稿。",
       "bullets_zh": [
@@ -1022,7 +1022,7 @@
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
       "doc_path": "data/docs/b4b8a32400483d7a.md",
       "fetched_at": "2026-12-22T15:11:59+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "v2.1.355",
       "summary_zh": "错误修复和可靠性改进",
       "bullets_zh": [
@@ -1224,7 +1224,7 @@
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
       "doc_path": "data/docs/9fdd315606d09f0f.md",
       "fetched_at": "2026-12-22T08:54:00+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "v2.1.354",
       "summary_zh": "新增 Claude Opus 5.6 ( claude-opus-5-6 )，现为大多数套餐和提供商的默认 Opus 模型 - 1M 上下文，每百万 token 输入/输出价格为 $4/$20",
       "bullets_zh": [
@@ -1391,7 +1391,7 @@
       "url": "https://platform.claude.com/docs/en/release-notes/overview#december-21-2026",
       "doc_path": "data/docs/292f3f3343f33dc3.md",
       "fetched_at": "2026-12-22T02:01:51+08:00",
-      "mail_status": "digest_queued",
+      "mail_status": "digest_sent",
       "title_zh": "2026 年 12 月 21 日 — Claude Enterprise 组织现在可以使用 Admin API 查询哪些成员参加了哪些 Claude…",
       "summary_zh": "Claude Enterprise 组织现在可以使用 Admin API 查询哪些成员参加了哪些 Claude Academy 课程，以及哪些成员完成了课程。该端点需要具有 read:academy 权限的 Enterprise Admin API 密钥。已启用 HIPAA 合规准备的组织无法使用此功能。请参阅“使用 Admin API 查询 Claude Academy 课程注册信息”。",
       "bullets_zh": [
